@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Портфельный подход · Как работаем в стримах</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#112f26;--green:#00694a;--fern:#007952;--lime:#d6fa74;--line:#cbd6c9;--paper:#f8f8ef;--gold:#ffcb5c;--soft:#dfefdf;--gray:#53685c}
+body{margin:0;font:22px/1.26 'Helvetica Neue',Arial,sans-serif;background:#e6e9df;color:var(--ink)}button,a{color:inherit}button{background:none;cursor:pointer;border:none;padding:0;font:inherit;text-align:inherit}button:focus-visible,a:focus-visible{outline:4px solid #ee9541;outline-offset:3px}button:hover{filter:brightness(.93)}button:disabled{opacity:.3;cursor:default}#app{background:var(--paper);width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:absolute;inset:0;margin:auto;overflow:hidden;container-type:inline-size}
+.deck{font-size:1.55cqw}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1.2cqw}header,footer{position:absolute;left:4cqw;right:4cqw;z-index:3;font-size:1.13cqw;font-weight:550}header{top:1.75cqw}footer{bottom:1.44cqw}header b{font-size:1.25cqw;letter-spacing:-.03em}.logo{display:flex;gap:.26cqw;transform:skew(-18deg)}.logo i{width:.48cqw;height:1.55cqw;background:var(--fern);border-radius:1cqw}.logo i:last-child{background:#a5c62a}.ctrl{padding:.49cqw .85cqw;border:1px solid #81948780;border-radius:3cqw;display:inline-flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap}button.ctrl:hover,.tabs button:hover,.toc button:hover{background:#c9e6c6;color:var(--ink)}.ctrl svg{width:1.23cqw;height:1.23cqw}.row.tight{gap:.52cqw}.arrow{width:3.3cqw;height:2.55cqw;font-size:1.82cqw;line-height:1}.solid{background:var(--ink);color:white;border-color:transparent}.progress{display:flex;gap:.42cqw;align-items:center}.progress button{width:3cqw;padding:.85cqw 0}.progress button:before{display:block;content:'';height:.25cqw;background:#c9d2c4;border-radius:8px}.progress button.seen:before{background:var(--fern)}.progress button.here:before,.progress button:hover:before{background:#93ad21;height:.42cqw}
+main{position:absolute;inset:6.25cqw 4cqw 5.65cqw;display:flex;flex-direction:column;justify-content:space-between;gap:1cqw}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.043em;font-weight:700;line-height:1.04}h1{font-size:5.7cqw}h2{font-size:3.6cqw}h3{font-size:2.33cqw}p{line-height:1.3;letter-spacing:-.018em}em{font-style:normal;color:var(--fern)}.intro{font-size:1.68cqw;margin-top:.86cqw;color:var(--gray);max-width:85cqw}.label{font-weight:680;letter-spacing:.085em;text-transform:uppercase;font-size:1.08cqw}.muted{color:var(--gray)}.sm{font-size:1.22cqw}.enter{animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(.45cqw)}}.dark{background:var(--ink)!important;color:var(--paper)}.dark em,.dark .label{color:var(--lime)}.dark .logo i:first-child,.dark .progress .seen:before{background:#6ad7a8}.dark .solid,.cta{background:var(--lime);color:var(--ink)}.dark .muted{color:#c1d6c9}.dark .ctrl{border-color:#f6fff655}.cta{padding:1.03cqw 1.65cqw;font-weight:600;font-size:1.48cqw;border-radius:5cqw;display:inline-flex;gap:1.7cqw;align-items:center}.cover{margin:auto 0;position:relative;z-index:1;width:56%}.cover p{font-size:1.96cqw;margin:2.25cqw 0 3cqw;max-width:47cqw}.art{width:48cqw;position:absolute;right:-3cqw;top:-.9cqw}.tabs{display:flex;gap:.5cqw;flex-wrap:wrap}.tabs button,.pick{border-radius:2cqw;border:1px solid var(--line);font-size:1.31cqw;line-height:1.1;padding:.8cqw 1.04cqw;font-weight:550}.tabs button[aria-pressed=true],.pick{background:var(--green);color:white;border-color:transparent}.callout{display:flex;gap:2cqw;align-items:center;justify-content:space-between;padding:1.4cqw 1.7cqw;border-radius:1cqw;background:var(--soft);font-size:1.53cqw}.callout strong{font-size:1.72cqw;letter-spacing:-.03em}.callout .pick{white-space:nowrap}.columns{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}.chart{padding:2.5cqw 2.7cqw;border-radius:1.6cqw;background:var(--ink);color:#fff}.bar{height:1.45cqw;background:#355748;border-radius:2cqw;margin-top:.52cqw}.bar div{background:var(--lime);height:100%;border-radius:2cqw;animation:stretch .6s ease-out;transform-origin:left}@keyframes stretch{from{transform:scaleX(0)}}.chart strong{font-size:2.48cqw;letter-spacing:-.04em}.chart .row{margin-top:1.55cqw;align-items:baseline}.story{display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}.story h3{font-size:3cqw}.story p{font-size:1.8cqw}
+.flow{display:grid;grid-template-columns:39% 16% 45%;position:relative;align-items:stretch;min-height:23cqw}.inputs{display:flex;flex-direction:column;justify-content:space-between;gap:1.1cqw}.input{padding:1.35cqw 1.65cqw;border-radius:1.15cqw;background:#e0efde}.input:last-child{background:#ffe5a7}.input p{font-size:1.69cqw;font-weight:550;margin-top:.6cqw}.merge{width:100%;height:100%;overflow:visible}.line{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .7s ease-out forwards}@keyframes trace{to{stroke-dashoffset:0}}.result{background:var(--ink);color:white;padding:2cqw 2.3cqw;display:flex;flex-direction:column;justify-content:center;gap:1.3cqw;border-radius:1.45cqw}.result h3{font-size:2.83cqw;color:var(--lime)}.result p{font-size:1.75cqw}.result .metric{font-size:1.36cqw;border-top:1px solid #ffffff50;padding-top:1cqw;color:#e3efdf}.link{font-weight:bold;text-decoration:underline;text-underline-offset:.25em;color:var(--green);font-size:1.32cqw}
+.map{position:relative;display:grid;grid-template-columns:33% 24% 24%;justify-content:space-between;height:29.4cqw}.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.nodes{display:flex;flex-direction:column;justify-content:space-between;z-index:1}.nodes button{display:flex;align-items:center;min-height:2.36cqw;font-size:1.28cqw;line-height:1.08;font-weight:500;letter-spacing:-.015em;border-radius:.55cqw;padding:.32cqw .86cqw;background:#e9ede4;color:#526455;transition:background .22s}.nodes button.hot{color:var(--ink);background:#c5eacb}.nodes:nth-child(3) button{font-weight:bold;font-size:1.44cqw;min-height:4cqw}.nodes:nth-child(3) button.hot{background:var(--green);color:white}.nodes:last-child button{min-height:5.7cqw;font-size:1.38cqw;line-height:1.17}.nodes:last-child button.hot{background:#ffdf8c}.nodes button.sel{box-shadow:0 0 0 .19cqw var(--ink)}.nodes button:hover{box-shadow:0 0 0 .15cqw var(--green)}.nodes .label{margin-bottom:.28cqw}.maptext{font-size:1.39cqw;min-height:4.7cqw;max-width:72cqw;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1cqw 3.2cqw}.grid article,.item{border-top:1px solid #aec1b2;padding:1.23cqw 0}.grid h3{font-size:1.8cqw;margin-bottom:.6cqw}.grid p{font-size:1.48cqw}.grid .label{color:var(--fern);margin-bottom:.54cqw}.feature{font-size:2.6cqw;letter-spacing:-.04em;line-height:1.1;font-weight:650}.periods{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw}.periods button{position:relative;border-top:solid .2cqw var(--line);padding:2.2cqw .86cqw 1.1cqw 0;align-content:start}.periods button:before{content:'';position:absolute;top:-.65cqw;left:0;width:1.15cqw;height:1.15cqw;background:#97b09e;border-radius:50%}.periods button[aria-pressed=true]{border-color:var(--green);color:var(--green)}.periods button[aria-pressed=true]:before{background:var(--green);box-shadow:0 0 0 .4cqw #cbe8bc}.periods h3{font-size:1.95cqw;margin:.72cqw 0}.periods p{font-size:1.44cqw}.example{background:var(--ink);border-radius:1.45cqw;color:white;padding:2.1cqw 2.5cqw;min-height:12.3cqw;display:grid;grid-template-columns:24% 1fr;gap:2.4cqw;align-items:center}.example h3{color:var(--lime)}.example p{font-size:1.8cqw}
+.fraction{font-weight:bold;font-size:2.05cqw;letter-spacing:-.03em;padding:2cqw 2.4cqw;background:#e3efdb;border-radius:1.4cqw;text-align:center}.numer{display:flex;align-items:center;justify-content:space-evenly;padding-bottom:1.3cqw;border-bottom:.2cqw solid var(--ink);margin-bottom:1.2cqw}.numer span{flex:1}.numer small{display:block;font-size:1.23cqw;margin-top:.35cqw;font-weight:400}.numer b{font-size:2.85cqw}.split{display:grid;grid-template-columns:30% auto;align-items:center;gap:3cqw}.split .label{color:var(--fern);margin-bottom:.7cqw}.split p{font-size:1.5cqw}.pool{display:grid;grid-template-columns:31% 1fr;align-items:center;gap:4.5cqw}.sources{display:grid;gap:.72cqw}.sources div{font-weight:550;font-size:1.6cqw;background:#e2edde;padding:1.1cqw 1.25cqw;border-radius:.86cqw}.sources div:last-child{background:#f9e3ac}.pool h3{margin-bottom:1.2cqw}.pool article{padding-left:3cqw;border-left:solid .28cqw #a9c49b}.pool p{font-size:1.58cqw}.decision{min-height:10cqw;display:grid;grid-template-columns:31% 1fr;gap:3cqw;align-items:center;padding:1.55cqw 2cqw;border-radius:1.3cqw;background:var(--ink);color:white}.decision h3{color:var(--lime)}.decision p{font-size:1.65cqw}.end{display:grid;grid-template-columns:40% 1fr;gap:5cqw;margin:auto 0;align-items:center}.end h2{font-size:4.75cqw}.end .item{display:flex;gap:1.8cqw;padding:2.05cqw 0}.item p{margin-top:.62cqw;font-size:1.48cqw;color:#d2e5d7}.item em{font-size:2.1cqw}
+dialog{background:var(--paper);color:var(--ink);border:none;max-width:90%;width:min(840px,85vw);max-height:88dvh;border-radius:22px;padding:clamp(18px,3vw,40px);font-size:clamp(16px,1.58vw,23px)}dialog::backdrop{background:#0b241dcc}dialog h3{font-size:1.26em}dialog button{padding:.35em .6em;border-radius:.5em}.toc{display:grid;gap:.2em;margin-top:1em}.toc button{display:flex;gap:1em}.toc button[aria-current=true]{background:var(--soft)}dialog p{margin-top:1em}dialog a{display:block;color:var(--green);margin-top:.55em;font-size:.86em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line{stroke-dashoffset:0}}
+.maptext{width:63%;flex:1}.nodes button:hover:not(.sel){box-shadow:inset 0 0 0 .11cqw #739d84}
+@media(max-aspect-ratio: 1/1){
+#app{width:100%;height:100dvh;aspect-ratio:auto}
+header,footer{font-size:12px;left:4vw;right:4vw}header{top:12px}footer{bottom:12px}header b{font-size:15px}#chapter,.progress,.logo{display:none}.ctrl{padding:8px 10px}.ctrl svg{width:15px;height:15px}.arrow{width:44px;height:36px;font-size:23px}
+main{inset:62px 0 62px;overflow:auto;padding:2vw 4vw;gap:20px;justify-content:flex-start}main>*{flex-shrink:0}h1{font-size:10vw}h2,.end h2{font-size:7vw}h3,.chart strong,.result h3,.story h3,.periods h3{font-size:5.5vw}
+.deck,.intro,.story p,.input p,.result p,.grid p,.periods p,.example p,.split p,.pool p,.item p,.decision p,.callout,.callout strong,.sources div,.cta{font-size:clamp(16px,3.8vw,22px)}
+.cover{margin:0;width:100%}.cover p{max-width:none;font-size:4.7vw;margin:4vw 0}.art{position:relative;order:2;width:70%;max-height:34vh;top:0;right:0;align-self:center}
+.label,.numer small{font-size:12px}.sm,.link,.tabs button,.pick,.result .metric{font-size:14px}.intro{margin-top:12px}
+.tabs,.row{gap:6px;flex-wrap:wrap}.cta,.tabs button,.pick{padding:10px 12px;border-radius:20px}
+.columns,.grid,.example,.decision,.end,.split,.pool,.periods,.flow{display:flex;flex-direction:column;gap:14px}.callout{flex-direction:column;align-items:flex-start;gap:8px}.callout span{max-width:none!important}.chart,.result,.input,.example,.decision,.callout,.fraction,.sources div{padding:15px;border-radius:14px}.bar{height:12px}.inputs,.result{gap:10px}.merge{display:none}.periods button{padding:12px 0}.periods button:before{display:none}.fraction{font-size:16px}.numer b,.item em{font-size:24px}.end .item{padding:18px 0;gap:12px}.item p{margin-top:8px}
+.map{height:auto;min-height:320px;grid-template-columns:37% 27% 24%}.nodes button,.nodes:nth-child(3) button,.nodes:last-child button{font-size:clamp(11px,2.4vw,16px);min-height:30px;padding:5px 3px;overflow-wrap:anywhere}.nodes{gap:5px}.nodes .label{font-size:10px;overflow-wrap:anywhere}.maptext{width:100%;flex-basis:100%;font-size:14px}.nodes button.sel{box-shadow:0 0 0 2px var(--ink)}.nodes:last-child button{min-height:57px}.nodes:nth-child(3) button{min-height:44px}
+}
+
+:root{--paper:#fbfbf5;--ink:#16392e;--mid:#e5efdf;--sun:#fcf0bd;--sky:#e0eef4;--green:#146449}
+header{border-bottom:1px solid #cdd8cd;padding-bottom:.9cqw}header b{font-size:1.28cqw}#chapter{color:#53685c}
+main{top:6.7cqw;bottom:5.7cqw}h2{font-size:3.26cqw}h3{font-size:2cqw;line-height:1.13}.intro{font-size:1.67cqw;color:#445b50}.label{letter-spacing:.065em}.hero h2{font-size:3.69cqw;line-height:1.06}.hero .intro{font-size:1.83cqw;margin-top:1.3cqw}.progress button{width:2.55cqw}
+.three,.six,.four{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15cqw}.four{grid-template-columns:1fr 1fr}.pane{border-radius:1.05cqw;padding:1.65cqw 1.65cqw 1.8cqw;display:flex;flex-direction:column;gap:1cqw;background:var(--mid)}.pane:nth-child(2){background:var(--sun)}.pane:nth-child(3){background:var(--sky)}.pane p{font-size:1.54cqw}.pane p+p{border-top:1px solid #5b7d644d;padding-top:1.1cqw;margin-top:auto}.pane h3{font-size:2.18cqw}.strip{padding:1.35cqw 1.65cqw;background:var(--ink);color:#fff;border-radius:.9cqw;font-size:1.6cqw;line-height:1.28;letter-spacing:-.014em}.strip b{color:var(--lime)}.strip button{color:var(--lime);flex-shrink:0}.strip .label{color:var(--lime)}
+.pane .symbol{width:3.5cqw;height:3.5cqw;stroke-width:1.7;fill:none;stroke:var(--green);stroke-linecap:round;stroke-linejoin:round}.six button{background:white;border:1px solid #ccdacb;border-radius:.98cqw;padding:1.26cqw 1.36cqw;display:flex;flex-direction:column;gap:.8cqw;transition:background .18s}.six button[aria-pressed=true]{background:var(--mid);border-color:#5e936b}.six h3{display:flex;gap:.78cqw;align-items:baseline;font-size:1.76cqw}.six h3 em{font-size:2.03cqw}.six p{font-size:1.46cqw}.six button:hover{background:#e5f3d9}.strip.detail{min-height:6.8cqw;display:grid;grid-template-columns:22% 1fr;gap:1.2cqw;align-items:center}.strip.detail p{font-size:1.52cqw}
+.leaders{display:grid;grid-template-columns:1fr 28% 1fr;gap:1.3cqw;align-items:center}.leaders .pane:nth-child(2){text-align:center;position:relative;background:var(--sun)}.leaders .pane:nth-child(2):before,.leaders .pane:nth-child(2):after{position:absolute;content:'';background:#8aa698;height:.2cqw;width:1.3cqw;top:50%}.leaders .pane:nth-child(2):before{right:100%}.leaders .pane:nth-child(2):after{left:100%}.leaders .pane p{font-size:1.48cqw}.leaders .pane{align-self:stretch;justify-content:center;gap:.72cqw}.leaders h3{font-size:1.98cqw}
+.teamrow{display:grid;grid-template-columns:23% 1fr 1fr;gap:2cqw;align-items:center;border-top:1px solid var(--line);padding-top:1.42cqw}.teamrow p{font-size:1.4cqw}.teamrow .label{margin-bottom:.55cqw;color:var(--green)}
+.flow{min-height:23.6cqw}.valueList{display:grid;gap:.36cqw;margin-top:.62cqw}.valueList span{font-size:1.48cqw;letter-spacing:-.025em;font-weight:550;display:flex;align-items:baseline;gap:.55cqw;animation:appear .38s backwards}.valueList span:before{content:'●';color:var(--green);font-size:.77em}.flow .input:nth-child(2){background:var(--sun)}.flow .input:first-child{background:var(--mid);flex:1;align-content:center}.flow .result{animation:appear .5s .45s backwards}.flow .result h3{font-size:2.63cqw}.flow .result p{font-size:1.63cqw}.flow .result .metric{font-size:1.47cqw}.map{height:30cqw}.maptext{font-size:1.44cqw}.link{line-height:1.4}
+.whole{display:flex;height:5.7cqw;gap:.24cqw;overflow:hidden;border-radius:.83cqw}.whole div{transition:width .5s;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.15cqw;font-weight:bold;font-size:1.35cqw;text-align:center}.whole span{font-size:1.17cqw;font-weight:500}.cut{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1cqw}.cut button{border:1px solid var(--line);border-radius:.7cqw;padding:1.08cqw 1.25cqw;display:grid;gap:.5cqw;background:#fff}.cut button[aria-pressed=true]{background:var(--mid);border-color:var(--green)}.cut b{font-size:1.67cqw}.cut p{font-size:1.32cqw}.units{font-size:1.25cqw;color:var(--gray)}.legend{font-size:1.2cqw;color:var(--gray);margin-top:.7cqw}.irow{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.irow article{border-top:1px solid #b7c8ba;padding:.95cqw 0}.irow h3{font-size:1.75cqw;margin-bottom:.6cqw}.irow p{font-size:1.47cqw}.qcols .pane{min-height:15.5cqw}.qcols h3{font-size:1.95cqw}.qcols .label{color:var(--green)}.gates{display:flex;gap:1.1cqw;align-items:center;justify-content:space-between;font-weight:550}.gates span{display:inline-flex;gap:.65cqw;align-items:center;font-size:1.38cqw}.gates i{display:inline-block;width:1.03cqw;height:1.03cqw;border-radius:50%}.numer{gap:.7cqw}.numer span{font-size:1.8cqw}.numer small{font-size:1.27cqw}.fraction{padding:1.5cqw 2cqw}.stage7 .split{grid-template-columns:29% 1fr}.stage7 .split p{font-size:1.51cqw}.notesline{font-size:1.3cqw;color:var(--gray)}.cases .pane{background:#f0f3e9}.cases .pane:nth-child(2){background:var(--sun)}.cases .pane:nth-child(3){background:var(--sky)}.cases .pane:nth-child(4){background:var(--mid)}.cases .pane p{font-size:1.5cqw}.cases h3{font-size:1.89cqw}.cases .pane{gap:.68cqw;padding:1.4cqw 1.6cqw}.headline{color:var(--green);font-weight:600}.stage1 .pane{gap:1.26cqw}
+@media(max-aspect-ratio:1/1){
+main{inset:64px 0 62px}header b{font-size:16px}.three,.four,.six,.leaders,.teamrow,.irow,.strip.detail,.stage7 .split{grid-template-columns:1fr;gap:12px}.leaders .pane:nth-child(2):before,.leaders .pane:nth-child(2):after{display:none}.leaders .pane:nth-child(2){text-align:left}
+.hero h2,h2{font-size:7vw}.hero .intro,.intro,.pane p,.six p,.strip,.strip.detail p,.leaders .pane p,.teamrow p,.valueList span,.flow .result p,.irow p,.cases .pane p,.stage7 .split p,.flow .result .metric{font-size:16px}.pane h3,.six h3,.leaders h3,.irow h3,.cases h3,.qcols h3,h3,.six h3 em{font-size:20px}.flow .result h3{font-size:23px}
+.pane,.strip,.six button,.cases .pane,.cut button{padding:15px;gap:10px;border-radius:13px}.pane .symbol{display:none}.strip.detail{min-height:0}.notesline,.maptext,.label,.units,.legend,.gates span,.numer small{font-size:13px}.whole{height:75px;flex-wrap:wrap;gap:0}.whole div{font-size:14px}.whole span{font-size:10px;overflow-wrap:anywhere}.cut{grid-template-columns:1fr}.cut b,.numer span{font-size:16px}.cut p{font-size:14px}.gates{flex-wrap:wrap;gap:10px}.gates i{width:12px;height:12px}.map{height:auto}.numer{flex-wrap:wrap}.numer b{font-size:19px}.numer span{min-width:31%}.flow .result{animation:none}.stage1 .pane{gap:10px}
+}
+.dark #chapter{color:#c1d6c9}.dark header{border-color:transparent}.dark .art{top:-1.55cqw}.dark .cover{width:55%}.dark .cover p{max-width:45cqw}.dark .cover h1{letter-spacing:-.05em}.dark .cover button:hover{background:#e2ffa3}
+.stage2 .map{height:31.3cqw}.stage2 .map.seed{grid-template-columns:46% 14% 40%}.stage2 .seed .nodes:nth-child(3){align-items:center;justify-content:center}.plusmark{font-size:4.7cqw;line-height:1;font-weight:300;color:#61816b}
+.stage2 .nodes:first-of-type button{background:#e6f1e4}.stage2 .nodes:first-of-type button.hot{background:#d1edd4}
+.stage2 .nodes button{border-radius:.58cqw}.stage2 .nodes .label{font-size:1.13cqw;letter-spacing:.065em;margin-bottom:.6cqw}.stage2 .nodes:first-of-type .label{color:#126140}.stage2 .nodes:last-child .label{color:#86540d}
+.stage2 .nodes:last-child button.hot{background:#ffe5a0}.stage2 .nodes:nth-child(3) button.hot{background:#166448}.stage2 .nodes:first-of-type button:not(.hot){background:#e9ede4}.stage2 .seed .nodes:first-of-type button{font-size:1.43cqw;background:#e3f0e2}.stage2 .seed .nodes:first-of-type button:before{content:attr(data-index);font-size:1.04cqw;color:#24704b;letter-spacing:.02em;width:2.55cqw;font-variant-numeric:tabular-nums}
+.stage2 .seed .nodes button{cursor:pointer;color:var(--ink)}.stage2 .seed .nodes:last-child button{min-height:6.23cqw;background:#ffedbb;font-size:1.75cqw;padding:1.05cqw 1.25cqw;gap:1.4cqw;font-weight:600;letter-spacing:-.028em}.seed .symbol{flex-shrink:0;width:3.1cqw;height:3.1cqw;fill:none;stroke:#94620c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mapbase{min-height:4.5cqw}.mapbase p{max-width:69cqw;font-size:1.36cqw}.mapbase .pick{white-space:nowrap;display:flex;align-items:center;gap:.68cqw;padding:.95cqw 1.38cqw;font-size:1.39cqw}.mapbase .link{font-size:1.22cqw}.mapbase .maptext{min-height:4.4cqw}.mapbase button[hidden]{display:none}
+.stage2 .nodes:nth-child(3) button{padding-left:1.1cqw}.stage2 .nodes:nth-child(3) button:last-child{border:1.7px dashed #59846a}.stage2 .nodes:nth-child(3) button.hot:last-child{background:#e3f1df;color:var(--ink)}
+.stage2 .mapseedhead{display:flex;align-items:center;justify-content:space-between}.mapseedhead button{font-size:1.25cqw}.stage2 .mapseedhead h2{font-size:3.12cqw}.stage2 .mapseedhead h2 em{white-space:nowrap}
+.map path{stroke-linecap:round}.map path.weave{stroke-dasharray:1;animation:weave .98s ease-in-out var(--delay) both}.map .packet{fill:none;stroke-dasharray:.016 1.1;stroke-width:5.7;animation:travel .73s ease-in-out var(--delay) both}
+@keyframes weave{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}72%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.53}}
+@keyframes travel{0%{stroke-dashoffset:.02;opacity:0}10%{opacity:1}84%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@media(max-aspect-ratio:1/1){
+.dark .cover{width:100%}.dark .cover p{max-width:none}.dark .art{top:0}.stage2 .map,.stage2 .map.seed{height:auto}.stage2 .map.seed{grid-template-columns:54% 6% 40%}.seed .symbol{display:none}.stage2 .seed .nodes:first-of-type button:before{display:none}.stage2 .seed .nodes:first-of-type button,.stage2 .seed .nodes:last-child button{font-size:13px;padding:5px 6px;border-radius:6px;min-height:30px}
+.stage2 .seed .nodes:last-child button{min-height:85px}.stage2 .nodes .label{font-size:10px;overflow-wrap:anywhere;letter-spacing:.015em;margin-bottom:5px}.stage2 .mapseedhead h2{font-size:6.3vw}.mapbase .maptext,.mapbase p,.mapbase .link,.mapbase .pick,.mapseedhead button{font-size:14px;max-width:none}.mapbase .pick{padding:10px 14px}.mapbase,.mapseedhead{gap:9px;flex-wrap:wrap}.mapbase .maptext{min-height:0}.stage2 .mapseedhead h2 em{white-space:normal}.map .packet{stroke-width:3}.stage2 .nodes:nth-child(3) button{font-size:11px}
+}
+.stage2 .map.seed.origin{grid-template-columns:37.5% 5% 57.5%}
+.stage2 .seed .nodes:first-of-type button:before{display:none}
+.stage2 .map .nodes:first-of-type button{padding:.1cqw .65cqw;gap:.68cqw;min-height:2.44cqw}
+.stage2 .map.origin .nodes:first-of-type button{font-size:1.35cqw}
+.mini{flex-shrink:0;width:1.86cqw;height:1.86cqw;overflow:visible}
+.seed .mini{width:2.02cqw;height:2.02cqw}
+.stage2 .origin .plusmark{font-size:3.1cqw}
+.stage2 .origin .nodes:last-child{justify-content:flex-start}
+.origin .strategy{margin:auto 0;cursor:pointer}
+.strategy{width:100%;container-type:inline-size}
+.matrix{background:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66cqw .56cqw;font-family:Arial,sans-serif;line-height:1.17;color:#242629;font-size:1.52cqw;letter-spacing:-.012em;font-weight:400}
+.matrix .big{grid-column:span 3}.matrix .wide{grid-column:span 2}
+.matrix .green{background:#5db971;color:white;display:flex;align-items:center;padding:.5cqw 1.65cqw;gap:2.25cqw;min-height:5.7cqw}
+.matrix .green.big{min-height:6.14cqw}
+.matrix strong{font-size:3.95cqw;line-height:1}.matrix b{display:block;font-size:1.94cqw;line-height:1.04;font-weight:bold}
+.matrix small{display:block;font-size:1.43cqw;margin-top:.32cqw;line-height:1.07;letter-spacing:-.012em}
+.matrix .cell,.matrix .growth{background:#f2f2f2;padding:1.04cqw 1.38cqw .85cqw 1.62cqw}
+.matrix .cell b{color:#47a361;min-height:4.08cqw}
+.matrix ul{margin:0;padding:0;list-style:none}.matrix li,.matrix .wide.cell>div{padding-left:3.65cqw;margin-bottom:.34cqw;position:relative}
+.matrix li:before,.matrix .cell.wide>div:before,.matrix .cell.wide span:before{content:'•';position:absolute;left:.48cqw;font-size:1.21cqw;line-height:1.45}
+.matrix .cell.wide span{display:block;margin-top:.35cqw}.matrix .cell.wide{padding:.96cqw 1.04cqw .62cqw 1.6cqw}
+.matrix .growth{padding:.12cqw 1.55cqw .8cqw 2.08cqw;font-size:1.41cqw;line-height:1.23}
+.matrix .growth b{color:#55af6b;font-size:4.7cqw;margin-bottom:.5cqw}
+.matrix .cell.wide [data-pick]{padding-top:.08cqw;padding-bottom:.08cqw}
+.stage2 .origin .nodes:last-child .label{margin-bottom:0}
+#modal.wideMode{width:min(96vw,164dvh);max-width:96vw;padding:clamp(10px,2.1vw,36px);max-height:96dvh}
+.wideMode #mb{margin-top:1em}.wideMode .strategy{container-type:inline-size}
+.stage2 .map.seed .nodes:last-child{z-index:3}.stage2 .map:not(.seed) .nodes:first-of-type button{font-size:1.235cqw}
+@media (max-aspect-ratio:1/1){
+.stage2 .map.seed.origin{display:flex;flex-direction:column;gap:12px}
+.stage2 .map.origin .nodes:first-of-type{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.stage2 .map.origin .nodes:first-of-type .label{grid-column:span 2}
+.stage2 .map.origin .nodes:nth-child(3){display:none}
+.stage2 .map .nodes:first-of-type button,.stage2 .map.seed .nodes:first-of-type button,.stage2 .map.origin .nodes:first-of-type button{font-size:clamp(11px,2.9vw,16px);min-height:33px;padding:4px;gap:6px;line-height:1.1}
+.stage2 .map:not(.seed) .nodes:first-of-type button{font-size:clamp(10.5px,2.65vw,14px)}
+.mini,.seed .mini{width:19px;height:19px}
+#modal.wideMode #mb{overflow-x:auto}.wideMode .strategy{min-width:805px}
+.stage2 .map.seed:not(.origin) .nodes:first-of-type button{min-height:30px}
+.stage2 .map.seed .nodes:last-child button{min-height:72px}
+}
+.valueList span:has(svg):before{display:none}.valueList span:has(svg){align-items:center}.valueList span .mini{max-width:1.28em;max-height:1.28em}.stage3 .orgHead,.stage3 .orgChoose{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
+.stage3 .orgChoose .muted{font-size:1.22cqw}
+.orgChart{display:grid;grid-template-columns:61.5% 5.2% 33.3%;min-height:28.2cqw}
+.orgChart section{border-radius:1.45cqw;display:flex;flex-direction:column;padding:1.34cqw 1.45cqw 1.52cqw}
+.orgChart h3{display:flex;gap:.7cqw;align-items:center;font-size:1.8cqw;letter-spacing:-.03em}
+.orgChart .core{background:#e5efdf;border:1px solid #cfe0c8}
+.orgChart .temp{background:#fffaf0;border:2px dashed #cca948;gap:1.1cqw}
+.orgChart .temp h3{color:#785513}
+.orgChart .symbol{height:2.05cqw;width:2.05cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.orgChart .leadpair{display:grid;grid-template-columns:1fr 1fr;gap:1.42cqw;margin-top:1.04cqw;position:relative}
+.orgChart .role{display:flex;flex-direction:column;gap:.44cqw;padding:1.2cqw 1.28cqw;border-radius:.9cqw;background:#fff;position:relative}
+.orgChart .leadpair .role:first-child{background:#12523d;color:white}
+.orgChart .leadpair .role:last-child{background:#d6e8ed}
+.orgChart .role .label{font-size:1.03cqw;letter-spacing:.054em;display:flex;align-items:center;gap:.53cqw}
+.orgChart .role .label svg{height:1.35cqw;width:1.35cqw}
+.orgChart .leadpair .role:first-child .label{color:#d7fb8b}
+.orgChart .role b{font-size:1.79cqw;letter-spacing:-.035em;line-height:1.1}
+.orgChart .role p{font-size:1.32cqw;line-height:1.23}
+.orgChart .leadpair:before{content:'';position:absolute;top:50%;height:.18cqw;left:46%;right:46%;background:#609277}
+.orgChart .leadpair:after{content:'+';display:grid;place-items:center;position:absolute;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);width:1.9cqw;height:1.9cqw;background:#fff;color:#296749;box-shadow:0 0 0 1px #bcd8c4;line-height:1;font-size:1.4cqw;font-weight:600}
+.orgChart .branchOrg{display:block;width:100%;height:2.7cqw;flex:0 0 2.7cqw;overflow:visible}
+.orgChart .crew{display:grid;grid-template-columns:repeat(3,1fr);gap:.88cqw;flex:1}
+.orgChart .crew .role{justify-content:center;padding:.87cqw 1cqw;text-align:center;gap:.44cqw}
+.orgChart .crew .role b{font-size:1.47cqw;line-height:1.14}
+.orgChart .crew .role p{font-size:1.22cqw;color:#42604d;line-height:1.2}
+.orgChart .crew .role .symbol{margin:0 auto .05cqw;color:var(--green);height:1.83cqw;width:1.83cqw}
+.orgChart .bridge{position:relative;display:grid;place-items:center}
+.orgChart .bridge svg{width:100%;height:2.2cqw;overflow:visible}
+.orgChart .temp .job{font-size:1.59cqw;font-weight:630;line-height:1.17;color:#523d14;letter-spacing:-.025em;background:#fde9ae;padding:1cqw 1.2cqw;border-radius:.85cqw}
+.orgChart .guests{display:flex;flex-direction:column;justify-content:space-evenly;gap:.76cqw;flex:1}
+.orgChart .guest{display:grid;grid-template-columns:1.6cqw auto;gap:.68cqw;align-items:baseline;color:#263f33;line-height:1.18}
+.orgChart .guest b{font-size:1.47cqw;letter-spacing:-.022em}
+.orgChart .guest p{font-size:1.26cqw;margin-top:.18cqw;line-height:1.19;color:#4f6252}
+.orgChart .guest i{width:1.55cqw;height:1.55cqw;border-radius:50%;border:1.4px solid #bd993a;color:#94660e;display:grid;place-items:center;font:550 1.3cqw/1 Arial;align-self:start}
+.orgFoot{font-size:1.47cqw;line-height:1.28}
+.orgChart .temp,.orgChart .crew{animation:appear .32s ease-out backwards}.orgChart .crew{animation-delay:.11s}.orgChart .temp{animation-delay:.22s}
+@media(max-aspect-ratio:1/1){
+.stage3 .orgChoose{flex-direction:column;align-items:start;gap:10px}.stage3 .orgChoose .muted{font-size:13px}
+.orgChart{display:flex;flex-direction:column;gap:0;min-height:0}.orgChart section{padding:14px;border-radius:15px}.orgChart h3{font-size:19px;gap:8px}.orgChart .symbol{height:23px;width:23px}.orgChart .leadpair{margin-top:12px;gap:9px}
+.orgChart .role{padding:12px 10px;gap:6px;border-radius:10px;overflow-wrap:anywhere;min-width:0}.orgChart .role b{font-size:17px}.orgChart .role .label{font-size:10px;letter-spacing:.02em}.orgChart .role .label svg{display:none}.orgChart .role p{font-size:13px}
+.orgChart .leadpair:after{width:18px;height:18px;font-size:15px}.orgChart .branchOrg{height:23px;flex-basis:23px}.orgChart .crew{gap:5px}.orgChart .crew .role{padding:9px 5px;gap:5px}.orgChart .crew .role b{font-size:12px}.orgChart .crew .role p{font-size:11.5px}.orgChart .crew .role .symbol{width:20px;height:20px}
+.orgChart .temp{gap:12px}.orgChart .bridge{height:32px}.orgChart .bridge svg{width:32px;height:14px;transform:rotate(90deg)}
+.orgChart .temp .job{font-size:17px;padding:12px;border-radius:10px}.orgChart .guests{gap:12px}.orgChart .guest{grid-template-columns:19px auto;gap:8px}.orgChart .guest b{font-size:16px}.orgChart .guest p{font-size:14px}.orgChart .guest i{height:18px;width:18px;font-size:15px}.orgFoot{font-size:15px}
+}
+.pfFlow{display:grid;grid-template-columns:37% 18% 45%;height:28.2cqw;flex:none}
+.pfSources,.pfQueue{display:grid;gap:.65cqw;grid-template-rows:2.35cqw repeat(3,1fr)}
+.pfQueue{grid-template-rows:2.35cqw repeat(4,1fr)}
+.pfHeading,.pfLine,.pfFoot,.pfTags,.pfTask,.pfSource strong{display:flex;align-items:center}
+.pfHeading,.pfLine,.pfFoot{justify-content:space-between}
+.pfHeading h3{font-size:1.88cqw}
+.pfHeading>span{font-size:1.2cqw;color:var(--gray)}
+.pfSource,.pfTask{border-radius:1cqw;text-align:left;transition:opacity .22s,box-shadow .22s}
+.pfSource{background:var(--wash);padding:.5cqw 1.24cqw;display:flex;flex-direction:column;justify-content:center;gap:.17cqw}
+.pfSource strong{font-size:1.62cqw;gap:.58cqw;letter-spacing:-.03em;margin-bottom:.12cqw}
+.pfSource .mini{width:2.03cqw;height:2.03cqw}
+.pfLine{font-size:1.35cqw;letter-spacing:-.018em;line-height:1.27;padding-left:2.61cqw;transition:opacity .22s}
+.pfLine.pfOther{color:#53685c}
+.pfOther small{font-size:1.06cqw;border:1px solid #afbfab;border-radius:3cqw;padding:0 .52cqw}
+.pfTask{background:white;border:1px solid #cbd6c9;gap:1.22cqw;padding:.5cqw 1.22cqw}
+.pfIndex{color:#687c6e;font-size:1.58cqw;letter-spacing:-.05em;font-weight:500;min-width:2cqw}
+.pfJob{display:grid;gap:.3cqw}
+.pfJob strong{font-size:1.56cqw;font-weight:650;letter-spacing:-.035em}
+.pfTags{gap:.44cqw}
+.pfTags>span{font-size:1.03cqw;line-height:1.4;padding:.02cqw .57cqw;color:var(--accent);background:var(--wash);border-radius:1cqw;font-weight:600}
+.pfTags small{font-size:1.07cqw;color:var(--gray);margin-left:.27cqw}
+.pfLinks{width:100%;height:100%;overflow:visible;pointer-events:none}
+.pfRoute{transition:opacity .22s}
+.pfLinks:not(.pfStatic) .pfPath{stroke-dasharray:1;animation:pfDrawIn .64s var(--wait) both}
+.pfLinks:not(.pfStatic) .pfTip{animation:pfFadeIn .15s calc(var(--wait) + .47s) both}
+@keyframes pfDrawIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pfFadeIn{from{opacity:0}to{opacity:1}}
+.pfSource[aria-pressed=true],.pfTask[aria-pressed=true],.pfSource:hover,.pfTask:hover{box-shadow:inset 0 0 0 2px var(--accent,var(--green));filter:none}
+.pfDim{opacity:.33}.pfRoute.pfDim{opacity:.12}.pfDim:hover{opacity:.85}
+.pfFoot{gap:1.1cqw;min-height:5.7cqw;padding:.63cqw 1.42cqw;font-size:1.47cqw;letter-spacing:-.02em}
+.pfFoot .ctrl,.pfCapacity .ctrl{font-size:1.29cqw;font-weight:550;padding:.63cqw 1.03cqw;border-color:#78987f}
+.pfFoot .ctrl:hover{color:var(--ink);background:var(--lime)}
+.pfCapacity h2{font-size:3.26cqw}
+@media(max-aspect-ratio:1/1){
+.pfFlow{display:flex;height:auto;flex-direction:column;gap:18px}.pfLinks{display:none}.pfSources,.pfQueue{gap:6px;grid-template-rows:auto;grid-auto-rows:auto}
+.pfHeading h3{font-size:20px}.pfHeading>span{font-size:13px}.pfSource,.pfTask{border-radius:12px;padding:10px 12px;gap:4px}
+.pfSource .mini{width:22px;height:22px}.pfSource strong{gap:6px;font-size:17px}.pfLine{padding:0;font-size:14px;gap:3px;flex-wrap:wrap}.pfOther small{font-size:12px;padding:1px 5px}
+.pfTask{gap:12px}.pfIndex{font-size:18px}.pfJob{gap:5px}.pfJob strong{font-size:16px}.pfTags{gap:5px;flex-wrap:wrap}.pfTags span,.pfTags small{font-size:12px;padding:1px 6px;border-radius:12px}
+.pfFoot,.pfCapacity{flex-direction:column;align-items:start;gap:10px}.pfFoot{padding:14px;font-size:16px}.pfFoot .ctrl,.pfCapacity .ctrl{font-size:14px;padding:8px 12px}.pfCapacity h2{font-size:7vw}
+}
+.orgChart .joint{display:grid;align-content:center;justify-items:center;gap:.65cqw;background:#fff;border-radius:1cqw;margin-top:1.04cqw;padding:1.4cqw 1cqw;min-height:9.75cqw;text-align:center}
+.orgChart .joint strong{display:flex;align-items:center;gap:1.18cqw;letter-spacing:-.03em;font-size:2cqw;line-height:1.1}
+.orgChart .joint strong i{font-style:normal;color:var(--fern);font-size:2.2cqw}
+.orgChart .joint p{max-width:38cqw;font-size:1.42cqw}
+.orgChart .joint+.branchOrg{height:2.7cqw}
+.prSteps{display:grid;grid-template-columns:1fr 4.8cqw 1fr;align-items:stretch}
+.prSteps section{padding:1.8cqw 2cqw;border-radius:1.5cqw;background:#e1efda;display:flex;flex-direction:column;gap:1.25cqw}
+.prSteps section:last-child{background:#e1eef3}
+.prSteps .prTop{display:flex;align-items:center;justify-content:space-between;color:#166541}
+.prSteps section:last-child .prTop,.prSteps section:last-child .prCase .label{color:#295c77}
+.prTop .mini{width:3.2cqw;height:3.2cqw}
+.prSteps .label{font-size:1.12cqw;letter-spacing:.06em}
+.prSteps h3{font-size:2.63cqw;max-width:34cqw;line-height:1.08;text-wrap:balance}
+.prSteps p{font-size:1.57cqw;line-height:1.32}
+.prSteps section>p{margin-bottom:auto}
+.prCase{display:grid;align-content:start;gap:.55cqw;border-radius:.94cqw;background:#ffffffdc;padding:1.25cqw 1.4cqw;min-height:10.1cqw}
+.prCase .label{font-size:1.01cqw;color:#166541}
+.prCase strong{font-size:1.79cqw;letter-spacing:-.03em}
+.prCase p{font-size:1.43cqw}
+.prArrow{align-self:center;text-align:center;font-size:3.35cqw;color:var(--green)}
+.prMath{display:grid;gap:2cqw;grid-template-columns:auto auto 1fr;align-items:center;background:#e1efda;border-radius:1.25cqw;padding:1.45cqw 2cqw;letter-spacing:-.03em;font-size:1.93cqw}
+.prMath span{display:block;color:var(--gray);font-size:1.3cqw;margin-top:.25cqw;letter-spacing:0}
+.prRatio{font-weight:bold;text-align:center}
+.prRatio div{border-bottom:2px solid var(--ink);padding-bottom:.65cqw;margin-bottom:.65cqw}
+.prGrid table{width:100%;border-collapse:collapse;font-size:1.52cqw;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.prGrid th,.prGrid td{text-align:center;border-bottom:1px solid var(--line);padding:.94cqw 1cqw}
+.prGrid th:first-child{text-align:left}
+.prGrid thead th{font-weight:500;color:var(--gray);font-size:1.27cqw}
+.prGrid .prKey{background:#e1efda;color:#075b3e;font-weight:bold}
+.prGrid tbody tr:first-child .prKey{background:var(--green);color:white}
+.prResult{font-size:1.48cqw;min-height:6.5cqw;align-content:center}
+@media(max-aspect-ratio:1/1){
+.orgChart .joint{margin-top:12px;padding:12px 8px;gap:6px;border-radius:12px}
+.orgChart .joint strong,.orgChart .joint strong i{font-size:19px;gap:7px}.orgChart .joint p{max-width:none;font-size:14px}
+.prSteps{display:flex;flex-direction:column}.prArrow{transform:rotate(90deg);font-size:26px}
+.prSteps section{gap:12px;padding:16px;border-radius:15px}.prTop .mini{width:28px;height:28px}
+.prSteps h3{max-width:none;font-size:23px}.prSteps p,.prCase p,.prResult{font-size:16px}
+.prSteps .label,.prCase .label{font-size:11px}.prCase{gap:6px;border-radius:10px;padding:12px}.prCase strong{font-size:18px}
+.prMath{display:flex;flex-direction:column;font-size:17px;padding:12px;gap:6px;text-align:center}.prMath span{font-size:13px}
+.prOptions{align-items:flex-start;flex-direction:column;gap:10px}.prOptions .tabs button{font-size:13px;padding:8px}.prGrid table,.prGrid thead th{font-size:12px}.prGrid th,.prGrid td{padding:8px 2px}.prGrid th:nth-child(2),.prGrid th:nth-child(3),.prGrid td:nth-child(2),.prGrid td:nth-child(3){display:none}
+}
+</style></head>
+<body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" onclick="menu()">Слайды</button><button class="ctrl" onclick="copySlide(this)" title="Скопировать ссылку на слайд">Ссылка</button><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
+<main id="stage"></main><footer><div class="row"><span id="count"></span><div class="progress"></div></div><div class="row tight"><button class="ctrl" onclick="jump(1)">Карта стримов</button><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
+<dialog id="modal"><div class="row"><h3 id="mt"></h3><button onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button></div><div id="mb"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), stage=$('#stage'), modal=$('#modal');
+const values=['Быстро и удобно получить заказ','Понимать условия и статус доставки','Найти в наличии всё нужное','Понять, подходит ли мне товар','Легко собрать и оплатить корзину','Получать подходящие предложения','Узнавать о полезном вовремя','Получать выгоду от своих покупок','Легко решить проблему','Легко выбирать полезное','Помнить, что купить для дома'];
+const focuses=['Доставка 2.0 и лучший сервис','Развитие корзины покупателя','ЗОЖ в продуктах и приложении','Рост числа гибридных покупателей'];
+const streams=[
+['Доставка','Развитие доставки',[0,1,2],0,'Получить всё нужное вовремя и понимать, когда привезут заказ.','Как расширить доступный ассортимент и сохранить удобный срок доставки?','Покупатель собирает всю корзину и получает заказ в обещанный срок.','Доступность ассортимента, доля опозданий, стоимость доставки заказа.'],
+['Покупатель','Развитие покупателя',[3,6,7],1,'Понять, стоит ли пробовать новое, и получить подходящее предложение вовремя.','Как помочь покупателю открыть новые категории и вернуться за ними?','Покупатель открывает новую категорию и возвращается за ней без скидки.','Повторные покупки в новой категории и прирост выручки по действующей базе.'],
+['Лёгкий ЗОЖ','Лёгкий ЗОЖ',[3,9],2,'Без лишних усилий понять состав и выбрать подходящий продукт.','Как упростить выбор полезных продуктов в магазине и приложении?','Покупатель быстрее находит продукт, который подходит ему по составу.','Число действий до выбора и доля покупателей, которые справились с задачей.'],
+['Магазин','Цифровой опыт в магазине',[3,4],3,'Быстро разобраться в товаре у полки и легко оплатить покупку.','Как сделать приложение полезным в магазине, чтобы покупатель пользовался обоими каналами?','Покупатель использует приложение у полки и продолжает покупать в обоих каналах.','Доля покупателей в обоих каналах и повторное использование приложения в магазине.'],
+['Онлайн','Скорость и удобство онлайн',[3,4,5,6,7,8,10],-1,'Вспомнить нужное, разобраться в товарах, быстро собрать и оплатить заказ.','Выбираем, где покупатель теряет больше всего времени по пути к заказу.','Покупатель оформляет привычный заказ за меньшее число действий.','Время до оплаты, число шагов и конверсия в заказ.'],
+['Поддержка?','Развитие поддержки?',[8],-1,'Быстро получить решение, если с покупкой что-то пошло не так.','Обсуждаем, нужен ли отдельный стрим или эту задачу решим в рамках клиентского пути.','Покупатель решает проблему с первого обращения.','Время до решения и доля повторных обращений.']
+];
+function tabs(list,idx,fn){return '<div class="tabs">'+list.map((t,i)=>'<button aria-pressed="'+(i===idx)+'" onclick="'+fn+'('+i+')">'+t+'</button>').join('')+'</div>'}
+function title(t,p=''){return '<div><h2>'+t+'</h2>'+(p?'<p class="intro">'+p+'</p>':'')+'</div>'}
+
+let n=0,s=0,all=false,team=0,plan=0,step=0,formula=0,selected=['s',0]
+const titles=['Бизнес и продукт','Как формируем стримы','Состав и роли','Портфели и общий бэклог','Как работаем над идеей','Работа на квартал','Приоритизация','Договорённости стрима','Пример · Доставка','Пример · Лёгкий ЗОЖ'];
+const groups=['Совет по делам доставки','Стрим развития покупателя','Стрим ЗОЖ','Стрим «Офлайн-путь в МП»','Стрим CJM','Совет ГЛ'];
+const asks=['Расширить доступный ассортимент и сохранить удобный срок доставки.','Помочь покупателям освоить новые категории товаров.','Упростить выбор полезных продуктов в магазине и приложении.','Помочь покупателям пользоваться и магазинами, и доставкой.','Упростить путь от выбора товара до оплаты заказа.','Нужно ли выделять помощь покупателю в отдельный стрим?'];
+const bullets=[null,null,null,null,['Быстро найти подходящие товары','Собрать и оплатить корзину','Легко решить проблему'],null]
+function triple(rows,extras=''){return '<div class="three '+extras+'">'+rows.map(([t,d,e,ico])=>`<article class="pane">${ico||''}<h3>${t}</h3><p>${d}</p>${e?'<p>'+e+'</p>':''}</article>`).join('')+'</div>'}
+function icon(d){return `<svg class="symbol" viewBox="0 0 36 36"><path d="${d}"/></svg>`}
+const art=`<svg class="art" viewBox="0 0 640 610" aria-hidden="true">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#132f26" opacity=".22"/></pattern></defs>
+<g fill="none" stroke="#477359" stroke-width="2"><circle cx="336" cy="311" r="270"/><circle cx="336" cy="311" r="221"/><path d="M37 339C64 26 508 576 616 223M74 161C215 473 503 43 581 460"/></g>
+<circle cx="109" cy="166" r="11" fill="#d6fa74"/><circle cx="566" cy="453" r="11" fill="#ffca5c"/><circle cx="531" cy="124" r="12" fill="#ff7451"/>
+<g transform="rotate(-8 315 320)">
+<path d="M132 367L95 185Q90 165 114 166L256 180L279 366" fill="#80c9ab"/><path d="M110 196L255 210L268 262L120 251Z" fill="#f3f6e8"/>
+<path d="M202 357L216 101Q220 29 272 43Q310 53 302 113L285 350Z" fill="#ffc34c"/><path d="M216 136L265 102M214 189L261 156M211 239L258 206" stroke="#d48034" stroke-width="18" stroke-linecap="round"/>
+<path d="M383 378Q280 313 316 271C260 146 357 171 357 171C382 91 417 132 427 156C480 69 569 136 509 201C597 191 562 281 511 284Q504 341 383 378Z" fill="#35b778"/>
+<path d="M374 380Q403 289 473 170M422 264L404 192M422 264L507 237M396 318L360 249" fill="none" stroke="#15573d" stroke-width="10" stroke-linecap="round"/>
+<circle cx="317" cy="292" r="89" fill="#ff7451"/><path d="M318 225Q309 180 266 172Q265 217 318 225M318 225Q343 172 383 207Q357 247 318 225" fill="#d6fa74"/>
+<path d="M146 286Q191 212 235 278T220 394L132 372Z" fill="#ffce69"/>
+<path d="M105 295H537L488 490Q483 510 461 510H181Q158 510 153 485Z" fill="#d6fa74"/>
+<path d="M421 295H537L488 490Q483 510 461 510H399Z" fill="url(#dots)"/>
+<path d="M93 308H549" stroke="#efffc1" stroke-width="41" stroke-linecap="round"/>
+<g stroke="#112f26" fill="none" stroke-width="18" stroke-linecap="round"><path d="M218 309L348 160M422 309L292 160"/><path d="M198 380L211 462M255 380L262 462M317 380V462M377 380L371 462M438 380L425 462"/></g>
+<circle cx="218" cy="309" r="17" fill="#127450"/><circle cx="422" cy="309" r="17" fill="#127450"/></g></svg>`;
+function cover(){return art+'<div class="cover"><div class="label" style="margin-bottom:2.4cqw">Для обсуждения &nbsp; / &nbsp; Декабрь 2026</div><h1>Как формируем<br>стримы <em>вокруг<br>покупателя</em></h1><p>Как бизнес и продукт выбирают общую цель и собирают портфель инициатив на квартал.</p><button class="cta" onclick="jump(0)">Начать показ <span>→</span></button></div>'}
+
+function intro(){return `<div class="hero"><h2>Объединяемся вокруг того,<br>что <em>важно покупателю</em></h2><p class="intro">Стрим — это несколько команд, которые вместе работают над общей целью.</p></div>`+triple([
+['Бизнес-команды','Знают рынок, ассортимент и то, что обещаем покупателю.','Ведут свои инициативы в рамках общего плана.',icon('M4 16v15h28V16M2 12l4-8h24l4 8M2 12a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0H2M14 31v-9h8v9')],
+['Вместе','Решаем, что изменить для покупателя и как поймём, что получилось.','Договариваемся, что делаем сами, а что вместе.',icon('M23 18a10 10 0 1 1-20 0 10 10 0 1 1 20 0M33 18a10 10 0 1 1-20 0 10 10 0 1 1 20 0')],
+['Команды продукта','Знают клиентский путь, данные и возможности цифровых продуктов.','Ведут свои инициативы и помогают найти решение.',icon('M12 2h12q4 0 4 4v24q0 4-4 4H12q-4 0-4-4V6q0-4 4-4M15 6h6M16 30h4M12 18l4 4 8-8')]
+])+'<div class="strip"><b>Работаем на общий результат.</b> Каждая команда сохраняет самостоятельность в своей области.</div>'}
+function stream(i){s=i;render()}
+const focusIcons=[
+'M2 8h19v18H12m-7 0H2v-8M21 13h7l6 8v5h-3m-7 0h-3M1 12h10M1 16h6M12 27a4 4 0 1 1-8 0 4 4 0 1 1 8 0M31 27a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+'M3 13h30l-5 18H8L3 13ZM9 13l6-10M27 13 21 3M12 19l1 6m5-6v6m6-6-1 6',
+'M6 25C0 5 21 11 31 3c2 17-3 31-23 25M4 33 23 14M14 23l1-8m3 4 7-1',
+'M2 16V9l3-6h14l3 6v3M2 9h20M4 15v15h9M4 10q4 8 8 0 2 4 5 3M10 30V20h4M22 14h10q2 0 2 2v15q0 2-2 2H21q-2 0-2-2V16q0-2 3-2ZM25 29h3'
+];
+let phase='seed', playing=false, fadeEnd, pending=false;
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const minis=[
+'<path fill="#32a56a" d="M3 9h17v15H3z"/><path fill="#ffca55" d="M20 14h5l5 6v4H20z"/><path d="M3 13h8M1 17h7" stroke="#fff"/><circle cx="9" cy="25" r="3" fill="white"/><circle cx="25" cy="25" r="3" fill="white"/>',
+'<rect x="7" y="2.5" width="18" height="27" rx="4" fill="white"/><path d="M13 6h6M14 26h4"/><circle cx="16" cy="15.5" r="6.8" fill="#71c9a0"/><path d="M16 11v5l3 2"/>',
+'<path d="M3 14h26l-3 13H6z" fill="#ffbc5f"/><path d="M7 14 12 5M25 14 20 5M11 18v5m5-5v5m5-5v5"/><circle cx="17" cy="9" r="4.8" fill="#ff816d"/><path d="M17 6q1-5 6-4-1 5-6 4" fill="#39a66c"/>',
+'<path d="M6 4h15l4 4v19H6z" fill="#fff"/><path d="M10 9h9m-9 4h6"/><circle cx="20" cy="20" r="7" fill="#acdafa"/><path d="M25 25l5 5M17 20l2 2 4-4"/>',
+'<path fill="#71c9a0" d="M6 9h23l-4 12H9z"/><path d="M2 4h3l4 17h15M14 15l3 2 5-5"/><circle cx="11" cy="26" r="2.6" fill="white"/><circle cx="23" cy="26" r="2.6" fill="white"/>',
+'<rect x="3" y="7" width="21" height="22" rx="4" fill="#fff"/><path d="M14 24 7 17a3.7 3.7 0 0 1 6-4l1 1 1-1a3.7 3.7 0 0 1 6 4z" fill="#ff8275"/><path d="M25 2l1.5 4.5L31 8l-4.5 1.5L25 14l-1.5-4.5L19 8l4.5-1.5z" fill="#ffce55"/>',
+'<path d="M13 24q3 10 7 0" fill="#fff"/><path d="M16 4q-9 1-9 11c0 3-2 5-4 8h26q-4-4-4-8 0-10-9-11" fill="#ffce54"/><circle cx="24" cy="7" r="5" fill="#ff8367"/><path d="M10 15q0-4 3-6" stroke="#fff"/>',
+'<path d="M3 5h14l13 13-12 12L3 15z" fill="#59bd86"/><circle cx="9" cy="10" r="2" fill="white"/><g stroke="#fff" stroke-width="2.3"><path d="M14 21l8-8M15 14h.1M21 20h.1"/></g>',
+'<path d="M3 6q0-3 4-3h18q4 0 4 4v13q0 4-4 4H14l-8 6v-6q-3 0-3-4z" fill="#afdffa"/><path d="M10 14l4 4 8-9" stroke-width="2.6"/>',
+'<path d="M15 22Q-3 22 3 6q17-1 12 16z" fill="#a5d670"/><path d="M15 25Q10 5 29 3q4 20-14 22" fill="#3ab17a"/><path d="M14 30q2-12 10-19M9 13l6 9"/>',
+'<rect x="6" y="4" width="21" height="25" rx="3" fill="white"/><rect x="11" y="2" width="11" height="5" rx="1.5" fill="#ffca52"/><path d="M10 13l2 2 3-4m-5 10 2 2 3-4" stroke="#18905e" stroke-width="2.2"/><path d="M18 14h5m-5 8h5"/>'
+];
+function mini(i){return '<svg viewBox="0 0 32 32" class="mini" aria-hidden="true" fill="none" stroke="#174735" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">'+minis[i]+'</svg>'}
+function strategyTable(){return `<div class="strategy"><div class="matrix">
+<div class="green big"><strong>1</strong><div><b>Проверка больших гипотез для масштабирования</b><small>Какие идеи стоит проверить перед масштабированием?</small></div></div>
+<div class="cell"><b>Развитие регионов</b><ul><li>География присутствия</li><li>Новые форматы</li><li>Производство и логистика</li></ul></div>
+<div class="cell" data-pick="2"><b>ЗОЖ</b><ul><li>Приложение для здорового<br>образа жизни</li><li>Концепция по продуктам</li><li>Изменение<br>бренд-позиционирования</li></ul></div>
+<div class="cell"><b>Масштабируемая модель<br>бизнеса</b><ul><li>Масштабируемая модель оффлайна и онлайна через технологии</li><li>Роботизация —<br>по каждому направлению</li><li>Искусственный интеллект</li></ul></div>
+<div class="green wide"><strong>2</strong><div><b>Эффективность</b><small>Какие изменения в работе команд принесут результат?</small></div></div>
+<div class="green"><strong>3</strong><b>Умеренный рост</b></div>
+<div class="cell wide"><div data-pick="3">Перевод клиентов в гибридных — эта когорта лучше всех развивается в сети</div><div data-pick="1">Развитие корзины покупателя</div><div data-pick="0">Идеальная конфигурация доставки ДС + ВС. Лучший сервис (ассортимент, доступность, опоздания, несобранные)<br><span>Концепция доставки 2.0</span></div></div>
+<div class="growth"><b>Рост</b>Проверяем новые направления и повышаем эффективность текущих сервисов.</div>
+</div></div>`}
+function enlarge(){const el=$('#modal');el.classList.add('wideMode');el.addEventListener('close',()=>el.classList.remove('wideMode'),{once:true});popup('Фокусы компании · пример',strategyTable())}
+function toTable(){clearShow();phase='table';all=true;render()}
+function extract(){
+ if(n!==1||phase!=='table')return;
+ clearShow();
+ const panel=$('.strategy'), oldBox=panel.getBoundingClientRect(), mainBox=stage.getBoundingClientRect();
+ const spots=[0,1,2,3].map(i=>panel.querySelector('[data-pick="'+i+'"]').getBoundingClientRect());
+ const mobile=matchMedia('(max-aspect-ratio:1/1)').matches;
+ phase='seed';all=true;render();
+ if(reduce())return;
+ const opt={fill:'backwards',easing:'cubic-bezier(.16,.76,.25,1)'};
+ const before=panel.cloneNode(true);
+ before.classList.add('fading');
+ Object.assign(before.style,{position:'absolute',top:(oldBox.top-mainBox.top+stage.scrollTop)+'px',left:(oldBox.left-mainBox.left)+'px',width:oldBox.width+'px',height:oldBox.height+'px',pointerEvents:'none',zIndex:'2'});
+ before.setAttribute('aria-hidden','true');stage.append(before);
+ const dim=before.animate([{opacity:1},{opacity:1,offset:.46},{opacity:0}],{duration:1080,fill:'forwards'});
+ dim.onfinish=()=>before.remove();
+ const order=[2,3,1,0];
+ for(const [j,i] of order.entries()){
+  const source=before.querySelector('[data-pick="'+i+'"]');
+  source.animate([{backgroundColor:'#ffdf77',boxShadow:'0 0 0 1px #e4b333 inset'},{backgroundColor:'#ffdf77',boxShadow:'0 0 0 1px #e4b333 inset'}],{duration:900,delay:55+j*95,fill:'forwards'});
+  const el=$('#f'+i),from=spots[i],b=el.getBoundingClientRect();
+  const dx=from.x+from.width/2-b.x-b.width/2,dy=from.y+from.height/2-b.y-b.height/2;
+  el.style.zIndex='4';
+  const fx=el.animate([{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.24)'},{opacity:1,offset:.26},{transform:'translate(0,0) scale(1)',opacity:1}],{...opt,duration:760,delay:620+j*155});
+  fx.onfinish=()=>el.style.zIndex='';
+ }
+ const left=$('.map .nodes:first-of-type');
+ if(!mobile)left.animate([{transform:'scaleX(.81)',transformOrigin:'left'},{transform:'none',transformOrigin:'left'}],{...opt,delay:520,duration:590});
+ $('.plusmark').animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(1)'}],{...opt,delay:1200,duration:340});
+ $('.mapbase').animate([{opacity:0},{opacity:1}],{...opt,delay:1220,duration:300});
+}
+function mapView(){
+ const table=phase==='table',seed=phase==='seed'||table;
+ const labels=['Клиентские ценности','Стримы с участием КПО',table?'Фокусы компании · пример':'Фокусы компании'];
+ const cols=[values,streams.map(x=>x[1]),focuses].map((arr,k)=>{
+   const key='vsf'[k];
+   if(seed&&k===1)return '<div class="nodes" aria-hidden="true"><span class="plusmark">+</span></div>';
+   const items=table&&k===2?strategyTable():arr.map((t,i)=>'<button data-index="'+num(i)+'" id="'+key+i+'" onclick="'+(table?'extract()':seed?'assemble()':"choose('"+key+"',"+i+")")+'">'+(k===0?mini(i):seed&&k===2?icon(focusIcons[i]):'')+t+'</button>').join('');
+   return '<div class="nodes"><div class="label">'+labels[k]+'</div>'+items+'</div>'
+ }).join('');
+ const start=table?'<p>Какие задачи из стратегии требуют участия КПО?</p><button class="pick" onclick="extract()">Выделить фокусы <span aria-hidden="true">→</span></button>':'<p>Для примера взяли четыре фокуса компании, в которых участвует КПО.</p><button class="pick" onclick="assemble()">Собрать стримы <span aria-hidden="true">→</span></button>';
+ const ready='<p class="maptext" aria-live="polite"></p><button class="link" id="openStream" onclick="mapSwitch(false)" hidden>Разобрать стрим →</button><button class="pick" id="maptoggle" onclick="toggleMap()">Все связи</button>';
+ const head=table?'<button class="ctrl" onclick="enlarge()">Увеличить таблицу ↗</button>':seed?'<button class="ctrl" onclick="toTable()">← К таблице</button>':'<button class="ctrl" onclick="replay()">↻ Повторить</button>';
+ return '<div class="mapseedhead"><h2>Как ценности и фокусы <em>превращаются в стримы</em></h2>'+head+'</div><div class="map '+(seed?'seed':'')+(table?' origin':'')+'"><svg aria-hidden="true"></svg>'+cols+'</div><div class="row mapbase">'+(seed?start:ready)+'</div>'
+}
+function clearShow(){clearTimeout(fadeEnd);playing=false;pending=false}
+function resetMap(){clearShow();phase='seed';all=true;render()}
+function replay(){toTable();if(!reduce()){pending=true;fadeEnd=setTimeout(()=>{extract();fadeEnd=setTimeout(assemble,2550)},950)}}
+function assemble(){
+ if(n!==1||phase!=='seed')return;
+ clearShow();
+ const initial=new Map([...document.querySelectorAll('.seed .nodes button,.seed .nodes .label')].map(e=>[e.id||e.textContent,e.getBoundingClientRect()]));
+ phase='map';selected=['',0];all=true;playing=!reduce();render();
+ if(!playing)return;
+ const anim=(e,f,opt)=>e.animate(f,{easing:'cubic-bezier(.22,.74,.27,1)',fill:'backwards',...opt});
+ for(const el of document.querySelectorAll('.map .nodes button,.map .nodes .label')){
+   let from=initial.get(el.id||el.textContent);
+   if(!from)continue;
+   const b=el.getBoundingClientRect();
+   anim(el,[{transformOrigin:'0 0',transform:'translate('+(from.x-b.x)+'px,'+(from.y-b.y)+'px) scale('+from.width/b.width+','+from.height/b.height+')'},{transformOrigin:'0 0',transform:'none'}],{duration:570})
+ }
+ const mid=$('.map .nodes:nth-child(3)');
+ anim(mid.firstElementChild,[{opacity:0},{opacity:1}],{duration:400,delay:480});
+ for(let j=0;j<6;j++){
+   const delay=530+500*j;
+   anim($('#s'+j),[{opacity:0,transform:'scale(.83)'},{opacity:1,transform:'scale(1.045)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:470,delay:delay+470});
+   const a=streams[j],related=a[2].map(v=>$('#v'+v));if(a[3]>=0)related.push($('#f'+a[3]));
+   for(const e of related)anim(e,[{filter:'brightness(1)'},{filter:'brightness(.87) saturate(1.6)'},{filter:'brightness(1)'}],{duration:550,delay})
+ }
+ fadeEnd=setTimeout(()=>{playing=false},4090)
+}
+function endShow(){
+ if(!playing)return;
+ clearShow();for(const e of document.querySelectorAll('.map .nodes>*'))e.getAnimations().forEach(a=>a.cancel());drawMap()
+}
+function mapSwitch(flag){clearShow();phase=flag?'map':'detail';all=flag;if(flag)selected=['s',s];render();stage.scrollTop=0}
+stage.addEventListener('click',e=>{if(n!==1||e.target.closest('button'))return;if(phase==='table')extract();else if(phase==='seed')assemble()});
+
+function makeStream(){if(all)return mapView();const a=streams[s],items=bullets[s]||a[2].map(j=>values[j]);return title('Как ценности и фокусы <em>превращаются в стримы</em>','Сопоставляем то, что важно покупателю, с фокусами компании. Вокруг общей цели собираем команды.')+
+`<div class="row">${tabs(streams.map(x=>x[0]),s,'stream')}<button class="pick" onclick="mapSwitch(true)">Вся карта →</button></div>
+<div class="flow"><div class="inputs"><div class="input"><div class="label">Что важно покупателю</div><div class="valueList">${items.map((v,i)=>'<span style="animation-delay:'+i*.09+'s">'+(values.includes(v)?mini(values.indexOf(v)):'')+v+'</span>').join('')}</div></div>
+<div class="input"><div class="label">${a[3]===-1?'Вопрос для команд':'Фокус компании · '+focuses[a[3]]}</div><p>${asks[s]}</p></div></div><svg class="merge" aria-hidden="true"></svg>
+<div class="result"><div class="label">${s===5?'Вариант для обсуждения':'Стрим'}</div><h3>${a[1]}</h3><p>${a[6]}</p><div class="metric"><div class="label" style="color:var(--lime);margin-bottom:.5cqw">Кто работает вместе</div>${groups[s]}</div></div></div>
+<div class="row"><span class="notesline">${s<4?'Примеры стримов с участием КПО. Состав и границы уточняем с командами.':'На карте компании у этого направления пока нет отдельного фокуса.'}</span><button class="link" onclick="jump(2)">Состав и роли →</button></div>`}
+const orgs=[
+{tab:'Общая схема',hint:'Роли и полномочия определяем в каждом стриме',
+joint:['Бизнес','Продукт','Вместе определяем цели, формируем портфель и договариваемся о приоритетах.'],
+crew:[['Бизнес-команды','Развивают направление'],['Продуктовые команды','Меняют клиентский путь'],['Аналитики','Измеряют эффект']],
+job:'Инициативу может вести и бизнес, и продукт.',
+guests:[['Смежные команды','Если меняется их часть сервиса'],['Исследователи','Чтобы проверить идею с покупателями'],['Платформенные команды','Если нужны CDP, Rules или А/Б-тесты']],
+foot:'<b>На старте договариваемся,</b> кто за что отвечает и как решаем спорные вопросы.'},
+{tab:'Развитие покупателя',hint:'Роли согласованы, команды ядра уточняем',
+lead:['Андрей','Бизнес-лидер УЕК. Отвечает за результат стрима.'],
+product:['Лиза','Отвечает за вклад продукта в общий результат.'],
+crew:[['Бизнес УЕК','Лояльность и механики'],['Продукт КПО','Сценарии покупок'],['Аналитики','Повторные покупки']],
+job:'Пример — изменить условия экспресс-доставки в подписке.',
+guests:[['Команда доставки','Проверяет экономику сервиса'],['Команда заказа','Если меняется оформление заказа'],['А/Б-платформа','Помогает сравнить два варианта']],
+foot:'<b>Андрей и Лиза вместе</b> формируют стратегию, собирают портфель и договариваются о приоритетах.'},
+{tab:'Доставка',hint:'Вариант состава для обсуждения',
+joint:['Доставка','КПО','Вместе решаем, как расширить выбор товаров и сохранить обещанный срок доставки.'],
+crew:[['Операции','Сборка и доставка'],['Продукт КПО','Условия доставки'],['Аналитики','Сроки и доступность']],
+job:'Пример — показать, как срок влияет на ассортимент.',
+guests:[['Розница','Уточняет доступность товаров в точках'],['Каталог','Сравнивает ассортимент по срокам доставки'],['Команда заказа','Проверяет смену срока в корзине']],
+foot:'<b>Меняется задача — меняется состав.</b> Для уведомлений об опоздании зовём поддержку и коммуникации.'},
+{tab:'Лёгкий ЗОЖ',hint:'Вариант состава для обсуждения',
+joint:['ЗОЖ','КПО','Вместе решаем, как помочь покупателю выбрать продукты по составу.'],
+crew:[['Команда ЗОЖ','Критерии выбора'],['Продукт КПО','Сценарии выбора'],['Аналитики','Оценка результата']],
+job:'Пример — сравнить состав двух товаров у полки.',
+guests:[['Команда КП','Уточняет сведения о товарах'],['Команда каталога','Показывает отличия в карточке'],['Исследователи','Проверяют, проще ли выбрать товар']],
+foot:'<b>ЗОЖ и КПО вместе определяют задачу.</b> Остальных участников зовут, когда понятно, чья помощь нужна.'}
+];
+const orgIcons=[
+'M4 31V4h11l3 4h13l-4 7 4 7H17l-3-4H4',
+'M18 4l14 7-14 7-14-7zM4 18l14 7 14-7M4 25l14 7 14-7',
+'M4 16v15h28V16M2 12l4-8h24l4 8M2 12a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0H2M14 31v-9h8v9',
+'M12 2h12q4 0 4 4v24q0 4-4 4H12q-4 0-4-4V6q0-4 4-4M15 6h6M16 30h4M12 18l4 4 8-8',
+'M5 4v27h27M11 25v-7m8 7V14m8 11V8',
+'M18 16a5.5 5.5 0 1 1 0-11 5.5 5.5 0 1 1 0 11M8 30a10 10 0 0 1 20 0M5 17a4 4 0 1 1 4-7M1 27q1-6 7-6M31 17a4 4 0 1 0-4-7M35 27q-1-6-7-6',
+'M13 17a6 6 0 1 1 0-12 6 6 0 1 1 0 12M2 31q1-10 11-10 9 0 11 10M29 9v12m-6-6h12'];
+function setTeam(i){team=i;render()}
+function people(){
+ const a=orgs[team];
+ return title('Кто входит <em>в стрим</em>')+
+ '<div class="orgChoose">'+tabs(orgs.map(x=>x.tab),team,'setTeam')+'<span class="muted">'+a.hint+'</span></div>'+
+ '<div class="orgChart"><section class="core"><h3>'+icon(orgIcons[5])+'Постоянный состав</h3>'+
+ (a.joint?`<div class="joint"><strong>${a.joint[0]} <i>+</i> ${a.joint[1]}</strong><p>${a.joint[2]}</p></div>`:'<div class="leadpair">'+[a.lead,a.product].map(([t,d],i)=>'<div class="role"><span class="label">'+icon(orgIcons[i])+(i?'Продакт-лидер · КПО':'Лидер стрима')+'</span><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>')+
+ '<svg class="branchOrg" viewBox="0 0 600 42" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="'+(a.joint?'M300 0V21':'M146 0V10Q146 21 156 21H444Q454 21 454 10V0')+' M97 42V31Q97 21 107 21H493Q503 21 503 31V42M300 21V42" stroke="#719c7c" vector-effect="non-scaling-stroke" stroke-width="1.6"/><circle cx="300" cy="21" r="4" fill="#326945"/></svg>'+
+ '<div class="crew">'+a.crew.map(([t,d],i)=>'<div class="role">'+icon(orgIcons[2+i])+'<b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div></section>'+
+ '<div class="bridge"><svg viewBox="0 0 60 24" fill="none" aria-hidden="true"><path d="M0 12h60" stroke="#8f9b76" stroke-dasharray="4 3" stroke-width="2"/><circle cx="30" cy="12" r="11" fill="#f3e5b3"/><path d="M24 12h12m-6-6v12" stroke="#795812" stroke-width="2"/></svg></div>'+
+ '<section class="temp"><h3>'+icon(orgIcons[6])+'Под инициативу</h3><div class="job">'+a.job+'</div><div class="guests">'+a.guests.map(([t,d])=>'<div class="guest"><i aria-hidden="true">+</i><div><b>'+t+'</b><p>'+d+'</p></div></div>').join('')+'</div></section></div>'+
+ '<div class="strip orgFoot">'+a.foot+'</div>'
+}
+const portfolios=[
+ {name:'Развитие доставки',short:'Доставка',icon:0,color:'#087a53',bg:'#e0f1df',items:[['Пересмотреть смены курьеров',-1],['Расширить выбор при доставке за час',0]]},
+ {name:'Развитие покупателя',short:'Покупатель',icon:7,color:'#2867a3',bg:'#deedf9',items:[['Знакомить с новыми категориями',1],['Учитывать вкусы в рекомендациях',2]]},
+ {name:'Лёгкий ЗОЖ',short:'ЗОЖ',icon:9,color:'#a05c05',bg:'#fff0cd',items:[['Подбирать товары под рацион',2],['Помочь сравнить продукты у полки',3]]}
+];
+const catalogJobs=['Показать товары, доступные за час','Добавить новинки в «Ваши скидки»','Учесть предпочтения в подборках','Показать состав двух товаров рядом'];
+let resourceView=false;
+const pfColors=p=>'--accent:'+p.color+';--wash:'+p.bg;
+function viewCapacity(on){resourceView=on;render();stage.scrollTop=0}
+function backlog(){
+ if(resourceView)return capacity();
+ return title('Три портфеля — <em>один бэклог команды</em>','Каждая команда собирает из портфелей задачи, для которых нужно её участие.')+
+ `<div class="pfFlow">
+ <div class="pfSources"><div class="pfHeading"><h3>Портфели стримов</h3><span>Выберите стрим</span></div>
+ ${portfolios.map((p,i)=>`<button class="pfSource" data-pf="${i}" style="${pfColors(p)}" aria-pressed="false" onclick="pfSelect(this)">
+ <strong>${mini(p.icon)}${p.name}</strong>${p.items.map(([label,job])=>`<span class="pfLine${job<0?' pfOther':''}" data-job="${job}">${label}${job<0?'<small>Логистика</small>':''}</span>`).join('')}</button>`).join('')}</div>
+ <svg class="pfLinks" aria-hidden="true"></svg>
+ <div class="pfQueue"><div class="pfHeading"><h3>Бэклог команды каталога</h3><span>Пример · КПО</span></div>
+ ${catalogJobs.map((t,j)=>{let owners=portfolios.filter(p=>p.items.some(x=>x[1]===j));return `<button class="pfTask" data-id="${j}" aria-pressed="false" onclick="pfSelect(this)"><span class="pfIndex">${String(j+1).padStart(2,'0')}</span><span class="pfJob"><strong>${t}</strong><span class="pfTags">${owners.map(p=>`<span style="${pfColors(p)}">${p.short}</span>`).join('')}${owners.length>1?'<small>Одна задача на два стрима</small>':''}</span></span></button>`}).join('')}</div>
+ </div>
+ <div class="strip pfFoot"><p aria-live="polite" id="pfText"><b>У общей задачи два тега.</b> Время команды учитываем один раз.</p><button class="ctrl" onclick="viewCapacity(true)">Если не хватает ресурса →</button></div>`
+}
+function pfSelect(button){
+ const active=button.getAttribute('aria-pressed')!=='true';
+ const stream=active&&button.hasAttribute('data-pf')?+button.dataset.pf:-1;
+ const job=active&&button.hasAttribute('data-id')?+button.dataset.id:-1;
+ const hit=(i,j)=>!active||(stream===i&&j>=0)||(job===j&&job>=0);
+ stage.querySelectorAll('.pfTask,.pfSource').forEach(el=>el.setAttribute('aria-pressed',String(active&&el===button)));
+ stage.querySelectorAll('.pfSource').forEach((el,i)=>{
+  el.classList.toggle('pfDim',active&&stream!==i&&!portfolios[i].items.some(x=>hit(i,x[1])));
+  el.querySelectorAll('.pfLine').forEach(l=>l.classList.toggle('pfDim',job>=0&&+l.dataset.job!==job));
+ });
+ stage.querySelectorAll('.pfTask').forEach((el,j)=>el.classList.toggle('pfDim',active&&job!==j&&!(stream>=0&&portfolios[stream].items.some(x=>x[1]===j))));
+ stage.querySelectorAll('.pfRoute').forEach(el=>el.classList.toggle('pfDim',!hit(+el.dataset.pf,+el.dataset.job)));
+ const summaries=['<b>Доставка.</b> График курьеров меняет логистика. Каталог показывает, какие товары доступны за час.','<b>Развитие покупателя.</b> Из двух задач одна общая с ЗОЖ. В бэклоге у неё два тега.','<b>Лёгкий ЗОЖ.</b> Для сравнения товаров нужна отдельная задача. Подборки делаем вместе со стримом развития покупателя.'];
+ const details=['<b>Доставка.</b> Покупатель видит, что ещё можно заказать, если выбрать доставку за час.','<b>Развитие покупателя.</b> Через «Ваши скидки» знакомим покупателя с новой для него категорией.','<b>Два стрима, одна доработка.</b> Общий механизм подбора оцениваем один раз.','<b>Лёгкий ЗОЖ.</b> Команда каталога помогает сравнить состав двух товаров у полки.'];
+ $('#pfText').innerHTML=stream>=0?summaries[stream]:job>=0?details[job]:'<b>У общей задачи два тега.</b> Время команды учитываем один раз.';
+}
+function pfDraw(){
+ const svg=$('.pfLinks');if(!svg||!svg.clientWidth)return;
+ const rect=svg.getBoundingClientRect(),width=rect.width,unit=$('#app').clientWidth/100;
+ let html='';
+ stage.querySelectorAll('.pfSource').forEach((src,i)=>{
+  const p=portfolios[i];
+  src.querySelectorAll('.pfLine').forEach((line,k)=>{
+   const j=+line.dataset.job;if(j<0)return;
+   const start=line.getBoundingClientRect(),end=stage.querySelector('.pfTask[data-id="'+j+'"]').getBoundingClientRect();
+   const y=start.top+start.height/2-rect.top,ty=end.top+end.height/2-rect.top+(j===2?(i===1?-1:1)*unit*.68:0);
+   const x=width-unit*.82,rad=unit*.32;
+   const muted=src.classList.contains('pfDim')||line.classList.contains('pfDim');
+   html+='<g class="pfRoute'+(muted?' pfDim':'')+'" data-pf="'+i+'" data-job="'+j+'" style="color:'+p.color+';--wait:'+((i*2+k-1)*.095)+'s"><circle cx="0" cy="'+y+'" r="'+rad+'" fill="currentColor"/><path class="pfPath" pathLength="1" d="M0 '+y+' C'+width*.45+' '+y+' '+width*.53+' '+ty+' '+x+' '+ty+'" fill="none" stroke="currentColor" stroke-width="'+unit*.21+'"/><path class="pfTip" d="M'+(x-.5)+' '+(ty-unit*.45)+' L'+(width-1)+' '+ty+' L'+(x-.5)+' '+(ty+unit*.45)+' Z" fill="currentColor"/></g>';
+  })
+ });
+ if(svg.dataset.ready)svg.classList.add('pfStatic');svg.innerHTML=html;svg.dataset.ready='1'
+}
+const choices=[['Перенести','Что из менее приоритетного может подождать?','Сдвигаем проверку на следующий квартал и фиксируем, когда к ней вернёмся.'],['Перераспределить','Что готовы снять ради этой задачи?','Доставка получает ещё 10 п. п. времени команды за счёт онлайн-пути. Сразу договариваемся, какую задачу отложим.'],['Доинвестировать','Какой эффект потеряем при переносе?','Если эффект оправдывает затраты, обосновываем дополнительный ресурс. До согласования задача остаётся за границей плана.']];
+function adjust(i){plan=i;render()}
+function capacity(){let pieces=[['Доставка',plan===1?4:3,'#abd7af'],['Покупатель',2,'#c7e1fb'],['ЗОЖ',1,'#ffde87'],['Путь онлайн',plan===1?1:2,'#e1daf1'],['Остальное',2,'#e1e3d8']];return `<div class="row pfCapacity"><h2>Что делать, если <em>ресурса не хватает</em></h2><button class="ctrl" onclick="viewCapacity(false)">← К схеме бэклога</button></div>
+<div><div class="row" style="margin-bottom:.8cqw"><b>Доли работы команды на квартал</b><span class="units">Условный пример распределения ресурсов</span></div>
+<div class="whole">${pieces.map(([k,v,c])=>'<div style="background:'+c+';width:'+v*10+'%"><span>'+k+'</span>'+v*10+'%</div>').join('')}</div><div class="legend">«Остальное» включает обязательные изменения и задачи вне фокусов. У команд сохраняются свои рабочие бэклоги.</div></div>
+<div><div class="row" style="margin-bottom:1cqw"><h3>Если следующая задача доставки уже не помещается</h3></div><div class="cut">${choices.map((a,i)=>'<button aria-pressed="'+(i===plan)+'" onclick="adjust('+i+')"><b>'+a[0]+'</b><p>'+a[1]+'</p></button>').join('')}</div></div>
+<div class="strip detail"><b>${choices[plan][0]}</b><p class="enter">${choices[plan][2]}</p></div>`}
+const path=[
+['Общая задача','Что хотим изменить для покупателя?','Покупателю важно получить заказ быстро и купить всё нужное.'],
+['Изучаем покупателя','В какой ситуации ему трудно? Что уже знаем?','Смотрим, чего не хватает в быстрой доставке и в какой момент покупатель уходит из корзины.'],
+['Гипотезы и решения','Что может помочь? Какие варианты проверим?','Проверим, поможет ли подсказка о товарах, которые появятся при выборе часовой доставки.'],
+['Проверка идеи','Как дать покупателю попробовать решение?','Показываем прототип с двумя сроками и просим собрать привычную корзину.'],
+['Результат','Что изменилось на деле? Чему научились?','Проверяем, удалось ли собрать всю корзину и понял ли покупатель, когда получит заказ.'],
+['Следующий шаг','Что развиваем, меняем или останавливаем?','Если выбор стал понятнее, переходим к пилоту. Иначе меняем подсказку или отказываемся от неё.']];
+function nextCheck(i){step=i;render()}
+function initiative(){return title('Как вместе <em>работаем над идеей</em>','Подключаем друг друга с самого начала, пока ещё можно повлиять на решение.')+
+`<div class="six">${path.map((a,i)=>'<button aria-pressed="'+(step===i)+'" onclick="nextCheck('+i+')"><h3><em>'+(i+1)+'</em>'+a[0]+'</h3><p>'+a[1]+'</p></button>').join('')}</div>
+<div class="strip detail"><b>Пример доставки · ${step+1}/6</b><p class="enter">${path[step][2]}</p></div><p class="notesline">Если уже есть надёжные данные, используем их. Если спорим о решении, проверяем его с покупателем.</p>`}
+function quarter(){return title('Как договариваемся <em>о работе на квартал</em>','Собираем в один портфель инициативы бизнеса, продукта и совместные идеи, включая работу без разработки.')+
+triple([['Выбираем фокус','Фиксируем общую цель, метрики и инициативы, которые помогут их изменить.','Команды оценивают ресурсы и подтверждают участие.','<span class="label">В начале квартала</span>'],['Проверяем идеи','Раз в неделю коротко сверяемся по ходу работы и препятствиям.','Раз в месяц обсуждаем исследования, результаты и приоритеты.','<span class="label">В течение квартала</span>'],['Обновляем портфель','Сравниваем результат с ожиданиями. Уточняем эффект и затраты.','Решаем, что берём дальше, что меняем и что останавливаем.','<span class="label">В конце квартала</span>']],'qcols')+
+`<div class="gates"><b>Сверяем план с командами</b>${['Берём в работу','Нужны уточнения','Есть возражения'].map((t,i)=>'<span><i style="background:'+['#148156','#edb822','#d7533a'][i]+'"></i>'+t+'</span>').join('')}</div><div class="strip">Если нескольким стримам нужен один ресурс, сначала ищем решение вместе. <b>Если не договорились, решают лидеры стримов.</b></div>`}
+let showScore=false;
+function scoreView(open){showScore=open;formula=0;render();stage.scrollTop=0}
+function version(i){formula=i;render()}
+function prioritise(){
+ if(showScore)return scoreExample();
+ return title('Как выбираем <em>приоритеты</em>')+
+ `<div class="prSteps">
+ <section><div class="prTop"><span class="label">01 · Стратегический выбор</span>${mini(0)}</div>
+ <h3>На чём сосредоточимся в квартале?</h3>
+ <p>Бизнес и продукт вместе выбирают, что важнее для покупателя сейчас и как это поможет достичь целей компании.</p>
+ <div class="prCase"><span class="label">Пример · Доставка</span><strong>Помочь собрать всю корзину</strong><p>Расширяем выбор товаров и следим, чтобы заказы приезжали вовремя.</p></div></section>
+ <div class="prArrow" aria-hidden="true">→</div>
+ <section><div class="prTop"><span class="label">02 · Операционный выбор</span>${mini(10)}</div>
+ <h3>Какую задачу возьмём первой?</h3>
+ <p>Команда сравнивает долгосрочную пользу для покупателя, влияние на прибыль в этом квартале и затраты на разработку.</p>
+ <div class="prCase"><span class="label">Два варианта для команды</span><strong>Что поможет собрать корзину?</strong><p>Показать товары, доступные за час, или предложить замены для быстрой доставки?</p></div></section>
+ </div>
+ <div class="strip pfFoot"><p><b>Крупные инициативы обсуждаем отдельно.</b> У них может быть выше общий эффект.</p><button class="ctrl" onclick="scoreView(true)">Как сравниваем задачи →</button></div>`
+}
+function scoreExample(){
+ const data=[['Ассортимент при доставке за час',3,2,1],['Предложить замены',8,5,4]];
+ if(formula)data.reverse();
+ return `<div class="row pfCapacity"><h2>Как сравниваем <em>задачи разработки</em></h2><button class="ctrl" onclick="scoreView(false)">← К двум уровням</button></div>
+ <div class="prMath"><div><b>Оценка задачи</b><span>Рабочий вариант</span></div><b>=</b><div class="prRatio"><div>Польза для покупателя &nbsp; + &nbsp; Влияние на прибыль</div>Затраты на разработку</div></div>
+ <div class="prOptions row"><b>Пример доставки · условные баллы</b>${tabs(['С учётом затрат','По общему эффекту'],formula,'version')}</div>
+ <div class="prGrid"><table><thead><tr><th>Задача</th><th>Польза</th><th>Прибыль</th><th class="${formula?'prKey':''}">Эффект</th><th>Затраты</th><th class="${formula?'':'prKey'}">Оценка</th></tr></thead><tbody>${data.map(([label,u,p,c])=>`<tr><th>${label}</th><td>${u}</td><td>${p}</td><td class="${formula?'prKey':''}">${u+p}</td><td>${c}</td><td class="${formula?'':'prKey'}">${((u+p)/c).toLocaleString('ru-RU')}</td></tr>`).join('')}</tbody></table></div>
+ <div class="strip prResult" aria-live="polite">${formula?'<b>У замен выше общий эффект.</b> Смотрим, стоит ли выделить на них больше времени команды.':'<b>Показать ассортимент проще.</b> По отдаче на единицу затрат эта задача первая. А у какой задачи больше общий эффект?'}</div>`
+}
+function terms(){return title('О чём договориться <em>в каждом стриме</em>','На одной странице фиксируем решения и обновляем их по ходу работы.')+
+'<div class="grid">'+[
+['Зачем','Что хотим изменить для покупателя? С каким фокусом компании это связано?'],
+['Как поймём, что стало лучше','Общая цель и 1–3 метрики. Откуда берём данные, где мы сейчас и куда хотим прийти?'],
+['Кто вместе работает','Кто работает постоянно, кого зовём под задачу? Как принимаем решения и разбираем разногласия?'],
+['На чём фокус сейчас','Что хотим изменить в ближайшем квартале? Что пока оставляем за рамками?'],
+['Что хотим проверить','Какие у нас гипотезы? Почему ожидаем эффект и как его проверим?'],
+['Что уже в работе','Общий список инициатив, ответственные, ожидаемый эффект, ресурсы и ближайшие решения.']
+].map(([t,d])=>'<article><h3>'+t+'</h3><p>'+d+'</p></article>').join('')+'</div><div class="row"><span class="notesline">Примеры заполнения для обсуждения с командами</span><div class="row"><button class="pick" onclick="jump(8)">Доставка →</button><button class="pick" onclick="jump(9)">Лёгкий ЗОЖ →</button></div></div>'}
+const examples=[
+['Развитие доставки','Покупатель получает всю корзину в удобный срок и знает, когда ждать заказ.',[
+'Сборка, розница и команды доставки. От КПО — управление условиями доставки, каталог, заказ и коммуникации.',
+'Повысить доступность ассортимента. Следим за долей опозданий и стоимостью доставки заказа.',
+'Понять, каких товаров не хватает в быстрой доставке и где покупателю стоит предложить другой срок.',
+'Сравнить ассортимент по адресам. Проверить на прототипе выбор срока. По итогам решить, где провести пилот.'],
+'Как проверим эффект','Сравним, сколько покупателей смогли собрать всю корзину при выборе доставки за 30 и за 60 минут. Отдельно проверим долю опозданий.'],
+['Лёгкий ЗОЖ','Покупателю легко выбрать подходящий продукт, даже когда у полки мало времени.',[
+'ЗОЖ, КП и коммуникации вместе с КПО. Для проверки выбора по составу подключаем команду каталога.',
+'Упростить сравнение продуктов. Проверяем долю успешных выборов и число действий до решения.',
+'Выбор между похожими продуктами. Какие сведения о составе покупателю особенно трудно найти?',
+'Разобрать имеющиеся исследования. Сравнить два варианта подсказки у полки. Решить, нужна ли доработка карточки.'],
+'Первое решение команд','Выбрать одну ситуацию, где покупателю трудно, и договориться, как измерим улучшение до и после проверки.']];
+function example(i){let a=examples[i];return title(a[0],a[1])+`<div class="four cases">${a[2].map((p,j)=>'<article class="pane"><h3>'+['Люди и команды','Цель и метрики','Ключевой фокус','Общий бэклог'][j]+'</h3><p>'+p+'</p></article>').join('')}</div><div class="strip detail"><b>${a[3]}</b><p>${a[4]}</p></div><div class="row"><p class="notesline">Рабочий пример. Состав, инициативы и целевые значения уточняем со стримом.</p><button class="link" onclick="jump(1)">К формированию стримов ↑</button></div>`}
+
+function branch(){const svg=$('.merge'),box=svg.getBoundingClientRect(),w=box.width,h=box.height;svg.innerHTML=[...document.querySelectorAll('.input')].map((e,i)=>{const b=e.getBoundingClientRect(),y=b.top-box.top+b.height/2;return '<path d="M0 '+y+' C '+w*.49+' '+y+' '+w*.4+' '+h*.5+' '+w*.8+' '+h*.5+' H'+w+'" pathLength="1" class="line" stroke="'+(i?'#dd9e23':'#009962')+'" stroke-width="'+w*.033+'" fill="none"/>'}).join('')+'<circle cx="'+w*.78+'" cy="'+h*.5+'" r="'+w*.064+'" fill="#112f26"/>'}
+
+function choose(k,i){endShow();selected=[k,i];if(k==='s')s=i;drawMap()}
+function toggleMap(){endShow();selected=selected[0]?['',0]:['v',3];drawMap()}
+function drawMap(){const svg=$('.map svg'),r=svg.getBoundingClientRect(),[k,i]=selected,match=streams.map((a,j)=>!k||k==='s'&&j===i||k==='v'&&a[2].includes(i)||k==='f'&&a[3]===i);
+svg.innerHTML='';const links=[],lit=new Set();
+streams.forEach((a,j)=>{if(!match[j])return;const id='s'+j;for(const v of a[2])if(k!=='v'||i===v)links.push(['v'+v,id]);if(a[3]>=0)links.push(['f'+a[3],id])});
+for(const [x,y] of links){lit.add(x);lit.add(y);const b=$('#'+x).getBoundingClientRect(),e=$('#'+y).getBoundingClientRect(),f=x[0]==='f',sx=(f?b.left:b.right)-r.left,sy=b.top+b.height/2-r.top,tx=(f?e.right:e.left)-r.left,ty=e.top+e.height/2-r.top,m=(sx+tx)/2;
+const d='M'+sx+' '+sy+' C'+m+' '+sy+' '+m+' '+ty+' '+tx+' '+ty;
+const attrs=' pathLength="1" d="'+d+'" stroke="'+(f?'#c88007':'#00885e')+'" fill="none" style="--delay:'+(530+500*Number(y.slice(1)))+'ms" ';
+svg.insertAdjacentHTML('beforeend','<path '+attrs+'class="'+(playing?'weave':k?'line':'')+'" stroke-width="'+r.width*(k?.0025:.0017)+'" opacity="'+(k?1:.53)+'"/>'+(playing?'<path '+attrs+'class="packet"/>':''))}
+document.querySelectorAll('.nodes button').forEach(b=>{b.classList.toggle('hot',lit.has(b.id));b.classList.toggle('sel',b.id===k+i);b.setAttribute('aria-pressed',b.id===k+i)});
+$('.maptext').innerHTML=!k?'Выберите ценность, стрим или фокус, чтобы увидеть связи. Отдельный стрим поддержки пока обсуждаем.':k==='v'&&i===3?'Состав товара важен и у полки, и в приложении, и при выборе нового или более полезного продукта. За карточку по-прежнему отвечает одна команда.':k==='v'&&match.filter(Boolean).length>1?values[i]+' → '+streams.filter((a,j)=>match[j]).map(a=>a[1]).join(' · '):streams[match.indexOf(true)][6];$('#openStream').hidden=match.reduce((t,v)=>t+Number(v),0)!==1;if(!$('#openStream').hidden)s=match.indexOf(true);$('#maptoggle').textContent=k?'Все связи':'Пример с товаром'}
+const slides=[intro,makeStream,people,backlog,initiative,quarter,prioritise,terms,()=>example(0),()=>example(1)];
+const num=i=>String(i+1).padStart(2,'0');
+function render(){$('#app').classList.toggle('dark',n===-1);stage.className='stage'+(n+1);stage.innerHTML=n===-1?cover():slides[n]();$('#chapter').textContent=n===-1?'Портфельный подход':'Портфельный подход   /   '+titles[n];$('#count').textContent=n===-1?'Для обсуждения':num(n)+' / 10';$('.progress').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(n===i?'here':n>i?'seen':'')+'" onclick="jump('+i+')"></button>').join('');$('#prev').disabled=n===-1;$('#next').disabled=n===9;lines()}
+function lines(){if(n===3)pfDraw();if(n===1){if(phase==='map')drawMap();else if(phase==='detail')branch()}}
+function jump(i,show=false){
+ if(i< -1||i>9)return;
+ if(modal.open)modal.close();clearShow();
+ if(i===3)resourceView=false;if(i===6){showScore=false;formula=0}if(i===2)team=0;
+ if(i===1){all=true;phase=show?'map':'table';selected=['',0]}
+ n=i;render();stage.scrollTop=0;if(!reduce())stage.animate([{opacity:.5},{opacity:1}],{duration:200});
+ try{history.replaceState(null,'',n<0?'#cover':'#'+(n+1))}catch(e){}
+}
+function move(d){
+ if(n===6&&showScore&&d<0){scoreView(false);return}
+ if(n===3&&resourceView&&d<0){viewCapacity(false);return}
+ if(n===1){
+  if(phase==='table'&&d>0){extract();return}
+  if(phase==='seed'&&d<0){toTable();return}
+  if(phase==='seed'&&d>0){assemble();return}
+  if(phase==='detail'&&d<0){mapSwitch(true);return}
+  if(phase==='map'&&d<0){resetMap();return}
+  if(playing&&d>0){endShow();return}
+ }
+ jump(n+d)
+}
+function popup(t,b){$('#mt').textContent=t;$('#mb').innerHTML=b;if(!modal.open)modal.showModal()}
+function menu(){popup('Слайды','<div class="toc"><button onclick="jump(-1)"><span>◇</span>Обложка</button>'+titles.map((x,i)=>'<button aria-current="'+(n===i)+'" onclick="jump('+i+')"><span>'+num(i)+'</span>'+x+'</button>').join('')+'</div>')}
+async function copySlide(btn){
+ const url=location.href.split('#')[0]+(n<0?'#cover':'#'+(n+1));
+ try{await navigator.clipboard.writeText(url);btn.textContent='Скопировано ✓';setTimeout(()=>btn.textContent='Ссылка',1800)}
+ catch{popup('Ссылка на слайд','<input readonly style="width:100%;font-size:16px" onclick="this.select()" value="'+url+'">')}
+}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){popup('Полный экран','<p>Откройте презентацию в браузере и включите полноэкранный режим через меню «Вид».</p>')}}
+modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX>=0&&!e.target.matches(':hover > *')){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+window.addEventListener('keydown',e=>{if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return;let k=e.key;if(k===' '&&document.activeElement.tagName==='BUTTON'&&n!==1)return;if(k==='Enter'&&n===1&&['table','seed'].includes(phase)&&document.activeElement.tagName!=='BUTTON'){move(1);return}if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();move(1)}if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();move(-1)}if(k==='Home')jump(-1);if(k==='End')jump(9);if(k==='0')jump(9);if(/^[1-9]$/.test(k))jump(+k-1);if(e.code==='KeyF')full();if(e.code==='KeyM')menu()});
+let start;stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});stage.addEventListener('touchend',e=>{if(!start||e.touches.length)return;const t=e.changedTouches[0],x=t.clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>1.8*Math.abs(t.clientY-start.clientY))move(x<0?1:-1);start=null});
+window.addEventListener('resize',()=>{if(playing)endShow();lines()});document.fonts.ready.then(lines);jump(/^#([1-9]|10)$/.test(location.hash)?Number(location.hash.slice(1))-1:-1);
+</script></body></html>
