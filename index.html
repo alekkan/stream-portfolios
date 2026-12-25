@@ -218,8 +218,8 @@ main{inset:64px 0 62px}header b{font-size:16px}.three,.four,.six,.leaders,.teamr
 .prMath{display:flex;flex-direction:column;font-size:17px;padding:12px;gap:6px;text-align:center}.prMath span{font-size:13px}
 .prOptions{align-items:flex-start;flex-direction:column;gap:10px}.prOptions .tabs button{font-size:13px;padding:8px}.prGrid table,.prGrid thead th{font-size:12px}.prGrid th,.prGrid td{padding:8px 2px}.prGrid th:nth-child(2),.prGrid th:nth-child(3),.prGrid td:nth-child(2),.prGrid td:nth-child(3){display:none}
 }
-</style></head>
-<body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" onclick="menu()">Слайды</button><button class="ctrl" onclick="copySlide(this)" title="Скопировать ссылку на слайд">Ссылка</button><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
+@media(max-width:440px){header .ctrl{font-size:12px;padding:7px 8px}header .tight{gap:4px}header b{font-size:14px}}@media(max-width:335px){header .ctrl{padding:6px 5px}header b{font-size:12px}}</style></head>
+<body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" onclick="menu()">Слайды</button><button class="ctrl" onclick="notes()">Заметки</button><button class="ctrl" onclick="copySlide(this)" title="Скопировать ссылку на слайд">Ссылка</button><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main id="stage"></main><footer><div class="row"><span id="count"></span><div class="progress"></div></div><div class="row tight"><button class="ctrl" onclick="jump(1)">Карта стримов</button><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
 <dialog id="modal"><div class="row"><h3 id="mt"></h3><button onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button></div><div id="mb"></div></dialog>
 <script>
@@ -260,7 +260,7 @@ const art=`<svg class="art" viewBox="0 0 640 610" aria-hidden="true">
 <path d="M93 308H549" stroke="#efffc1" stroke-width="41" stroke-linecap="round"/>
 <g stroke="#112f26" fill="none" stroke-width="18" stroke-linecap="round"><path d="M218 309L348 160M422 309L292 160"/><path d="M198 380L211 462M255 380L262 462M317 380V462M377 380L371 462M438 380L425 462"/></g>
 <circle cx="218" cy="309" r="17" fill="#127450"/><circle cx="422" cy="309" r="17" fill="#127450"/></g></svg>`;
-function cover(){return art+'<div class="cover"><div class="label" style="margin-bottom:2.4cqw">Для обсуждения &nbsp; / &nbsp; Декабрь 2026</div><h1>Как формируем<br>стримы <em>вокруг<br>покупателя</em></h1><p>Как бизнес и продукт выбирают общую цель и собирают портфель инициатив на квартал.</p><button class="cta" onclick="jump(0)">Начать показ <span>→</span></button></div>'}
+function cover(){return art+'<div class="cover"><div class="label" style="margin-bottom:2.4cqw">Совет управляющих &nbsp; / &nbsp; Декабрь 2026</div><h1>Как формируем<br>стримы <em>вокруг<br>покупателя</em></h1><p>Как бизнес и продукт выбирают общую цель и собирают портфель инициатив на квартал.</p><button class="cta" onclick="jump(0)">Начать показ <span>→</span></button></div>'}
 
 function intro(){return `<div class="hero"><h2>Объединяемся вокруг того,<br>что <em>важно покупателю</em></h2><p class="intro">Стрим — это несколько команд, которые вместе работают над общей целью.</p></div>`+triple([
 ['Бизнес-команды','Знают рынок, ассортимент и то, что обещаем покупателю.','Ведут свои инициативы в рамках общего плана.',icon('M4 16v15h28V16M2 12l4-8h24l4 8M2 12a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0H2M14 31v-9h8v9')],
@@ -291,16 +291,16 @@ const minis=[
 ];
 function mini(i){return '<svg viewBox="0 0 32 32" class="mini" aria-hidden="true" fill="none" stroke="#174735" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">'+minis[i]+'</svg>'}
 function strategyTable(){return `<div class="strategy"><div class="matrix">
-<div class="green big"><strong>1</strong><div><b>Проверка больших гипотез для масштабирования</b><small>Какие идеи стоит проверить перед масштабированием?</small></div></div>
-<div class="cell"><b>Развитие регионов</b><ul><li>География присутствия</li><li>Новые форматы</li><li>Производство и логистика</li></ul></div>
+<div class="green big"><strong>1</strong><div><b>Проверка больших гипотез для масштабирования</b><small>Главный вопрос 2027 года — что сможет расти кратно. По каждой гипотезе готовим описание, возвращаемся по готовности</small></div></div>
+<div class="cell"><b>Развитие регионов</b><ul><li>Франшиза в регионах —<br>и возможность франшизы<br>в Москве и Санкт-Петербурге</li><li>Новые форматы</li><li>Фабрика кухни в Москве<br>и роботизированная фабрика</li></ul></div>
 <div class="cell" data-pick="2"><b>ЗОЖ</b><ul><li>Приложение для здорового<br>образа жизни</li><li>Концепция по продуктам</li><li>Изменение<br>бренд-позиционирования</li></ul></div>
 <div class="cell"><b>Масштабируемая модель<br>бизнеса</b><ul><li>Масштабируемая модель оффлайна и онлайна через технологии</li><li>Роботизация —<br>по каждому направлению</li><li>Искусственный интеллект</li></ul></div>
-<div class="green wide"><strong>2</strong><div><b>Эффективность</b><small>Какие изменения в работе команд принесут результат?</small></div></div>
+<div class="green wide"><strong>2</strong><div><b>Эффективность</b><small>Результаты ждём от текущих команд в 2027 году. План прорабатывается сейчас</small></div></div>
 <div class="green"><strong>3</strong><b>Умеренный рост</b></div>
 <div class="cell wide"><div data-pick="3">Перевод клиентов в гибридных — эта когорта лучше всех развивается в сети</div><div data-pick="1">Развитие корзины покупателя</div><div data-pick="0">Идеальная конфигурация доставки ДС + ВС. Лучший сервис (ассортимент, доступность, опоздания, несобранные)<br><span>Концепция доставки 2.0</span></div></div>
-<div class="growth"><b>Рост</b>Проверяем новые направления и повышаем эффективность текущих сервисов.</div>
+<div class="growth"><b>+10–12%</b>выручки в 2027 году — быстрее рынка, но без гонки за экспансией. Деньги и внимание остаются на эффективности и гипотезах</div>
 </div></div>`}
-function enlarge(){const el=$('#modal');el.classList.add('wideMode');el.addEventListener('close',()=>el.classList.remove('wideMode'),{once:true});popup('Фокусы компании · пример',strategyTable())}
+function enlarge(){const el=$('#modal');el.classList.add('wideMode');el.addEventListener('close',()=>el.classList.remove('wideMode'),{once:true});popup('Стратегические фокусы компании · 2027',strategyTable())}
 function toTable(){clearShow();phase='table';all=true;render()}
 function extract(){
  if(n!==1||phase!=='table')return;
@@ -334,7 +334,7 @@ function extract(){
 }
 function mapView(){
  const table=phase==='table',seed=phase==='seed'||table;
- const labels=['Клиентские ценности','Стримы с участием КПО',table?'Фокусы компании · пример':'Фокусы компании'];
+ const labels=['Клиентские ценности','Стримы с участием КПО',table?'Стратегические фокусы компании · 2027':'Фокусы компании'];
  const cols=[values,streams.map(x=>x[1]),focuses].map((arr,k)=>{
    const key='vsf'[k];
    if(seed&&k===1)return '<div class="nodes" aria-hidden="true"><span class="plusmark">+</span></div>';
@@ -393,8 +393,8 @@ job:'Инициативу может вести и бизнес, и продук
 guests:[['Смежные команды','Если меняется их часть сервиса'],['Исследователи','Чтобы проверить идею с покупателями'],['Платформенные команды','Если нужны CDP, Rules или А/Б-тесты']],
 foot:'<b>На старте договариваемся,</b> кто за что отвечает и как решаем спорные вопросы.'},
 {tab:'Развитие покупателя',hint:'Роли согласованы, команды ядра уточняем',
-lead:['Андрей','Бизнес-лидер УЕК. Отвечает за результат стрима.'],
-product:['Лиза','Отвечает за вклад продукта в общий результат.'],
+lead:['Андрей Колосов','Бизнес-лидер УЕК. Отвечает за результат стрима.'],
+product:['Лиза Купчинаус','Отвечает за вклад продукта в общий результат.'],
 crew:[['Бизнес УЕК','Лояльность и механики'],['Продукт КПО','Сценарии покупок'],['Аналитики','Повторные покупки']],
 job:'Пример — изменить условия экспресс-доставки в подписке.',
 guests:[['Команда доставки','Проверяет экономику сервиса'],['Команда заказа','Если меняется оформление заказа'],['А/Б-платформа','Помогает сравнить два варианта']],
@@ -552,7 +552,7 @@ const examples=[
 'Повысить доступность ассортимента. Следим за долей опозданий и стоимостью доставки заказа.',
 'Понять, каких товаров не хватает в быстрой доставке и где покупателю стоит предложить другой срок.',
 'Сравнить ассортимент по адресам. Проверить на прототипе выбор срока. По итогам решить, где провести пилот.'],
-'Как проверим эффект','Сравним, сколько покупателей смогли собрать всю корзину при выборе доставки за 30 и за 60 минут. Отдельно проверим долю опозданий.'],
+'Москва, октябрь 2026','Доступность ассортимента в доставке за 30 минут — 50,7%, за 60 минут — 64,9%. Разница составляет 14,2 п. п.'],
 ['Лёгкий ЗОЖ','Покупателю легко выбрать подходящий продукт, даже когда у полки мало времени.',[
 'ЗОЖ, КП и коммуникации вместе с КПО. Для проверки выбора по составу подключаем команду каталога.',
 'Упростить сравнение продуктов. Проверяем долю успешных выборов и число действий до решения.',
@@ -574,9 +574,29 @@ const attrs=' pathLength="1" d="'+d+'" stroke="'+(f?'#c88007':'#00885e')+'" fill
 svg.insertAdjacentHTML('beforeend','<path '+attrs+'class="'+(playing?'weave':k?'line':'')+'" stroke-width="'+r.width*(k?.0025:.0017)+'" opacity="'+(k?1:.53)+'"/>'+(playing?'<path '+attrs+'class="packet"/>':''))}
 document.querySelectorAll('.nodes button').forEach(b=>{b.classList.toggle('hot',lit.has(b.id));b.classList.toggle('sel',b.id===k+i);b.setAttribute('aria-pressed',b.id===k+i)});
 $('.maptext').innerHTML=!k?'Выберите ценность, стрим или фокус, чтобы увидеть связи. Отдельный стрим поддержки пока обсуждаем.':k==='v'&&i===3?'Состав товара важен и у полки, и в приложении, и при выборе нового или более полезного продукта. За карточку по-прежнему отвечает одна команда.':k==='v'&&match.filter(Boolean).length>1?values[i]+' → '+streams.filter((a,j)=>match[j]).map(a=>a[1]).join(' · '):streams[match.indexOf(true)][6];$('#openStream').hidden=match.reduce((t,v)=>t+Number(v),0)!==1;if(!$('#openStream').hidden)s=match.indexOf(true);$('#maptoggle').textContent=k?'Все связи':'Пример с товаром'}
+const refs=[
+['Рабочие слайды в Холсте','https://app.holst.so/share/b/66217e38-aae2-4a66-9f41-df2eb4cabfb0'],
+['Итоги года и стратегия · 23 декабря','https://notes.granola.ai/d/not_mxprqq9vh2dctj'],
+['Клиентские ценности и метрики КПО','https://docs.google.com/spreadsheets/d/18-cfS8SfCCxguQz5xZoYzjaD-CEdraPNqgey7i--paw/edit?gid=2113397#gid=2113397'],
+['Развитие покупателя · слайды 15–17','https://docs.google.com/presentation/d/1vYgYVHHo7Ekw5NV5QTOOsRxHYNHsNKE44mjsh825ndc/edit?slide=id.streamOrg_15#slide=id.streamOrg_15'],
+['Лёгкий ЗОЖ · совместная работа','https://app.holst.so/share/b/9525047b-548e-4746-b0ae-8463b8c02eca'],
+['Встреча по портфелям · 25 декабря','https://notes.granola.ai/d/not_w07hb2nrspz3a6'],
+['Разбор приоритизации · 24 декабря','https://notes.granola.ai/d/not_2pjqh7fbdnw0hy'],
+['Роли и полномочия · 21 декабря','https://notes.granola.ai/d/not_qkf1yh6el8bkql']];
+const guide=[
+['Как нам вместе создавать больше ценности для покупателя и реализовывать стратегию компании? Мы предлагаем объединять бизнес и продукт вокруг общего результата.','В каждой команде остаётся своя экспертиза и ответственность за решения. Сразу определяем, где нужна совместная работа и что каждая сторона сделает сама.',[0]],
+['Слева — что важно покупателю, справа — знакомая таблица стратегии на 2027 год. Какие задачи требуют участия нескольких команд?','Сначала нажмите «Выделить фокусы». Из больших гипотез берём ЗОЖ. В эффективности выделяем гибридные покупки, развитие корзины и два пункта про доставку. Нажмите «Собрать стримы». Покажите, как в доставке сходятся скорость, ассортимент и статус заказа. Затем нажмите «Понять, подходит ли мне товар». Одна ценность нужна сразу четырём стримам. Ценности собраны по материалам сессий СУ и онлайна. На доске показаны направления с участием КПО. Поддержка ещё обсуждается.',[0,2]],
+['Участники сами договариваются о ролях. Бизнес и продукт вместе определяют цели и приоритеты. Вести инициативу может любая из сторон. Состав команд в примерах пока обсуждается.','В «Развитии покупателя» стрим ведёт Андрей, за продукт отвечает Лиза. На встрече 21 декабря отдельно обсудили исключение. Если договориться не удаётся, Андрей может принять решение в пределах выделенного ресурса. Такой порядок для других стримов не согласовывали. Андрей предложил включать в ядро команды, которые выделяют стриму больше половины своего ресурса. Порог обсуждается.',[7,3,5]],
+['У каждой команды один бэклог. В портфеле стрима остаются все инициативы, включая работу без разработки. В очередь каталога попадает только его часть работы. Порядок задач условный.','Нажмите на портфель или задачу, чтобы подсветить связи. Повторный клик вернёт всю схему. Для примера два стрима используют одни и те же настройки предпочтений. Команда делает их один раз и отмечает оба портфеля. Дальше сравниваем задачи между собой, учитываем обязательные работы и проверяем, что поместится в квартал. Кнопка про ресурс открывает отдельный условный пример. Квоты не утверждены.',[0]],
+['Бизнес и продукт подключаются на этапе постановки задачи. Сначала разбираемся, что уже знаем о ситуации. Способ проверки выбирает команда.','Пройдите шесть шагов на примере доставки. Идея про выбор срока иллюстрирует процесс. На доске нет результатов такого теста.',[0]],
+['Идеи могут появляться весь квартал. Обсуждаем и бизнесовые изменения без разработки. Встречи нужны для сверки и принятия решений по портфелю.','На Холсте указана еженедельная сверка, на встречах обсуждали интервал в одну-две недели. Светофор — вариант сверки из материалов «Развития покупателя».',[0,3]],
+['Фокус квартала выбираем вместе. Что изменится для покупателя, как много людей это затронет, сможем ли масштабировать решение и насколько уверены в эффекте? В доставке хотим помочь собрать всю корзину и сохранить обещанный срок.','Для задач разработки оцениваем охват и силу изменения для этих покупателей, прибыль и трудоёмкость. Нажмите «Как сравниваем задачи», затем «По общему эффекту». Чтобы крупные изменения не терялись, пробуем шкалу Фибоначчи для эффекта и смотрим отдельно на числитель. Затраты оцениваем линейно. Портфель отмечаем тегом. Жёсткий срок, например требование закона, обсуждаем отдельно. Шкалы и баллы в примере условные. Решение принимают команды.',[5,6,0]],
+['На одной странице у нас должна быть видна вся договорённость. Что хотим получить, кто принимает решения, что проверяем и что уже делаем.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. В конце покажем два примера для проверки с коллегами.',[0]],
+['Когда мы говорим о доступности, важно уточнить, доступна ли сама услуга или нужные товары. Здесь мы сравниваем именно ассортимент в двух сервисах за один месяц.','Данные обсуждали на итогах 23 декабря. Сравнение не доказывает, что изменение срока само по себе изменит спрос. Участники приведены по карте Холста, бэклог иллюстративный.',[0,1]],
+['Здесь экспертиза ЗОЖ и КПО нужна ещё до выбора решения. Сначала договоримся, что у человека не получается, и вместе проверим, как ему помочь.','На Холсте под пример ЗОЖ оставлено место. Вариант с составом — иллюстрация для обсуждения. Первую инициативу ещё нужно выбрать с командами.',[0,4]]];
 const slides=[intro,makeStream,people,backlog,initiative,quarter,prioritise,terms,()=>example(0),()=>example(1)];
 const num=i=>String(i+1).padStart(2,'0');
-function render(){$('#app').classList.toggle('dark',n===-1);stage.className='stage'+(n+1);stage.innerHTML=n===-1?cover():slides[n]();$('#chapter').textContent=n===-1?'Портфельный подход':'Портфельный подход   /   '+titles[n];$('#count').textContent=n===-1?'Для обсуждения':num(n)+' / 10';$('.progress').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(n===i?'here':n>i?'seen':'')+'" onclick="jump('+i+')"></button>').join('');$('#prev').disabled=n===-1;$('#next').disabled=n===9;lines()}
+function render(){$('#app').classList.toggle('dark',n===-1);stage.className='stage'+(n+1);stage.innerHTML=n===-1?cover():slides[n]();$('#chapter').textContent=n===-1?'Портфельный подход':'Портфельный подход   /   '+titles[n];$('#count').textContent=n===-1?'Для обсуждения на СУ':num(n)+' / 10';$('.progress').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(n===i?'here':n>i?'seen':'')+'" onclick="jump('+i+')"></button>').join('');$('#prev').disabled=n===-1;$('#next').disabled=n===9;lines()}
 function lines(){if(n===3)pfDraw();if(n===1){if(phase==='map')drawMap();else if(phase==='detail')branch()}}
 function jump(i,show=false){
  if(i< -1||i>9)return;
@@ -606,9 +626,10 @@ async function copySlide(btn){
  try{await navigator.clipboard.writeText(url);btn.textContent='Скопировано ✓';setTimeout(()=>btn.textContent='Ссылка',1800)}
  catch{popup('Ссылка на слайд','<input readonly style="width:100%;font-size:16px" onclick="this.select()" value="'+url+'">')}
 }
+function notes(){if(n<0){popup('Портфельный подход','<p>Как бизнесу и продукту выбрать общий результат для покупателя и договориться о том, что возьмём в работу?</p><p>Стрелки листают слайды. На втором слайде первый клик выделяет фокусы компании, второй собирает стримы. Стрелка влево возвращает исходную схему. Клавиша F включает полный экран.</p><p><b>Все материалы</b></p>'+refs.map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>').join(''));return}let g=guide[n];popup(num(n)+' · '+titles[n],'<p><b>'+g[0]+'</b></p><p>'+g[1]+'</p><p class="muted">Материалы</p>'+g[2].map(j=>'<a target="_blank" rel="noopener noreferrer" href="'+refs[j][1]+'">'+refs[j][0]+' ↗</a>').join(''))}
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){popup('Полный экран','<p>Откройте презентацию в браузере и включите полноэкранный режим через меню «Вид».</p>')}}
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX>=0&&!e.target.matches(':hover > *')){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
-window.addEventListener('keydown',e=>{if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return;let k=e.key;if(k===' '&&document.activeElement.tagName==='BUTTON'&&n!==1)return;if(k==='Enter'&&n===1&&['table','seed'].includes(phase)&&document.activeElement.tagName!=='BUTTON'){move(1);return}if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();move(1)}if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();move(-1)}if(k==='Home')jump(-1);if(k==='End')jump(9);if(k==='0')jump(9);if(/^[1-9]$/.test(k))jump(+k-1);if(e.code==='KeyF')full();if(e.code==='KeyM')menu()});
+window.addEventListener('keydown',e=>{if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return;let k=e.key;if(k===' '&&document.activeElement.tagName==='BUTTON'&&n!==1)return;if(k==='Enter'&&n===1&&['table','seed'].includes(phase)&&document.activeElement.tagName!=='BUTTON'){move(1);return}if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();move(1)}if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();move(-1)}if(k==='Home')jump(-1);if(k==='End')jump(9);if(k==='0')jump(9);if(/^[1-9]$/.test(k))jump(+k-1);if(e.code==='KeyF')full();if(e.code==='KeyN')notes();if(e.code==='KeyM')menu()});
 let start;stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});stage.addEventListener('touchend',e=>{if(!start||e.touches.length)return;const t=e.changedTouches[0],x=t.clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>1.8*Math.abs(t.clientY-start.clientY))move(x<0?1:-1);start=null});
 window.addEventListener('resize',()=>{if(playing)endShow();lines()});document.fonts.ready.then(lines);jump(/^#([1-9]|10)$/.test(location.hash)?Number(location.hash.slice(1))-1:-1);
 </script></body></html>
