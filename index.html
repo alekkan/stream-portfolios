@@ -432,6 +432,15 @@ main .enter,main .pfJob b{text-wrap:balance}
 .suDecision h3{margin-bottom:1.15cqw;font-size:2.04cqw;letter-spacing:-.03em}
 @media(min-aspect-ratio:1001/1000){.stage11 .suProposal{padding:1.35cqw 1.8cqw}.stage11 .suProposal p{font-size:1.48cqw;max-width:88cqw;text-wrap:balance}.stage11 .suMilestones>div{padding-block:.85cqw}.stage11 .suMilestones b{font-size:1.84cqw;margin:.48cqw 0}.stage11 .suMilestones p{font-size:1.4cqw;text-wrap:pretty}.stage11 .strip{font-size:1.43cqw}}
 @media(max-aspect-ratio:1/1){.suDecision h3{font-size:20px;margin-bottom:12px}}
+.stage11 .suAgreements{list-style:none;padding:0;margin:0;display:grid;grid-template-rows:repeat(3,1fr);flex:1}
+.suAgreements li{display:flex;align-items:center;gap:1.75cqw;border-top:1px solid #cdd8cd}
+.suAgreements span{flex:none;display:grid;place-items:center;width:4.7cqw;height:4.7cqw;border-radius:1.3cqw;font-size:1.85cqw;letter-spacing:-.04em;font-weight:700;color:#126044;background:#deefd6}
+.suAgreements li:nth-child(2) span{color:#785513;background:#ffedbb}
+.suAgreements li:nth-child(3) span{color:#2c5368;background:#dfeef5}
+.suAgreements p{font-size:2.17cqw;letter-spacing:-.032em;line-height:1.22;color:#365249;margin:0}
+.suAgreements b{color:var(--ink)}
+@media(min-aspect-ratio:1001/1000){main.stage11{gap:2.1cqw}main.stage11 .strip{font-size:1.76cqw}}
+@media(max-aspect-ratio:1/1){.stage11 .suAgreements{grid-template-rows:auto;flex:0}.suAgreements li{gap:13px;padding:20px 0;align-items:flex-start}.suAgreements p{font-size:19px;line-height:1.3}.suAgreements span{width:37px;height:37px;font-size:16px;border-radius:10px}}
 </style></head>
 <body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main id="stage"></main><footer><div class="row"><button id="count" title="Все слайды · M" aria-haspopup="dialog" onclick="menu()"></button><div class="progress"></div></div><div class="row tight"><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
@@ -486,15 +495,13 @@ function why(){
  return title('Что хотим <em>изменить?</em>')+'<div class="streamGoals">'+goals.map(([draw,t,d])=>'<div class="streamGoal"><span><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg></span><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>'
 }
 function requestSU(){
- return title('Что предлагаем <em>Совету управляющих</em>')+
- `<div class="suProposal"><span class="label">На один квартал</span><h3>Согласовать пилот сразу в нескольких стримах</h3><p>Сравним результаты и поймём, какие сложности общие, а какие связаны с конкретным стримом.</p></div>
- <div class="suDecision"><h3>Что просим утвердить</h3>
- <div class="suMilestones">
- <div><span class="label">01</span><b>Стримы и их состав</b><p>Какие стримы участвуют в пилоте и какие команды входят в каждый из них.</p></div>
- <div><span class="label">02</span><b>Ценности и фокусы</b><p>На какие клиентские ценности и фокусы компании работает каждый стрим.</p></div>
- <div><span class="label">03</span><b>Принципы взаимодействия</b><p>Как команды вместе выбирают приоритеты, распределяют ресурсы и принимают решения.</p></div>
- </div></div>
- <div class="strip"><b>Если есть замечания, просим дать обратную связь.</b> Что стоит изменить или дополнить?</div>`
+ return title('Что предлагаем <em>согласовать на СУ</em>')+
+ `<ol class="suAgreements">
+ <li><span aria-hidden="true">01</span><p><b>Клиентские ценности и фокусы компании,</b> на которые работает КПО.</p></li>
+ <li><span aria-hidden="true">02</span><p><b>Принципы формирования и состав стримов</b> с участием КПО.</p></li>
+ <li><span aria-hidden="true">03</span><p><b>Общие принципы взаимодействия</b> бизнеса и продукта внутри стримов.</p></li>
+ </ol>
+ <div class="strip">Если есть замечания или предложения — <b>будем рады обратной связи.</b></div>`
 }
 function intro(){return `<div class="hero"><h2>Объединяемся вокруг того, что <em>важно покупателю</em></h2><p class="intro">Стрим — это несколько команд, которые вместе работают над общей целью.</p></div>`+triple([
 ['Бизнес-команды','Знают своё направление, рынок, ассортимент и позиционирование бренда.','Ведут свои инициативы в рамках общего плана.',icon('M4 16v15h28V16M2 12l4-8h24l4 8M2 12a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0H2M14 31v-9h8v9')],
@@ -908,7 +915,7 @@ const guide=[
 ['На одной странице фиксируем цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. В конце покажем два примера для проверки с коллегами.',[0]],
 ['Совет по делам доставки: цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
 ['Лёгкий ЗОЖ: создать экосистему для вовлечения в более здоровое потребление и привычки. Отслеживаем распределение по сегментам ЗОЖ.','Постоянный состав уточняется. Остальные топ-фокусы фиксируем на январской сессии. Общий бэклог доступен по ссылке на слайде.',[0,4,8]],
-['Просим согласовать пилот сразу в нескольких стримах. Предлагаем утвердить набор и состав стримов, клиентские ценности и фокусы компании для каждого, общие принципы взаимодействия. Если у Совета есть замечания, просим уточнить, что именно изменить.','Другие команды могут начинать работу, не дожидаясь результатов «Развития покупателя». Через квартал сравним, что изменилось для покупателей в каждом стриме и как команды работали вместе. Это поможет отличить общие сложности от особенностей конкретного стрима.',[0,5]]];
+['Предлагаем согласовать три вещи. На какие клиентские ценности и фокусы компании работает КПО, как формируем стримы с участием КПО и как бизнес и продукт взаимодействуют внутри стримов.','Если есть замечания или предложения, будем рады обратной связи.',[0,5]]];
 const slides=[why,intro,makeStream,people,backlog,quarter,prioritise,initiative,terms,()=>example(0),()=>example(1),requestSU];
 const num=i=>String(i+1).padStart(2,'0');
 function tidyText(root){
