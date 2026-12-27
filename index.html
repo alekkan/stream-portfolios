@@ -40,7 +40,7 @@ main{inset:64px 0 62px}header b{font-size:16px}.three,.four,.six,.leaders,.teamr
 .hero h2,h2{font-size:7vw}.hero .intro,.intro,.pane p,.six p,.strip,.strip.detail p,.leaders .pane p,.teamrow p,.valueList span,.flow .result p,.irow p,.cases .pane p,.stage6 .split p,.flow .result .metric{font-size:16px}.pane h3,.six h3,.leaders h3,.irow h3,.cases h3,.qcols h3,h3,.six h3 em{font-size:20px}.flow .result h3{font-size:23px}
 .pane,.strip,.six button,.cases .pane,.cut button{padding:15px;gap:10px;border-radius:13px}.pane .symbol{display:none}.strip.detail{min-height:0}.notesline,.maptext,.label,.units,.legend,.gates span,.numer small{font-size:13px}.whole{height:75px;flex-wrap:wrap;gap:0}.whole div{font-size:14px}.whole span{font-size:10px;overflow-wrap:anywhere}.cut{grid-template-columns:1fr}.cut b,.numer span{font-size:16px}.cut p{font-size:14px}.gates{flex-wrap:wrap;gap:10px}.gates i{width:12px;height:12px}.map{height:auto}.numer{flex-wrap:wrap}.numer b{font-size:19px}.numer span{min-width:31%}.flow .result{animation:none}.stage1 .pane{gap:10px}
 }
-.dark #chapter{color:#c1d6c9}.dark header{border-color:transparent}.dark .art{top:-1.55cqw}.dark .cover{width:55%}.dark .cover p{max-width:45cqw}.dark .cover h1{letter-spacing:-.05em}.dark .cover button:hover{background:#e2ffa3}
+.dark #chapter{color:#c1d6c9}.dark header{border-color:transparent}.dark .art{top:-1.55cqw}.dark .cover{width:55%}.dark .cover p{max-width:45cqw;text-wrap:balance}.dark .cover h1{letter-spacing:-.05em}.dark .cover button:hover{background:#e2ffa3}
 .stage2 .map{height:31.3cqw}.stage2 .map.seed{grid-template-columns:46% 14% 40%}.stage2 .seed .nodes:nth-child(3){align-items:center;justify-content:center}.plusmark{font-size:4.7cqw;line-height:1;font-weight:300;color:#61816b}
 .stage2 .nodes:first-of-type button{background:#e6f1e4}.stage2 .nodes:first-of-type button.hot{background:#d1edd4}
 .stage2 .nodes button{border-radius:.58cqw}.stage2 .nodes .label{font-size:1.13cqw;letter-spacing:.065em;margin-bottom:.6cqw}.stage2 .nodes:first-of-type .label{color:#126140}.stage2 .nodes:last-child .label{color:#86540d}
@@ -622,7 +622,7 @@ const art=`<svg class="art" viewBox="0 0 640 610" aria-hidden="true">
 <path d="M93 308H549" stroke="#efffc1" stroke-width="41" stroke-linecap="round"/>
 <g stroke="#112f26" fill="none" stroke-width="18" stroke-linecap="round"><path d="M218 309L348 160M422 309L292 160"/><path d="M198 380L211 462M255 380L262 462M317 380V462M377 380L371 462M438 380L425 462"/></g>
 <circle cx="218" cy="309" r="17" fill="#127450"/><circle cx="422" cy="309" r="17" fill="#127450"/></g></svg>`;
-function cover(){return art+'<div class="cover"><div class="label" style="margin-bottom:2.4cqw">Совет управляющих &nbsp; / &nbsp; Декабрь 2026</div><h1>Как формируем<br>стримы <em>вокруг<br>покупателя</em></h1><p>Как бизнес и продукт выбирают общую цель и собирают портфель инициатив на квартал.</p><button class="cta" onclick="jump(0)">Начать показ <span>→</span></button></div>'}
+function cover(){return art+'<div class="cover"><div class="label" style="margin-bottom:2.4cqw">Совет управляющих &nbsp; / &nbsp; Декабрь 2026</div><h1>Как формируем<br>стримы <em>вокруг<br>покупателя</em></h1><p>Бизнес и продукт вместе определяют цели, принимают решения и отвечают за результат.</p><button class="cta" onclick="jump(0)">Начать показ <span>→</span></button></div>'}
 
 function why(){
  const goals=[
