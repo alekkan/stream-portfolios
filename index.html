@@ -581,35 +581,38 @@ main .enter,main .pfJob b{text-wrap:balance}
 }
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){.phoneLegend{display:none}}
 
-/* Цель стрима и квартальная работа */
-.goalBand{display:flex;align-items:center;background:var(--ink);color:white;gap:2.4cqw;padding:1.55cqw 2cqw;border-radius:1cqw}
-.goalBand strong{font-size:6.25cqw;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1;color:var(--lime);padding-right:2.45cqw;border-right:1px solid #ffffff55}
-.goalBand .label{color:var(--lime);font-size:1.1cqw}
-.goalBand h3{margin:.46cqw 0;font-size:2.14cqw;letter-spacing:-.03em}
-.goalBand p{font-size:1.37cqw;color:#e3eee6;line-height:1.25}
-.goalPrompt{display:flex;align-items:baseline;justify-content:space-between;margin-top:.4cqw}
-.goalPrompt h3{font-size:2.02cqw}
-.goalPrompt span{font-size:1.32cqw;color:var(--gray)}
-.goalOptions .pane{padding:1.25cqw 1.5cqw;gap:.65cqw}
-.goalOptions .mini{width:2.65cqw;height:2.65cqw}
-.goalOptions h3{font-size:1.97cqw;line-height:1.09;min-height:2.2em;text-wrap:balance}
-.goalOptions p{border-top:1px solid #16392e38;padding-top:.82cqw;font-size:1.44cqw;line-height:1.25}
+/* Цель и стратегия стрима */
+.stage4 .intro{max-width:100%}
+.directionPlan{display:flex;flex-direction:column}
+.directionChoices .pane{padding:1.75cqw;gap:1.12cqw}
+.directionChoices svg{width:3.3cqw;height:3.3cqw;stroke:var(--green);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.directionChoices h3{font-size:2.28cqw}
+.directionChoices p{font-size:1.68cqw;line-height:1.3;text-wrap:pretty}
+.directionLines{display:block;width:100%;height:4.7cqw;stroke:#769980;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.directionQuarter{display:flex;align-items:center;gap:2cqw;padding:1.7cqw 2cqw;background:var(--ink);color:white;border-radius:1cqw}
+.directionQuarter h3{font-size:2.19cqw;color:var(--lime);flex:none}
+.directionQuarter p{font-size:1.64cqw;line-height:1.3;padding-left:2cqw;border-left:1px solid #ffffff5c;text-wrap:balance}
+@media(min-aspect-ratio:1001/1000) and (min-width:961px){
+ .stage4 .intro{margin-top:1.12cqw;font-size:1.78cqw}
+ .stage4 .directionPlan{flex:1;justify-content:center;margin-top:1cqw}
+ .directionChoices .pane{min-height:18.9cqw}
+}
+@media(max-aspect-ratio:1/1),(max-width:960px){
+ .directionChoices{display:flex;flex-direction:column;gap:10px}
+ .directionChoices .pane{display:grid;grid-template-columns:28px 1fr;gap:5px 12px;align-items:center;padding:14px}
+ .directionChoices svg{width:27px;height:27px}
+ .directionChoices h3,.directionQuarter h3{font-size:20px}
+ .directionChoices p{grid-column:2;font-size:16px;line-height:1.32}
+ .directionLines{height:30px;width:100%;stroke-width:0}
+ .directionPlan{position:relative}
+ .directionQuarter{display:block;border-radius:13px;padding:16px;position:relative}
+ .directionQuarter:before{content:'↓';position:absolute;top:-30px;left:0;width:100%;text-align:center;line-height:30px;font-size:24px;color:var(--green)}
+ .directionQuarter p{font-size:16px;text-wrap:pretty;padding:0;border:none;margin-top:7px}
+}
 .quarterTogether{display:flex;gap:.9cqw;align-items:center;font-size:1.4cqw;line-height:1.25}
 .quarterTogether .mini{width:2.3cqw;height:2.3cqw}
 .quarterTogether b{color:var(--green)}
 @media(max-aspect-ratio:1/1),(max-width:960px){
- .goalBand{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:16px;border-radius:14px}
- .goalBand>div{display:contents}
- .goalBand strong{font-size:46px;padding:0;border:0}
- .goalBand .label{font-size:12px;line-height:1.3}
- .goalBand h3,.goalBand p{grid-column:1/-1;margin:0}
- .goalBand h3,.goalPrompt h3{font-size:21px;line-height:1.11;text-wrap:balance}
- .goalBand p,.goalPrompt span{font-size:15px;line-height:1.3}
- .goalPrompt{display:grid;gap:6px;margin-top:3px}
- .goalOptions .pane{display:grid;grid-template-columns:30px 1fr;gap:6px 12px;padding:15px;align-items:center}
- .goalOptions .mini{height:28px;width:28px}
- .goalOptions h3{min-height:0;font-size:19px}
- .goalOptions p{grid-column:2;padding:0;border:none;font-size:16px;line-height:1.3}
  .quarterTogether{align-items:flex-start;gap:10px;line-height:1.35;font-size:16px}
  .quarterTogether .mini{width:26px;height:26px}
 }
@@ -680,7 +683,7 @@ function tabs(list,idx,fn){return '<div class="tabs">'+list.map((t,i)=>'<button 
 function title(t,p=''){return '<div><h2>'+t+'</h2>'+(p?'<p class="intro">'+p+'</p>':'')+'</div>'}
 
 let n=0,s=0,all=false,team=0,plan=0,formula=0,selected=['s',0]
-const titles=['Что хотим изменить','Бизнес и продукт','Как формируем стримы','Состав и роли','Цель стрима','Работа на квартал','Приоритизация','Ресурсы команды','Договорённости стрима','Предложение для СУ'];
+const titles=['Что хотим изменить','Бизнес и продукт','Как формируем стримы','Состав и роли','Цель и стратегия','Работа на квартал','Приоритизация','Ресурсы команды','Договорённости стрима','Предложение для СУ'];
 const groups=['Совет по делам доставки','Стрим развития покупателя','Стрим ЗОЖ','Стрим «Офлайн-путь в МП»','Стрим CJM','Совет ГЛ'];
 const asks=['Расширить доступный ассортимент и сохранить удобный срок доставки.','Помочь действующим покупателям расширять корзину и решать больше задач во ВкусВилле.','Упростить выбор полезных продуктов в магазине и приложении.','Помочь покупателям пользоваться и магазинами, и доставкой.','Упростить путь от выбора товара до оплаты заказа.','Нужно ли выделять помощь покупателю в отдельный стрим?'];
 const bullets=[null,null,null,null,['Быстро найти подходящие товары','Собрать и оплатить корзину','Легко решить проблему'],null]
@@ -1082,16 +1085,15 @@ function capacity(){
  <div class="strip suChoice" aria-live="polite"><p><b>${a.t}</b></p></div>`
 }
 function streamGoal(){
- const options=[
-  [1,'Покупает чаще','Среднее число покупок на одного покупателя'],
-  [2,'Покупает в большем числе категорий','Среднее число категорий на одного покупателя'],
-  [4,'Совмещает покупки в магазине и онлайн','Доля гибридных покупателей']
+ const choices=[
+  ['<circle cx="15" cy="17" r="13"/><circle cx="15" cy="17" r="7"/><path d="M15 17 26 6m-3 3V5l4-4v4h4l-4 4z"/>','Общая цель','Что должно стать лучше для покупателя? Как это поможет бизнесу?'],
+  ['<path d="M3 3v26h26M9 23v-5m7 5V13m7 10V9M8 12l7-6 5 1 7-5"/>','Ключевые метрики','По каким 1–3 показателям оценим результат? Каких значений хотим достичь?'],
+  ['<circle cx="16" cy="16" r="13.5"/><path d="m22 9-3 10-10 4 4-10zM13 13l6 6"/>','Стратегия','На что делаем ставку? Почему именно это поможет достичь цели?']
  ];
- return title('Как определяем <em>цель стрима</em>')+
- '<div class="goalBand"><strong>+3%</strong><div><div class="label">Ориентир стрима «Развитие покупателя»</div><h3>к выручке по действующей активной базе</h3><p>Цель — устойчивый рост сверх того, что получили бы без стрима. Методику уточняем.</p></div></div>'+
- '<div class="goalPrompt"><h3>Что может измениться в поведении покупателя?</h3><span>Примеры метрик за месяц</span></div>'+
- '<div class="three goalOptions">'+options.map(([i,action,metric])=>'<article class="pane">'+mini(i)+'<h3>'+action+'</h3><p>'+metric+'</p></article>').join('')+'</div>'+
- '<div class="strip"><b>Где больше возможностей для роста?</b> Бизнес и продукт вместе выбирают фокус на квартал.</div>'
+ return title('Как определяем <em>цель и стратегию стрима</em>','Ключевые участники стрима от бизнеса и продукта принимают эти решения вместе.')+
+ '<div class="directionPlan"><div class="three directionChoices">'+choices.map(([shape,name,question])=>'<article class="pane"><svg viewBox="0 0 32 32" aria-hidden="true">'+shape+'</svg><h3>'+name+'</h3><p>'+question+'</p></article>').join('')+'</div>'+
+ '<svg class="directionLines" aria-hidden="true" viewBox="0 0 900 48" preserveAspectRatio="none"><path d="M146 0V11Q146 23 158 23H742Q754 23 754 11V0M450 0V44M442 36L450 44 458 36"/></svg>'+
+ '<div class="directionQuarter"><h3>Фокусы квартала</h3><p>На чём сосредоточимся в ближайшие три месяца? Что пока отложим?</p></div></div>'
 }
 
 function quarter(){return title('Как договариваемся <em>о работе на квартал</em>','Собираем в один портфель инициативы бизнеса, продукта и совместные идеи, включая работу без разработки.')+
@@ -1232,7 +1234,7 @@ const guide=[
 ['Стрим объединяет несколько команд вокруг общего результата для покупателя. Бизнес и продукт вместе решают, как его достичь.','Каждая команда сохраняет свою экспертизу и ответственность. Портфель — это набор инициатив, которые стрим выбрал для достижения цели.',[0]],
 ['Слева — что важно покупателю, справа — знакомая таблица стратегии на 2027 год. Какие задачи требуют участия нескольких команд?','Сначала нажмите «Выделить фокусы». Из больших гипотез берём ЗОЖ. В эффективности выделяем гибридные покупки, развитие корзины и два пункта про доставку. Нажмите «Собрать стримы». Покажите, как в доставке сходятся скорость, ассортимент и статус заказа. Затем нажмите «Прозрачность и полнота информации о товаре». Одна ценность нужна сразу четырём стримам. Ценности собраны по материалам сессий СУ и онлайна. На доске показаны направления с участием КПО. Поддержка ещё обсуждается.',[0,2]],
 ['Участники сами договариваются о ролях. Бизнес и продукт вместе определяют цели и приоритеты. Вести инициативу может любая из сторон. Состав команд в примерах пока обсуждается.','В «Развитии покупателя» стрим ведёт Андрей, за продукт отвечает Лиза. На встрече 21 декабря отдельно обсудили исключение. Если договориться не удаётся, Андрей может принять решение в пределах выделенного ресурса. Такой порядок для других стримов не согласовывали. Андрей предложил включать в ядро команды, которые выделяют стриму больше половины своего ресурса. Порог обсуждается.',[7,3,5]],
-['Бизнес и продукт договариваются, что хотят изменить для покупателя и какой результат ждут от стрима. В «Развитии покупателя» обсуждали ориентир +3% к выручке по действующей активной базе сверх роста, который произошёл бы и без наших инициатив.','Частота, число категорий и сочетание каналов — возможные направления роста. Метрики и период в один месяц приведены для примера. На встрече 21 декабря оставили открытым вопрос, как выделить вклад стрима. Какой из этих рычагов стоит выбрать на ближайший квартал?',[7,3]],
+['Ключевые участники стрима вместе определяют, что должно измениться для покупателя, по каким показателям проверят результат и за счёт чего рассчитывают его получить. Стратегия задаёт направление. На квартал выбираем, на чём сосредоточиться сейчас, и уже под это собираем портфель инициатив.','Пример для обсуждения. В «Развитии покупателя» хотим помочь людям находить подходящие товары в новых для них категориях. Можно смотреть, возвращаются ли они за повторной покупкой. Ориентир стрима — +3% к выручке по действующей активной базе сверх роста, который произошёл бы без наших инициатив. Методика ещё обсуждается.',[5,7,3]],
 ['Идеи могут появляться весь квартал. Обсуждаем и бизнесовые изменения без разработки.','Подключаем нужные команды, пока ещё можно повлиять на постановку задачи и выбор решения. После проверки возвращаемся к результату со всеми участниками. Что узнали и как это повлияет на следующие инициативы?',[0,3]],
 ['Фокус квартала выбираем вместе. Андрей предложил обсудить четыре вопроса о пользе для покупателя, изменении его поведения, масштабировании и уверенности в результате. В доставке хотим помочь собрать всю корзину и сохранить обещанный срок.','Для задач разработки оцениваем ценность для покупателя (охват × влияние), экономику, связь с фокусом компании и срочность. Делим общий эффект на сложность реализации. Нажмите «Как сравниваем задачи», затем «Общий эффект». Обратите внимание на третью строку. У динамических условий 38 баллов, при делении на сложность 5 остаётся 7,6. В примере вклад фокуса и срочности получен вычитанием ценности и экономики из общего эффекта. Отдельных шкал пока нет. Решение принимают команды.',[5,6,0]],
 ['Несколько стримов рассчитывают на одну команду. Задачи с двумя тегами команда оценивает один раз.','Выберите общую задачу в каталоге и покажите связь с двумя портфелями. Перейдите к сценариям. В примере на квартал нужно 140% времени команды. Можно отложить часть задач во всех стримах, сохранить весь объём для доставки за счёт других планов или запросить помощь. Уточните, чем готовы поступиться ради выбранного приоритета. Все доли условные.',[0]],
