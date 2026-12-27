@@ -451,7 +451,7 @@ const values=["Быстрая и удобная доставка", "Прозра
 const focuses=['Доставка 2.0 и лучший сервис','Развитие корзины покупателя','ЗОЖ в продуктах и приложении','Рост числа гибридных покупателей'];
 const streams=[
 ['Доставка','Совет по делам доставки',[0,1,2],0,'Получить всё нужное вовремя и понимать, когда привезут заказ.','Как расширить доступный ассортимент и сохранить удобный срок доставки?','Покупатель собирает всю корзину и получает заказ в обещанный срок.','Доступность ассортимента, доля опозданий, стоимость доставки заказа.'],
-['Покупатель','Развитие покупателя',[3,5,6,7],1,'Понять, стоит ли пробовать новое, и получить подходящее предложение вовремя.','Как помогать действующим покупателям расширять корзину и решать больше задач?','Сохранять действующих покупателей и помогать им устойчиво расширять набор товаров и категорий, полнее решать привычные задачи и осваивать новые во ВкусВилле.','Повторные покупки в новой категории и прирост выручки по действующей базе.'],
+['Покупатель','Развитие покупателя',[3,5,6,7],[1,3],'Понять, стоит ли пробовать новое, и получить подходящее предложение вовремя.','Как помогать действующим покупателям расширять корзину и решать больше задач?','Сохранять действующих покупателей и помогать им устойчиво расширять набор товаров и категорий, полнее решать привычные задачи и осваивать новые во ВкусВилле.','Повторные покупки в новой категории и прирост выручки по действующей базе.'],
 ['Лёгкий ЗОЖ','Лёгкий ЗОЖ',[3,9],2,'Без лишних усилий понять состав и выбрать подходящий продукт.','Как упростить выбор полезных продуктов в магазине и приложении?','Покупатель быстрее находит продукт, который подходит ему по составу.','Число действий до выбора и доля покупателей, которые справились с задачей.'],
 ['Магазин','Цифровой опыт офлайн',[3,4],3,'Быстро разобраться в товаре у полки и легко оплатить покупку.','Как сделать приложение полезным в магазине, чтобы покупатель пользовался обоими каналами?','Покупатель использует приложение у полки и продолжает покупать в обоих каналах.','Доля покупателей в обоих каналах и повторное использование приложения в магазине.'],
 ['Онлайн','Скорость и удобство пути онлайн',[3,4,5,6,7,8,9,10],-1,'Вспомнить нужное, разобраться в товарах, быстро собрать и оплатить заказ.','Выбираем, где покупатель теряет больше всего времени по пути к заказу.','Покупатель оформляет привычный заказ за меньшее число действий.','Время до оплаты, число шагов и конверсия в заказ.'],
@@ -623,7 +623,7 @@ stage.addEventListener('click',e=>{if(n!==2||e.target.closest('button,a'))return
 function makeStream(){if(all)return mapView();const a=streams[s],items=bullets[s]||a[2].map(j=>values[j]);return title('Как ценности и фокусы <em>превращаются в стримы</em>','Сопоставляем то, что важно покупателю, с фокусами компании. Вокруг общей цели собираем команды.')+
 `<div class="row">${tabs(streams.map(x=>x[0]),s,'stream')}<button class="pick" onclick="mapSwitch(true)">Вся карта →</button></div>
 <div class="flow"><div class="inputs"><div class="input"><div class="label">Что важно покупателю</div><div class="valueList">${items.map((v,i)=>'<span style="animation-delay:'+i*.09+'s">'+(values.includes(v)?mini(values.indexOf(v)):'')+v+'</span>').join('')}</div></div>
-<div class="input"><div class="label">${a[3]===-1?'Вопрос для команд':'Фокус компании · '+streamFocuses(a,s).map(f=>focuses[f]).join(' · ')}</div><p>${asks[s]}</p></div></div><svg class="merge" aria-hidden="true"></svg>
+<div class="input"><div class="label">${a[3]===-1?'Вопрос для команд':(streamFocuses(a).length>1?'Фокусы компании · ':'Фокус компании · ')+streamFocuses(a).map(f=>focuses[f]).join(' · ')}</div><p>${asks[s]}</p></div></div><svg class="merge" aria-hidden="true"></svg>
 <div class="result"><div class="label">Стрим</div><h3>${a[1]}</h3><p>${a[6]}</p><div class="metric"><div class="label" style="color:var(--lime);margin-bottom:.5cqw">Кто работает вместе</div>${s===1?'Состав команд уточняем':groups[s]}</div></div></div>
 <div class="row"><span class="notesline">${s===1?'Примеры стримов с участием КПО. Видение и метрики стрима в процессе формирования.':s<4?'Примеры стримов с участием КПО. Состав и границы уточняем с командами.':'На карте компании у этого направления пока нет отдельного фокуса.'}</span><button class="link" onclick="jump(3)">Состав и роли →</button></div>`}
 const orgs=[
@@ -881,7 +881,7 @@ function branch(){const svg=$('.merge'),box=svg.getBoundingClientRect(),w=box.wi
 
 function choose(k,i){endShow();selected=[k,i];if(k==='s')s=i;drawMap()}
 function toggleMap(){endShow();selected=['',0];drawMap()}
-function streamFocuses(a,j){return a[3]>=0?[a[3]]:[]}
+function streamFocuses(a){return Array.isArray(a[3])?a[3]:a[3]>=0?[a[3]]:[]}
 function drawMap(){const svg=$('.map svg'),r=svg.getBoundingClientRect(),[k,i]=selected,match=streams.map((a,j)=>!k||k==='s'&&j===i||k==='v'&&a[2].includes(i)||k==='f'&&streamFocuses(a,j).includes(i));
 svg.innerHTML='';const links=[],lit=new Set();
 streams.forEach((a,j)=>{if(!match[j])return;const id='s'+j;for(const v of a[2])if(k!=='v'||i===v)links.push(['v'+v,id]);for(const f of streamFocuses(a,j))if(k!=='f'||f===i)links.push(['f'+f,id])});
@@ -890,7 +890,7 @@ const d='M'+sx+' '+sy+' C'+m+' '+sy+' '+m+' '+ty+' '+tx+' '+ty;
 const attrs=' pathLength="1" d="'+d+'" stroke="'+(f?'#c88007':'#00885e')+'" fill="none" style="--delay:'+(530+500*Number(y.slice(1)))+'ms" ';
 svg.insertAdjacentHTML('beforeend','<path '+attrs+'class="'+(playing?'weave':k?'line':'')+'" stroke-width="'+r.width*(k?.0025:.0017)+'" opacity="'+(k?1:.53)+'"/>'+(playing?'<path '+attrs+'class="packet"/>':''))}
 document.querySelectorAll('.nodes button').forEach(b=>{b.classList.toggle('hot',lit.has(b.id));b.classList.toggle('sel',b.id===k+i);b.setAttribute('aria-pressed',b.id===k+i)});
-$('.maptext').innerHTML=!k?'Выберите ценность, стрим или фокус, чтобы увидеть связи. ':k==='v'&&i===3?'Состав товара важен и у полки, и в приложении, и при выборе нового или более полезного продукта. За карточку по-прежнему отвечает одна команда.':k==='v'&&match.filter(Boolean).length>1?values[i]+' → '+streams.filter((a,j)=>match[j]).map(a=>a[1]).join(' · '):streams[match.indexOf(true)][6];$('#openStream').hidden=match.reduce((t,v)=>t+Number(v),0)!==1;if(!$('#openStream').hidden)s=match.indexOf(true);$('#maptoggle').hidden=!k}
+$('.maptext').innerHTML=!k?'Выберите ценность, стрим или фокус, чтобы увидеть связи. ':k==='v'&&i===3?'Состав товара важен и у полки, и в приложении, и при выборе нового или более полезного продукта. За карточку по-прежнему отвечает одна команда.':(k==='v'||k==='f')&&match.filter(Boolean).length>1?(k==='v'?values:focuses)[i]+' → '+streams.filter((a,j)=>match[j]).map(a=>a[1]).join(' · '):streams[match.indexOf(true)][6];$('#openStream').hidden=match.reduce((t,v)=>t+Number(v),0)!==1;if(!$('#openStream').hidden)s=match.indexOf(true);$('#maptoggle').hidden=!k}
 const refs=[
 ['Рабочие слайды в Холсте','https://app.holst.so/share/b/66217e38-aae2-4a66-9f41-df2eb4cabfb0'],
 ['Итоги года и стратегия · 23 декабря','https://notes.granola.ai/d/not_mxprqq9vh2dctj'],
