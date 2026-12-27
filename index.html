@@ -441,6 +441,17 @@ main .enter,main .pfJob b{text-wrap:balance}
 .suAgreements b{color:var(--ink)}
 @media(min-aspect-ratio:1001/1000){main.stage11{gap:2.1cqw}main.stage11 .strip{font-size:1.76cqw}}
 @media(max-aspect-ratio:1/1){.stage11 .suAgreements{grid-template-rows:auto;flex:0}.suAgreements li{gap:13px;padding:20px 0;align-items:flex-start}.suAgreements p{font-size:19px;line-height:1.3}.suAgreements span{width:37px;height:37px;font-size:16px;border-radius:10px}}
+@media(min-aspect-ratio:1001/1000){
+ .stage3 .orgChart .crew.fourTeams{grid-template-columns:repeat(4,minmax(0,1fr));gap:.68cqw}
+ .stage3 .orgChart .crew.fourTeams .role{grid-template-rows:1.55cqw 3.1cqw 6.9cqw;padding:.7cqw .48cqw;gap:.45cqw}
+ .stage3 .orgChart .crew.fourTeams .role p{font-size:1.13cqw;line-height:1.2;text-wrap:balance}
+ .stage3 .orgChart .crew.fourTeams .role b{font-size:1.29cqw}
+}
+@media(max-aspect-ratio:1/1){
+ .stage3 .orgChart .core:has(.fourTeams) .branchOrg{display:none}
+ .stage3 .orgChart .crew.fourTeams{margin-top:10px}
+ .stage3 .orgChart .crew.fourTeams .role p{font-size:14px}
+}
 </style></head>
 <body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main id="stage"></main><footer><div class="row"><button id="count" title="Все слайды · M" aria-haspopup="dialog" onclick="menu()"></button><div class="progress"></div></div><div class="row tight"><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
@@ -634,9 +645,9 @@ job:'Инициативу может вести и бизнес, и продук
 guests:[['Смежные команды','Если меняется их часть сервиса'],['Платформенные команды','Если нужны CDP, Rules или A/B-тесты'],['Другие эксперты','Например, дизайн, маркетинг, операционные и юридические команды']],
 foot:'<b>На старте договариваемся,</b> кто за что отвечает и как решаем спорные вопросы.'},
 {tab:'Лёгкий ЗОЖ',hint:'Вариант состава для обсуждения',
-lead:['Татьяна Янышева и команда ЗОЖ',''],
+lead:['Татьяна Янышева',''],
 product:['Игорь Иванов и Настя Иванова',''],
-crew:[['Команда ЗОЖ','Концепция ЗОЖ, экспертиза, достоверность данных и УТП товаров'],['Продукт КПО','Как через клиентский опыт помогаем сделать более здоровый выбор'],['Аналитика и исследования','Данные для принятия решений и оценки результатов']],
+crew:[['Команда ЗОЖ','Концепция ЗОЖ, экспертиза, достоверность данных и УТП товаров'],['Продукт КПО','Как через клиентский опыт помогаем сделать более здоровый выбор'],['VVelness','Приложения для отслеживания сна, активности и питания','M2 18h8l5-13 6 26 5-13h8'],['Аналитика и исследования','Данные для принятия решений и оценки результатов']],
 guestTitle:'Под инициативы',job:'',
 guests:[['Команда ИИ-ассистента ЗефИИрка','ИИ-нутрициолог'],['Рекомендации','Рекомендации полезных альтернатив'],['Лояльность','Мотивация за достижение цели по шагам']],
 foot:'<b>ЗОЖ и КПО вместе определяют задачу.</b> Остальных участников зовут, когда понятно, чья помощь нужна.'},
@@ -681,8 +692,8 @@ function people(){
  '<div class="orgChoose">'+tabs(orgs.map(x=>x.tab),team,'setTeam')+'<span class="muted">'+a.hint+'</span></div>'+
  '<div class="orgChart"><section class="core"><h3>'+icon(orgIcons[5])+'Постоянный состав<span style="font-size:1.02cqw;font-weight:400;letter-spacing:normal;line-height:1.2">большую часть времени работает над целями стрима</span></h3>'+
  (a.council?'<div class="councilGrid">'+a.council.map(([t,d])=>'<div class="role"><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>':(a.joint?`<div class="joint"><strong>${a.joint[0]} <i>+</i> ${a.joint[1]}</strong><p>${a.joint[2]}</p></div>`:'<div class="leadpair">'+[a.lead,a.product].map(([t,d],i)=>'<div class="role"><span class="label">'+icon(orgIcons[i])+(i?'Продакт-лидер · КПО':'Лидер стрима')+'</span><b>'+t+'</b>'+(d?'<p>'+d+'</p>':'')+'</div>').join('')+'</div>')+
- '<svg class="branchOrg" viewBox="0 0 600 42" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="'+(a.joint?'M300 0V21':'M146 0V10Q146 21 156 21H444Q454 21 454 10V0')+' M97 42V31Q97 21 107 21H493Q503 21 503 31V42M300 21V42" stroke="#719c7c" vector-effect="non-scaling-stroke" stroke-width="1.6"/><circle cx="300" cy="21" r="4" fill="#326945"/></svg>'+
- '<div class="crew">'+a.crew.map(([t,d],i)=>'<div class="role">'+icon(orgIcons[2+i])+'<b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>')+'</section>'+
+ '<svg class="branchOrg" viewBox="0 0 600 42" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="'+(a.joint?'M300 0V21':'M146 0V10Q146 21 156 21H444Q454 21 454 10V0')+(a.crew.length===4?' M72 42V31Q72 21 82 21H518Q528 21 528 31V42M224 21V42M376 21V42':' M97 42V31Q97 21 107 21H493Q503 21 503 31V42M300 21V42')+'" stroke="#719c7c" vector-effect="non-scaling-stroke" stroke-width="1.6"/><circle cx="300" cy="21" r="4" fill="#326945"/></svg>'+
+ '<div class="crew'+(a.crew.length===4?' fourTeams':'')+'">'+a.crew.map(([t,d,symbol],i)=>'<div class="role">'+icon(symbol||orgIcons[Math.min(2+i,4)])+'<b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>')+'</section>'+
  '<div class="bridge"><svg viewBox="0 0 60 24" fill="none" aria-hidden="true"><path d="M0 12h60" stroke="#8f9b76" stroke-dasharray="4 3" stroke-width="2"/><circle cx="30" cy="12" r="11" fill="#f3e5b3"/><path d="M24 12h12m-6-6v12" stroke="#795812" stroke-width="2"/></svg></div>'+
  '<section class="temp"><h3>'+icon(orgIcons[6])+(a.guestTitle||'Под инициативу')+'</h3>'+(a.job?'<div class="job">'+a.job+'</div>':'')+'<div class="guests">'+a.guests.map(([t,d])=>'<div class="guest"><i aria-hidden="true">+</i><div><b>'+t+'</b><p>'+d+'</p></div></div>').join('')+'</div></section></div>'+
  '<div class="strip orgFoot">'+a.foot+'</div>'
@@ -871,7 +882,7 @@ function deliveryExample(){return `<div class="deliveryHead"><p class="intro">Д
 function healthExample(){return `<div class="deliveryHead"><p class="intro">Договорённости и артефакты на примере отдельных стримов</p><h2>Лёгкий <em>ЗОЖ</em></h2></div>
 <div class="healthLayout">
  <article class="deliveryPane healthGoals"><h3>Цели и метрики</h3><p><b>Цель:</b> создать экосистему, которая помогает легко вовлекаться в более здоровое потребление и привычки.</p><p>Ориентируемся на рекомендации ВОЗ, Роспотребнадзора и данные доказательной медицины.</p><p><b>Метрики:</b> доли покупателей по сегментам с низким, средним и высоким уровнем ЗОЖ. Цель — переход в более высокий сегмент.</p></article>
- <article class="deliveryPane healthPeople"><h3>Люди и команды</h3><p><b>Постоянный состав:</b> команда ЗОЖ, КПО, состав уточняется.</p><p><b>Привлекаем под инициативы:</b> команды ИИ-ассистента, карточки товара, рекомендаций.</p></article>
+ <article class="deliveryPane healthPeople"><h3>Люди и команды</h3><p><b>Постоянный состав:</b> команда ЗОЖ, КПО и VVelness. Состав уточняется.</p><p><b>Привлекаем под инициативы:</b> команды ИИ-ассистента, карточки товара, рекомендаций.</p></article>
  <article class="deliveryPane healthRitual"><h3>Встречи и процессы</h3><p>Ежемесячные встречи с итогами и планами.</p><p>Общаемся в чате ЗОЖ.</p></article>
  <article class="deliveryPane healthFocus"><h3>Ключевые фокусы и общий бэклог</h3><p><b>Важный фокус:</b> ЗОЖ-разметка и разметка пищевой ценности. Остальные приоритеты определим на сессии в январе.</p><a class="healthBacklog" href="https://docs.google.com/spreadsheets/d/1nkqUuwP_iHwmbE6GFFKtS4M-RIMKRm_w/edit?gid=139395619#gid=139395619" target="_blank" rel="noopener noreferrer">Общий бэклог инициатив ↗</a></article>
 </div><div class="row deliveryNav"><span></span><button class="link" onclick="jump(2)">К формированию стримов ↑</button></div>`}
