@@ -383,6 +383,52 @@ main .enter,main .pfJob b{text-wrap:balance}
  .stage1 .hero .intro{margin-top:1.55cqw}
  .stage1{gap:1.25cqw}
 }
+.stage6:has(.compare){justify-content:flex-start;gap:1.15cqw}
+.compare{display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:0;font-variant-numeric:tabular-nums}
+.compareGuide{background:#e5f1df;padding:1.03cqw 1.4cqw;border-radius:.9cqw;font-size:1.47cqw;line-height:1.48;letter-spacing:-.02em}
+.compareGuide strong,.compValue b,.compHead span:nth-child(2){color:#08724b}
+.compareToggle,.compareToggle>div{display:flex;align-items:center;justify-content:space-between}
+.compareToggle h3{font-size:1.8cqw}.compareToggle>div{background:#e9ede5;border-radius:4cqw;padding:.22cqw}
+.compareToggle button{padding:.69cqw 1cqw;font-weight:600;font-size:1.3cqw;border-radius:4cqw;text-align:center;transition:background .2s,color .2s}
+.compareToggle button[aria-pressed=true]{background:#126044;color:white}
+.compLine{display:grid;grid-template-columns:24% 13% 10% 11% 9% 10% 23%;align-items:center;text-align:center;letter-spacing:-.018em}
+.compLine>:first-child{text-align:left;padding-left:.85cqw}.compHead{height:3.2cqw;color:#496053;font-size:1.12cqw;line-height:1.12;font-weight:600}
+.compHead small{display:block;font-size:1cqw;margin-top:.2cqw}.compRow{border-top:1px solid #c9d6cb;height:5.76cqw;font-size:1.53cqw;line-height:1.12;transition:background .25s}
+.compRow.winner{background:#e6f3dd}.taskName{font-size:1.24cqw;line-height:1.14;text-wrap:pretty;padding-right:.3cqw}
+.compRow small{display:block;color:#51665a;font-size:1cqw;margin-top:.25cqw}
+.compValue span{font-size:1.22cqw;color:#42594e}.compCost{transition:color .25s}
+.compare[data-mode="1"] .compCost{color:#688175}
+.compareScore{display:flex;align-items:center;gap:.7cqw;padding-inline:.9cqw}
+.compTrack{flex:1;background:#d9e2d8;height:1.1cqw;border-radius:5cqw;overflow:hidden}
+.compTrack i{display:block;height:100%;background:#79a88d;border-radius:5cqw;transition:width .36s ease,background .25s}
+.winner .compTrack i{background:#007a4c}.compareScore b{font-size:1.65cqw;min-width:3cqw;text-align:right}
+.winner .compareScore b{color:#006342}.compNote{font-size:1.08cqw;color:#4f6658;line-height:1.25}
+.compareBottom{display:flex;align-items:center;justify-content:space-between;gap:1cqw;font-size:1.32cqw;letter-spacing:-.02em;background:var(--ink);color:white;border-radius:.9cqw;min-height:4.7cqw;padding:.7cqw 1.4cqw;line-height:1.15}
+.compareBottom b{color:var(--lime);font-size:1.43cqw}
+@media(max-aspect-ratio:1/1){
+.stage6:has(.compare){gap:13px}.stage6:has(.compare)>.row{align-items:flex-start;flex-direction:column;gap:10px}
+.compare{gap:12px;min-height:auto;flex:none}.compareGuide{font-size:14px;padding:12px;border-radius:12px;line-height:1.35}.compareGuide>div+div{margin-top:7px}
+.compareToggle{position:sticky;top:0;background:var(--paper);z-index:2;padding:4px 0}.compareToggle h3,.compHead{display:none}.compareToggle>div{width:100%;padding:3px;border-radius:22px}
+.compareToggle button{flex:1;font-size:13px;line-height:1.1;padding:9px 2px;border-radius:22px;min-height:44px}
+.compRow{height:auto;grid-template-columns:1fr 1fr 1.12fr;gap:9px 3px;padding:12px 6px;font-size:16px}
+.compLine>:first-child,.compareScore{grid-column:1/-1}.compLine>:first-child{font-size:16px}
+.compRow small{font-size:12px;margin-top:3px}.compRow [data-label]::before{content:attr(data-label);font-size:11px;display:block;margin-bottom:4px;font-weight:500;color:#42594e}
+.compRow .compValue span{font-size:12px}.compRow>div:nth-child(4){grid-row:3;grid-column:1}.compRow>div:nth-child(5){grid-row:3;grid-column:2}.compRow>div:nth-child(6){grid-row:3;grid-column:3}.compRow>div:nth-child(4) small{display:none}
+.compRow .compValue{grid-column:1/3}.compRow>div:nth-child(3){grid-column:3}.compTrack{height:10px}.compareScore b{font-size:18px;min-width:38px}.compareScore{gap:10px;padding-inline:5px}
+.compNote{font-size:12px}.compareBottom{display:block;padding:13px;font-size:15px;line-height:1.35;border-radius:10px;min-height:126px}.compareBottom b{display:block;margin-bottom:8px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.compare *{transition:none!important}}
+.compMini{display:none}
+.compareGuide>div{transition:color .24s}
+.compare[data-mode="1"] .compareGuide>div+div{color:#53685c}
+@media(max-aspect-ratio:1/1){
+.compRow{grid-template-columns:1fr;padding:10px 8px;gap:6px}
+.compRow>[data-label]{display:none}
+.compMini{display:block;font-size:13px;font-weight:500;line-height:1.28;text-align:left;padding-left:3px}
+.compMini span{color:#08724b;font-weight:bold}.compMini i{font-style:normal;float:right;font-weight:600}
+.compareGuide{font-size:13px}.compLine>:first-child{font-size:15px}.compRow .taskName small{font-size:11px}
+.compareScore{padding-inline:3px}.compareScore b{font-size:17px}
+}
 </style></head>
 <body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main id="stage"></main><footer><div class="row"><button id="count" title="Все слайды · M" aria-haspopup="dialog" onclick="menu()"></button><div class="progress"></div></div><div class="row tight"><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
@@ -726,8 +772,8 @@ function quarter(){return title('Как договариваемся <em>о ра
 triple([['Выбираем фокус','Фиксируем общую цель, метрики и инициативы, которые помогут их изменить.','Команды оценивают ресурсы и подтверждают участие.','<span class="label">В начале квартала</span>'],['Работаем над идеями','Раз в неделю коротко сверяемся по ходу работы и препятствиям.','Раз в месяц обсуждаем исследования, результаты и приоритеты.','<span class="label">В течение квартала</span>'],['Анализируем портфель','Сравниваем результат с ожиданиями. Уточняем эффект и затраты.','Решаем, что продолжить, отложить или остановить.</p><p>Согласуем ресурсы между портфелями и утверждаем бэклог разработки на следующий квартал.','<span class="label">В конце квартала</span>']],'qcols')+
 `<div class="gates"><b>Сверяем план с командами</b>${['Берём в работу','Нужны уточнения','Есть возражения'].map((t,i)=>'<span><i style="background:'+['#148156','#edb822','#d7533a'][i]+'"></i>'+t+'</span>').join('')}</div><div class="strip">Если нескольким стримам нужен один ресурс, сначала ищем решение вместе. <b>Если не договорились, решают лидеры стримов.</b></div>`}
 let showScore=false;
-function scoreView(open){showScore=open;formula=0;render();stage.scrollTop=0}
-function version(i){formula=i;render()}
+function scoreView(open){showScore=open;formula=0;render();stage.scrollTop=0;try{history.replaceState(null,'',slideHash())}catch(e){}}
+function version(i){formula=i;updateScores();try{history.replaceState(null,'',slideHash())}catch(e){}}
 function prioritise(){
  if(showScore)return scoreExample();
  return title('Как выбираем <em>приоритеты</em>')+
@@ -744,19 +790,55 @@ function prioritise(){
  </div>
  <div class="strip pfFoot"><p><b>Крупные инициативы обсуждаем отдельно.</b> Смотрим на полный эффект до деления на затраты.</p><button class="ctrl" onclick="scoreView(true)">Как сравниваем задачи →</button></div>`
 }
-function scoreExample(){
- const data=[
+ const scoreTasks=[
  {task:'Доработки под лестницу сервисов',stream:'Совет по делам доставки',economy:5,reach:5,impact:2,urgent:'Да',cost:1,effect:18},
  {task:'6 скидок — учёт текущей активности (риалтайм)',stream:'Развитие покупателя',economy:5,reach:4,impact:2,urgent:'Нет',cost:1,effect:14},
  {task:'Динамические условия доставки под нагрузкой',stream:'Совет по делам доставки',economy:21,reach:5,impact:3,urgent:'Да',cost:5,effect:38}
  ];
- data.sort((a,b)=>formula?b.effect-a.effect:b.effect/b.cost-a.effect/a.cost);
- const number=x=>x.toLocaleString('ru-RU');
+const scoreNum=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2});
+function scoreExample(){
  return `<div class="row pfCapacity"><h2>Как сравниваем <em>задачи разработки</em></h2><button class="ctrl" onclick="scoreView(false)">← К двум уровням</button></div>
- <div class="prMath scoreMath"><div><b>Оценка задачи</b><span>Рабочий вариант</span></div><b>=</b><div class="prRatio scoreRatio"><div class="scoreNumer"><span>Ценность для покупателя<small>охват × влияние на ценность</small></span><i>+</i><span>Влияние на экономику</span><i>+</i><span>Связь с фокусом компании</span><i>+</i><span>Фактор срочности</span></div>Сложность реализации</div></div>
- <div class="prOptions row"><b>Пример · условные баллы</b>${tabs(['С учётом затрат','По общему эффекту'],formula,'version')}</div>
- <div class="prGrid scoreGrid"><table><colgroup>${[21,15,8,8,8,8,8,12,12].map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr><th>Задача</th><th>Стрим</th><th>Экономика</th><th>Ценность:<br>охват</th><th>Ценность:<br>влияние</th><th>Срочность</th><th>Сложность,<br>балл</th><th class="${formula?'':'prKey'}">Приоритет с учётом затрат</th><th class="${formula?'prKey':''}">Приоритет по эффекту</th></tr></thead><tbody>${data.map(a=>`<tr><th>${a.task}</th><td>${a.stream}</td><td>${a.economy}</td><td>${a.reach}</td><td>${a.impact}</td><td>${a.urgent}</td><td>${a.cost}</td><td class="${formula?'':'prKey'}">${number(a.effect/a.cost)}</td><td class="${formula?'prKey':''}">${a.effect}</td></tr>`).join('')}</tbody></table><p class="scoreNote">Баллы условные. Шкалы для связи с фокусом и срочности пока не указаны.</p></div>
- <div class="strip prResult" aria-live="polite">${formula?'<b>Динамические условия доставки дают наибольший общий эффект (38).</b> Но у них выше сложность реализации (5).':'<b>Лестница сервисов (18) и 6 скидок (14) выше по отдаче на единицу затрат.</b> А у динамических условий доставки больше общий эффект.'}</div>`
+ <div class="compare" data-mode="${formula}">
+  <div class="compareGuide"><div><b>Общий эффект</b> = <strong>ценность для покупателя (охват × влияние)</strong> + экономика + связь с фокусом + срочность</div>
+  <div><b>С учётом сложности</b> = общий эффект ÷ сложность реализации</div></div>
+  <div class="compareToggle"><h3>Что сравниваем?</h3><div role="group" aria-label="Способ сравнения">
+   <button onclick="version(1)" aria-pressed="${formula===1}">Общий эффект</button>
+   <button onclick="version(0)" aria-pressed="${formula===0}">С учётом сложности</button>
+  </div></div>
+  <div class="compareList">
+   <div class="compHead compLine"><span>Задача</span><span>Ценность<small>Охват × влияние</small></span><span>Экономика</span><span>Фокус и<br> срочность*</span><span>Общий<br> эффект</span><span>Сложность</span><span>Результат в баллах</span></div>
+   ${scoreTasks.map((a,i)=>{
+    const client=a.reach*a.impact,other=a.effect-client-a.economy;
+    return `<div class="compLine compRow" data-i="${i}">
+    <div class="taskName"><b>${a.task}</b><small>${a.stream}</small></div>
+    <div class="compValue" data-label="Ценность"><span>${a.reach} × ${a.impact} = </span><b>${client}</b></div>
+    <div data-label="Экономика">${a.economy}</div>
+    <div data-label="Фокус и срочность*">${other}<small>${a.urgent==='Да'?'Срочно':'Не срочно'}</small></div>
+    <div data-label="Общий эффект"><b>${a.effect}</b></div>
+    <div data-label="Сложность" class="compCost">${a.cost}</div>
+    <div class="compMini"><span>${a.reach} × ${a.impact}</span> + ${a.economy} + ${other}* = ${a.effect}<i>Общий эффект</i></div><div class="compareScore"><div class="compTrack"><i></i></div><b></b></div>
+    </div>`}).join('')}
+  </div>
+  <div class="compNote">* Баллы условные. Фокус и срочность вместе = общий эффект − ценность для покупателя − экономика.</div>
+  <div class="compareBottom" aria-live="polite"></div>
+ </div>`
+}
+function updateScores(){
+ const root=stage.querySelector('.compare');if(!root)return;
+ root.dataset.mode=formula;
+ root.querySelectorAll('.compareToggle button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===1-formula)));
+ const values=scoreTasks.map(t=>formula?t.effect:t.effect/t.cost),max=Math.max(...values);
+ root.querySelectorAll('.compRow').forEach((el,i)=>{
+  const t=scoreTasks[i],score=values[i];
+  el.classList.toggle('winner',score===max);
+  el.querySelector('.compMini i').textContent=formula?'Общий эффект':t.effect+' ÷ '+t.cost+' = '+scoreNum(score);
+  el.querySelector('.compTrack i').style.width=(100*score/38)+'%';
+  el.querySelector('.compareScore b').textContent=scoreNum(score);
+  el.querySelector('.compareScore').setAttribute('aria-label',formula?'Эффект '+t.effect:t.effect+' разделить на '+t.cost+' равно '+scoreNum(score));
+ });
+ root.querySelector('.compareBottom').innerHTML=formula?
+ '<b>По общему эффекту лидируют динамические условия доставки.</b><span>38 баллов против 18 у лестницы сервисов.</span>':
+ '<b>С учётом сложности лидирует лестница сервисов.</b><span>Лестница — 18 ÷ 1 = 18. Динамические условия — 38 ÷ 5 = 7,6.</span>';
 }
 function terms(){return title('О чём договориться <em>в каждом стриме</em>','На одной странице фиксируем решения и обновляем их по ходу работы.')+
 '<div class="grid termsGrid">'+[
@@ -817,7 +899,7 @@ const guide=[
 ['Участники сами договариваются о ролях. Бизнес и продукт вместе определяют цели и приоритеты. Вести инициативу может любая из сторон. Состав команд в примерах пока обсуждается.','В «Развитии покупателя» стрим ведёт Андрей, за продукт отвечает Лиза. На встрече 21 декабря отдельно обсудили исключение. Если договориться не удаётся, Андрей может принять решение в пределах выделенного ресурса. Такой порядок для других стримов не согласовывали. Андрей предложил включать в ядро команды, которые выделяют стриму больше половины своего ресурса. Порог обсуждается.',[7,3,5]],
 ['У каждой команды один бэклог. В портфеле стрима остаются все инициативы, включая работу без разработки. В очередь каталога попадает только его часть работы. Порядок задач условный.','Нажмите на портфель или задачу, чтобы подсветить связи. Повторный клик вернёт всю схему. Для примера два стрима используют одни и те же настройки предпочтений. Команда делает их один раз и отмечает оба портфеля. Дальше сравниваем задачи между собой, учитываем обязательные работы и проверяем, что поместится в квартал. Откройте «Запросов на 140%». Команда и представители стримов вместе выбирают: отложить часть задач во всех портфелях, перераспределить ресурс в пользу приоритетных инициатив или запросить дополнительный ресурс для расширения команды. Перераспределение не увеличивает общий ресурс. Дополнительный ресурс учитываем только после согласования. Цифры условные, квоты не утверждены.',[0]],
 ['Идеи могут появляться весь квартал. Обсуждаем и бизнесовые изменения без разработки. Встречи нужны для сверки и принятия решений по портфелю.','На Холсте указана еженедельная сверка, на встречах обсуждали интервал в одну-две недели. Светофор — вариант сверки из материалов «Развития покупателя».',[0,3]],
-['Фокус квартала выбираем вместе. Андрей предложил обсудить четыре вопроса о пользе для покупателя, изменении его поведения, масштабировании и уверенности в результате. В доставке хотим помочь собрать всю корзину и сохранить обещанный срок.','Для задач разработки оцениваем ценность для покупателя (охват × влияние), экономику, связь с фокусом компании и срочность. Делим общий эффект на сложность реализации. Нажмите «Как сравниваем задачи», затем «По общему эффекту»: порядок задач меняется. Баллы итогового эффекта взяты из условного примера; отдельные оценки связи с фокусом и шкала срочности не заданы. Решение принимают команды.',[5,6,0]],
+['Фокус квартала выбираем вместе. Андрей предложил обсудить четыре вопроса о пользе для покупателя, изменении его поведения, масштабировании и уверенности в результате. В доставке хотим помочь собрать всю корзину и сохранить обещанный срок.','Для задач разработки оцениваем ценность для покупателя (охват × влияние), экономику, связь с фокусом компании и срочность. Делим общий эффект на сложность реализации. Нажмите «Как сравниваем задачи», затем «Общий эффект». Обратите внимание на третью строку. У динамических условий 38 баллов, при делении на сложность 5 остаётся 7,6. В примере вклад фокуса и срочности получен вычитанием ценности и экономики из общего эффекта. Отдельных шкал пока нет. Решение принимают команды.',[5,6,0]],
 ['Бизнес и продукт подключаются на этапе постановки задачи. Сначала разбираемся, что уже знаем о ситуации. Способ проверки выбирает команда.','Пройдите шесть шагов на примере доставки. Идея про выбор срока иллюстрирует процесс. На доске нет результатов такого теста.',[0]],
 ['На одной странице фиксируем цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. В конце покажем два примера для проверки с коллегами.',[0]],
 ['Совет по делам доставки: цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
@@ -833,7 +915,7 @@ function tidyText(root){
   if(t.data!==txt)t.data=txt;
  }
 }
-function render(){$('#app').classList.toggle('dark',n===-1);stage.className=n===0?'opening':'stage'+(n<0?0:n);stage.innerHTML=n===-1?cover():slides[n]();tidyText(stage);$('#chapter').textContent=n===-1?'Как мы работаем в стримах':'Как мы работаем в стримах   /   '+titles[n];$('#count').textContent=n===-1?'Для обсуждения на СУ':num(n)+' / '+slides.length;$('.progress').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(n===i?'here':n>i?'seen':'')+'" onclick="jump('+i+')"></button>').join('');$('#prev').disabled=n===-1;$('#next').disabled=n===slides.length-1;lines()}
+function render(){$('#app').classList.toggle('dark',n===-1);stage.className=n===0?'opening':'stage'+(n<0?0:n);stage.innerHTML=n===-1?cover():slides[n]();tidyText(stage);if(n===6&&showScore)updateScores();$('#chapter').textContent=n===-1?'Как мы работаем в стримах':'Как мы работаем в стримах   /   '+titles[n];$('#count').textContent=n===-1?'Для обсуждения на СУ':num(n)+' / '+slides.length;$('.progress').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(n===i?'here':n>i?'seen':'')+'" onclick="jump('+i+')"></button>').join('');$('#prev').disabled=n===-1;$('#next').disabled=n===slides.length-1;lines()}
 function lines(){if(n===4)pfDraw();if(n===2){if(phase==='map')drawMap();else if(phase==='detail')branch()}}
 function jump(i,show=false){
  if(i< -1||i>=slides.length)return;
