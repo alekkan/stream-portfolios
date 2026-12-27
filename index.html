@@ -429,6 +429,9 @@ main .enter,main .pfJob b{text-wrap:balance}
 .compareGuide{font-size:13px}.compLine>:first-child{font-size:15px}.compRow .taskName small{font-size:11px}
 .compareScore{padding-inline:3px}.compareScore b{font-size:17px}
 }
+.suDecision h3{margin-bottom:1.15cqw;font-size:2.04cqw;letter-spacing:-.03em}
+@media(min-aspect-ratio:1001/1000){.stage11 .suProposal{padding:1.35cqw 1.8cqw}.stage11 .suProposal p{font-size:1.48cqw;max-width:88cqw;text-wrap:balance}.stage11 .suMilestones>div{padding-block:.85cqw}.stage11 .suMilestones b{font-size:1.84cqw;margin:.48cqw 0}.stage11 .suMilestones p{font-size:1.4cqw;text-wrap:pretty}.stage11 .strip{font-size:1.43cqw}}
+@media(max-aspect-ratio:1/1){.suDecision h3{font-size:20px;margin-bottom:12px}}
 </style></head>
 <body><div id="app"><div class="deck"><header><div class="row"><span class="logo"><i></i><i></i></span><b>ВкусВилл</b><span id="chapter"></span></div><div class="row tight"><button class="ctrl" title="На весь экран · F" aria-label="На весь экран" onclick="full()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main id="stage"></main><footer><div class="row"><button id="count" title="Все слайды · M" aria-haspopup="dialog" onclick="menu()"></button><div class="progress"></div></div><div class="row tight"><button class="ctrl arrow" id="prev" onclick="move(-1)" aria-label="Назад">←</button><button class="ctrl solid arrow" id="next" onclick="move(1)" aria-label="Дальше">→</button></div></footer></div></div>
@@ -484,13 +487,14 @@ function why(){
 }
 function requestSU(){
  return title('Что предлагаем <em>Совету управляющих</em>')+
- `<div class="suProposal"><span class="label">Пилот на один квартал</span><h3>Проверить подход в нескольких стримах</h3><p>Так поймём, что работает во всех стримах, а что зависит от конкретной команды.</p></div>
+ `<div class="suProposal"><span class="label">На один квартал</span><h3>Согласовать пилот сразу в нескольких стримах</h3><p>Сравним результаты и поймём, какие сложности общие, а какие связаны с конкретным стримом.</p></div>
+ <div class="suDecision"><h3>Что просим утвердить</h3>
  <div class="suMilestones">
- <div><span class="label">01</span><b>Выбрать стримы</b><p>Какие стримы берём в пилот? Все ли клиентские ценности учли?</p></div>
- <div><span class="label">02</span><b>Согласовать состав</b><p>Кто участвует постоянно? Кого подключаем под конкретные инициативы?</p></div>
- <div><span class="label">03</span><b>Согласовать принципы</b><p>Как выбираем приоритеты? Как договариваемся, когда нескольким стримам нужна одна команда?</p></div>
- </div>
- <div class="strip"><b>Через квартал вернёмся на СУ.</b> Обсудим, что изменилось для покупателей и как сработались команды.</div>`
+ <div><span class="label">01</span><b>Стримы и их состав</b><p>Какие стримы участвуют в пилоте и какие команды входят в каждый из них.</p></div>
+ <div><span class="label">02</span><b>Ценности и фокусы</b><p>На какие клиентские ценности и фокусы компании работает каждый стрим.</p></div>
+ <div><span class="label">03</span><b>Принципы взаимодействия</b><p>Как команды вместе выбирают приоритеты, распределяют ресурсы и принимают решения.</p></div>
+ </div></div>
+ <div class="strip"><b>Если есть замечания, просим дать обратную связь.</b> Что стоит изменить или дополнить?</div>`
 }
 function intro(){return `<div class="hero"><h2>Объединяемся вокруг того, что <em>важно покупателю</em></h2><p class="intro">Стрим — это несколько команд, которые вместе работают над общей целью.</p></div>`+triple([
 ['Бизнес-команды','Знают своё направление, рынок, ассортимент и позиционирование бренда.','Ведут свои инициативы в рамках общего плана.',icon('M4 16v15h28V16M2 12l4-8h24l4 8M2 12a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0H2M14 31v-9h8v9')],
@@ -904,7 +908,7 @@ const guide=[
 ['На одной странице фиксируем цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. В конце покажем два примера для проверки с коллегами.',[0]],
 ['Совет по делам доставки: цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
 ['Лёгкий ЗОЖ: создать экосистему для вовлечения в более здоровое потребление и привычки. Отслеживаем распределение по сегментам ЗОЖ.','Постоянный состав уточняется. Остальные топ-фокусы фиксируем на январской сессии. Общий бэклог доступен по ссылке на слайде.',[0,4,8]],
-['Предлагаем на квартал запустить пилот в нескольких стримах. Просим СУ дать обратную связь по клиентским ценностям и выбору стримов, согласовать состав участников и общие принципы работы.','На старте каждый стрим выбирает цель и 1–3 метрики, фиксирует точку отсчёта. Через квартал сравним результаты и разберём, где нужно менять общий подход, а где достаточно договориться внутри стрима.',[0,5]]];
+['Просим согласовать пилот сразу в нескольких стримах. Предлагаем утвердить набор и состав стримов, клиентские ценности и фокусы компании для каждого, общие принципы взаимодействия. Если у Совета есть замечания, просим уточнить, что именно изменить.','Другие команды могут начинать работу, не дожидаясь результатов «Развития покупателя». Через квартал сравним, что изменилось для покупателей в каждом стриме и как команды работали вместе. Это поможет отличить общие сложности от особенностей конкретного стрима.',[0,5]]];
 const slides=[why,intro,makeStream,people,backlog,quarter,prioritise,initiative,terms,()=>example(0),()=>example(1),requestSU];
 const num=i=>String(i+1).padStart(2,'0');
 function tidyText(root){
