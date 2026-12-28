@@ -870,6 +870,7 @@ function setIntro(i){
  showPrinciples=Boolean(i);
  stage.querySelectorAll('.tabs button').forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
  stage.querySelectorAll('.businessPanel').forEach((panel,k)=>panel.hidden=i!==k);
+ stage.scrollTop=0;
  try{history.replaceState(null,'',slideHash())}catch(e){}
 }
 function intro(){
@@ -1521,12 +1522,17 @@ function jump(i,show=false,exampleTab=0){
  try{history.replaceState(null,'',slideHash())}catch(e){}
 }
 function move(d){
+ if(n===1){
+  if(!showPrinciples&&d>0){setIntro(1);return}
+  if(showPrinciples&&d<0){setIntro(0);return}
+ }
  if(n===6&&showScore&&d<0){scoreView(false);return}
  if(n===7){
   if(!resourceView&&d>0){viewCapacity(true);return}
   if(resourceView&&d<0){viewCapacity(false);return}
  }
  if(n===2){
+  if(phase==='table'&&d<0){jump(1,true);return}
   if(phase==='table'&&d>0){extract();return}
   if(phase==='seed'&&d<0){toTable();return}
   if(phase==='seed'&&d>0){assemble();return}
