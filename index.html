@@ -582,32 +582,62 @@ main .enter,main .pfJob b{text-wrap:balance}
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){.phoneLegend{display:none}}
 
 /* Цель и стратегия стрима */
-.stage4 .intro{max-width:100%}
-.directionPlan{display:flex;flex-direction:column}
-.directionChoices .pane{padding:1.75cqw;gap:1.12cqw}
-.directionChoices svg{width:3.3cqw;height:3.3cqw;stroke:var(--green);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.directionChoices h3{font-size:2.28cqw}
-.directionChoices p{font-size:1.68cqw;line-height:1.3;text-wrap:pretty}
-.directionLines{display:block;width:100%;height:4.7cqw;stroke:#769980;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
-.directionQuarter{display:flex;align-items:center;gap:2cqw;padding:1.7cqw 2cqw;background:var(--ink);color:white;border-radius:1cqw}
-.directionQuarter h3{font-size:2.19cqw;color:var(--lime);flex:none}
-.directionQuarter p{font-size:1.64cqw;line-height:1.3;padding-left:2cqw;border-left:1px solid #ffffff5c;text-wrap:balance}
+.stage4 .model{display:flex;flex-direction:column;flex:1;--mid:#e3efdc;--sun:#fff0bd;--sky:#e1eff5}
+.stage4 .swap{display:grid;min-width:0;grid-template-columns:minmax(0,1fr)}
+.stage4 .swap>[data-mode]{grid-area:1/1;min-width:0}
+.stage4 .swap>[aria-hidden=true]{visibility:hidden;pointer-events:none}
+.stage4 .pledge .swap,.stage4 .goalRule .swap{align-items:center;flex:1}
+.stage4 .pledge{display:flex;gap:1.5cqw;align-items:center;border:1px solid #a7c7ae;padding:.82cqw 1.65cqw;border-radius:1.2cqw;background:white}
+.stage4 .pledge svg{flex:none;width:4.5cqw;height:4.5cqw}
+.stage4 .pledge h3{font-size:1.17cqw;color:var(--green);letter-spacing:.055em;text-transform:uppercase;font-weight:720;margin-bottom:.2em}
+.stage4 .pledge p{font-size:1.94cqw;line-height:1.15;font-weight:680;letter-spacing:-.038em;text-wrap:balance}
+.stage4 .goalBranch{width:100%;height:1.82cqw;display:block;fill:none;stroke:#77a387;stroke-width:1.5;flex:none}
+.stage4 .ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.18cqw;flex:1}
+.stage4 article{padding:1.1cqw 1.4cqw;background:var(--mid);border-radius:1.22cqw;display:grid;gap:.88cqw;grid-template-rows:auto 1fr;min-width:0}
+.stage4 article:nth-child(2){background:var(--sun)}
+.stage4 article:nth-child(3){background:var(--sky)}
+.stage4 article h3{display:flex;align-items:center;gap:.75cqw;font-size:1.98cqw;font-weight:710;letter-spacing:-.043em;line-height:1.08}
+.stage4 article svg{height:2.8cqw;width:2.8cqw;flex:none;fill:none;stroke:#175f48;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.stage4 article p{font-size:1.68cqw;line-height:1.3;text-wrap:pretty}
+.stage4 .goals{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.34cqw .92cqw;font-variant-numeric:tabular-nums}
+.stage4 .goals small{grid-column:1/-1;color:#63522a;font-size:1.31cqw;line-height:1.18;padding-bottom:.3cqw;border-bottom:1px solid #d5c78c}
+.stage4 .goals strong{color:#105741;font-size:1.84cqw;letter-spacing:-.045em;line-height:1.12;white-space:nowrap}
+.stage4 .goals span{font-size:1.36cqw;line-height:1.15;text-wrap:pretty;letter-spacing:-.02em}
+.stage4 .stakes{display:grid;align-content:start;gap:.62cqw}
+.stage4 .stakes p{font-size:1.45cqw;line-height:1.18;padding-left:1.08em;position:relative}
+.stage4 .stakes p:before{content:'•';color:var(--green);font-weight:700;position:absolute;left:0}
+.stage4 .goalRule{background:var(--ink);color:white;padding:1cqw 1.65cqw;border-radius:.95cqw;font-size:1.56cqw;display:flex;align-items:center;gap:1.8cqw}
+.stage4 .goalRule b{font-size:1.86cqw;color:var(--lime);flex:none;letter-spacing:-.035em}
+.stage4 .goalRule .swap{padding-left:1.8cqw;border-left:1px solid #69927f}
+.stage4 .goalRule p{text-wrap:balance;line-height:1.25}
+.stage4 .goalRule p span{display:block}
+.stage4 .down{display:none}
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){
- .stage4 .intro{margin-top:1.12cqw;font-size:1.78cqw}
- .stage4 .directionPlan{flex:1;justify-content:center;margin-top:1cqw}
- .directionChoices .pane{min-height:18.9cqw}
+ main.stage4{gap:.72cqw}
 }
 @media(max-aspect-ratio:1/1),(max-width:960px){
- .directionChoices{display:flex;flex-direction:column;gap:10px}
- .directionChoices .pane{display:grid;grid-template-columns:28px 1fr;gap:5px 12px;align-items:center;padding:14px}
- .directionChoices svg{width:27px;height:27px}
- .directionChoices h3,.directionQuarter h3{font-size:20px}
- .directionChoices p{grid-column:2;font-size:16px;line-height:1.32}
- .directionLines{height:30px;width:100%;stroke-width:0}
- .directionPlan{position:relative}
- .directionQuarter{display:block;border-radius:13px;padding:16px;position:relative}
- .directionQuarter:before{content:'↓';position:absolute;top:-30px;left:0;width:100%;text-align:center;line-height:30px;font-size:24px;color:var(--green)}
- .directionQuarter p{font-size:16px;text-wrap:pretty;padding:0;border:none;margin-top:7px}
+ .stage4 .model{flex:none}
+ .stage4 .ideas{display:flex;flex-direction:column;gap:10px}
+ .stage4 .pledge{padding:13px;gap:12px;border-radius:12px}
+ .stage4 .pledge svg{width:30px;height:30px}
+ .stage4 .pledge h3{font-size:12px}
+ .stage4 .pledge p{font-size:17px;text-wrap:pretty;line-height:1.22}
+ .stage4 article{padding:14px;gap:10px;border-radius:12px}
+ .stage4 article h3{gap:10px;font-size:19px}
+ .stage4 article svg{width:26px;height:26px}
+ .stage4 article p,.stage4 .stakes p{font-size:16px;line-height:1.3}
+ .stage4 .goals{gap:7px 10px}
+ .stage4 .goals small{font-size:14px;padding-bottom:5px}
+ .stage4 .goals strong{font-size:18px}
+ .stage4 .goals span{font-size:15px}
+ .stage4 .stakes{gap:9px}
+ .stage4 .goalBranch{display:none}
+ .stage4 .down{display:block;align-self:center;font-size:22px;line-height:1.25;color:var(--green)}
+ .stage4 .goalRule{padding:14px;border-radius:12px;flex-direction:column;align-items:start;gap:6px;font-size:16px}
+ .stage4 .goalRule b{font-size:18px}
+ .stage4 .goalRule .swap{padding:0;border:0}
+ .stage4 .goalRule p{text-wrap:pretty}
+ .stage4 .swap{align-items:center}
 }
 .quarterTogether{display:flex;gap:.9cqw;align-items:center;font-size:1.4cqw;line-height:1.25}
 .quarterTogether .mini{width:2.3cqw;height:2.3cqw}
@@ -733,7 +763,7 @@ main .enter,main .pfJob b{text-wrap:balance}
  .prRules{gap:.65em}
 }
 
-main :is(.maptext,.suChoice p,.directionChoices p,.orgChart .guest p,.crew .role p){text-wrap:balance}
+main :is(.maptext,.suChoice p,.orgChart .guest p,.crew .role p){text-wrap:balance}
 
 @media(max-aspect-ratio:1/1),(max-width:960px){
  .stage6 .prRules p:last-child{text-wrap:pretty}
@@ -1161,16 +1191,67 @@ function capacity(){
  <div class="suPlans" role="group" aria-label="Сценарии распределения времени">${scenarios.map((a,k)=>`<button aria-pressed="${plan===k}" onclick="adjust(${k})">${a.label}</button>`).join('')}</div></div>
  <div class="strip suChoice" aria-live="polite"><p><b>${a.t}</b></p></div>`
 }
+let goalExample=false;
+function goalMode(i){
+ goalExample=!!i;
+ stage.querySelectorAll('.qTop button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+ stage.querySelectorAll('.swap > [data-mode]').forEach(el=>el.setAttribute('aria-hidden',String(Number(el.dataset.mode)!==i)));
+ try{history.replaceState(null,'',slideHash())}catch(e){}
+}
 function streamGoal(){
- const choices=[
-  ['<circle cx="15" cy="17" r="13"/><circle cx="15" cy="17" r="7"/><path d="M15 17 26 6m-3 3V5l4-4v4h4l-4 4z"/>','Общая цель','Что должно стать лучше для покупателя? Как это поможет бизнесу?'],
-  ['<path d="M3 3v26h26M9 23v-5m7 5V13m7 10V9M8 12l7-6 5 1 7-5"/>','Ключевые метрики','По каким 1–3 показателям оценим результат? Каких значений хотим достичь?'],
-  ['<circle cx="16" cy="16" r="13.5"/><path d="m22 9-3 10-10 4 4-10zM13 13l6 6"/>','Стратегия','На что делаем ставку? Почему именно это поможет достичь цели?']
- ];
- return title('Как определяем <em>цель и стратегию стрима</em>','Ключевые участники стрима от бизнеса и продукта принимают эти решения вместе.')+
- '<div class="directionPlan"><div class="three directionChoices">'+choices.map(([shape,name,question])=>'<article class="pane"><svg viewBox="0 0 32 32" aria-hidden="true">'+shape+'</svg><h3>'+name+'</h3><p>'+question+'</p></article>').join('')+'</div>'+
- '<svg class="directionLines" aria-hidden="true" viewBox="0 0 900 48" preserveAspectRatio="none"><path d="M146 0V11Q146 23 158 23H742Q754 23 754 11V0M450 0V44M442 36L450 44 458 36"/></svg>'+
- '<div class="directionQuarter"><h3>Фокусы квартала</h3><p>На чём сосредоточимся в ближайшие три месяца? Что пока отложим?</p></div></div>'
+ return title('Как определяем <em>цель и стратегию стрима</em>')+
+ '<div class="qTop">'+tabs(['Общая схема','Пример из доставки'],Number(goalExample),'goalMode')+
+ '<p>Бизнес и продукт вместе выбирают цель, метрики и стратегию.</p></div>'+
+ `<div class="model" aria-live="polite">
+<div class="pledge">
+<svg viewBox="0 0 52 52" aria-hidden="true" fill="#e2f1e0" stroke="#146142" stroke-width="2.4" stroke-linejoin="round"><path d="M12 5h28a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H23l-11 8v-8a8 8 0 0 1-8-8V13a8 8 0 0 1 8-8Z"/><path fill="#f3bd76" d="M26 34 15.5 24C9 17 20 9 26 17c6-8 17 0 10.5 7Z"/></svg>
+<div class="swap">
+<p data-mode="0">Что мы обещаем покупателю?</p>
+<div data-mode="1"><h3>Обещание покупателю</h3><p>«Клиент получил максимальный ассортимент ВкусВилл за минимальное время — точно к обещанному сроку»</p></div>
+</div>
+</div>
+<svg class="goalBranch" viewBox="0 0 900 32" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M450 0V32M146 32V26Q146 16 156 16H744Q754 16 754 26V32"/><circle cx="450" cy="16" r="3" fill="#347453"/></svg>
+<span class="down" aria-hidden="true">↓</span>
+<div class="ideas">
+<article>
+<h3><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="17" cy="19" r="14"/><circle cx="17" cy="19" r="8"/><circle cx="17" cy="19" r="2"/><path d="m17 19 11-11m-2 2 1-5 5-4v4l3 1-5 4z"/></svg>Общая цель</h3>
+<div class="swap">
+<p data-mode="0">Что хотим улучшить для покупателя? Как это поможет бизнесу?</p>
+<p data-mode="1">Расширять ассортимент и ускорять доставку с учётом экономики заказа.</p>
+</div>
+</article>
+<article>
+<h3><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 3v29h29M10 26v-6h4v6zM19 26V14h4v12zM28 26V7h4v19z"/></svg>Ключевые метрики</h3>
+<div class="swap">
+<p data-mode="0">По каким показателям проверим результат? Каких значений хотим достичь?</p>
+<div data-mode="1" class="goals">
+<small>На новогодний период</small>
+<strong>10%+</strong><span>Рост год к году</span>
+<strong>до 10%</strong><span>Опоздания</span>
+<strong>80%</strong><span>Доступность доставки за час и менее</span>
+<strong>50%</strong><span>Экспресс внутри МКАД</span>
+</div>
+</div>
+</article>
+<article>
+<h3><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="m26 9-5 12-11 6 5-12zM15 15l6 6"/></svg>Стратегия и фокусы</h3>
+<div class="swap">
+<p data-mode="0">За счёт чего придём к цели? На чём сосредоточимся в этом квартале?</p>
+<div data-mode="1" class="stakes">
+<p>Подобрать лучшую конфигурацию доставки ДС/ВС (лесенка)</p>
+<p>Автоматически менять условия доставки в зависимости от нагрузки</p>
+<p>Персонализировать доставку по концепции 2.0</p>
+</div>
+</div>
+</article>
+</div>
+<svg class="goalBranch" viewBox="0 0 900 32" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M146 0V5Q146 14 156 14H744Q754 14 754 5V0M450 0V29M443 22L450 29 457 22"/></svg>
+<span class="down" aria-hidden="true">↓</span>
+<div class="goalRule"><b>Как выбираем</b><div class="swap">
+<p data-mode="0">Если нельзя улучшить всё сразу, что важнее для покупателя?</p>
+<p data-mode="1"><span>Если укладываемся в час, сохраняем максимум ассортимента.</span><span>Если доставка занимает больше часа, важнее скорость.</span></p>
+</div></div>
+</div>`.replaceAll('data-mode="'+Number(!goalExample)+'"', 'data-mode="'+Number(!goalExample)+'" aria-hidden="true"')
 }
 
 let qExample=false;
@@ -1363,6 +1444,7 @@ function lines(){if(n===7)pfDraw();if(n===2&&!reading.matches){if(phase==='map')
 function jump(i,show=false,exampleTab=0){
  if(i< -1||i>=slides.length)return;
  if(modal.open)modal.close();clearShow();
+ if(i===4)goalExample=show;
  if(i===5)qExample=show;
  if(i===8)practiceTab=exampleTab;
  if(i===7){resourceView=show;plan=0}if(i===6){showScore=false;formula=0}if(i===3)team=0;
@@ -1403,6 +1485,7 @@ window.addEventListener('resize',()=>{if(playing)endShow();lines()});document.fo
 if(!document.fullscreenEnabled&&reading.matches)document.querySelector('header .ctrl').hidden=true;
 const anchors=['#1','#business','#2','#3','#5','#6','#7','#4','#8','#11'];
 function slideHash(){
+ if(n===4&&goalExample)return '#5-delivery';
  if(n===5&&qExample)return '#6-delivery';
  if(n===8)return practiceHashes[practiceTab];
  const base=anchors[n]||'#cover';
@@ -1417,6 +1500,7 @@ function slideHash(){
 function openHash(){
  const h=location.hash;
  if(/^#4-resource(-[1-3])?$/.test(h)){jump(7,true);adjust(Number(h.split('-')[2]||0))}
+ else if(h==='#5-delivery')jump(4,true);
  else if(h==='#6-delivery')jump(5,true);
  else if(/^#7-score-[01]$/.test(h)){jump(6);scoreView(true);version(+h.at(-1))}
  else if(/^#3-team-[1-3]$/.test(h)){jump(3);setTeam(+h.at(-1))}
