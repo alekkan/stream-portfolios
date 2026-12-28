@@ -262,7 +262,7 @@ main{inset:64px 0 62px}header b{font-size:16px}.three,.four,.six,.leaders,.teamr
 .streamGoals{flex:1;margin-top:1.55cqw;display:grid;grid-template-rows:repeat(4,1fr)}
 .streamGoal{display:grid;grid-template-columns:5.7cqw 40.3cqw 1fr;align-items:center;border-top:1px solid #d3ded5}
 .streamGoal span{display:grid;place-items:center;width:4.15cqw;height:4.15cqw;color:#165936;background:#dfefd4;border-radius:1.25cqw}
-.streamGoal:nth-child(2) span{color:#785416;background:#ffedb9}
+.streamGoal:nth-child(3) span{color:#785416;background:#ffedb9}
 .streamGoal:nth-child(4) span{background:#deedf5;color:#2b5979}
 .streamGoal svg{width:2.52cqw;height:2.52cqw}
 .streamGoal b{font-size:2.03cqw;letter-spacing:-.043em;line-height:1.13}
@@ -850,11 +850,11 @@ function cover(){return art+'<div class="cover"><div class="label" style="margin
 function why(){
  const goals=[
  ['<circle cx="10" cy="10" r="4"/><circle cx="23" cy="10" r="4"/><path d="M2 26v-2a8 8 0 0 1 16 0v2m1-9a8 8 0 0 1 11 7v2"/>','Бизнес и продукт — одна команда','Вместе выбираем цель и отвечаем за результат.'],
+ ['<path d="M16 28 5 17C-3 8 9 0 16 9 23 0 35 8 27 17Z"/>','Приоритет — ценность для покупателя и стратегические ставки компании','Что станет лучше и для скольких покупателей?<br>Как это связано с фокусами компании?'],
  ['<path d="M4 27V17h5v10zm9 0V12h5v15zm9 0V5h5v22z"/>','Больше крупных ставок','Не даём мелким доработкам вытеснять большие идеи.'],
- ['<path d="M16 28 5 17C-3 8 9 0 16 9 23 0 35 8 27 17Z"/>','Приоритет — польза для покупателя','Что станет проще и для скольких людей?'],
  ['<path d="M3 8l3 3 5-6M3 18l3 3 5-6M16 8h13M16 18h13M16 27h8"/>','Понятно, на что тратим время','Что берём в работу и от чего ради этого отказываемся?']
  ];
- return title('Что хотим <em>изменить?</em>')+'<div class="streamGoals">'+goals.map(([draw,t,d])=>'<div class="streamGoal"><span><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg></span><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>'
+ return title('Что хотим изменить <em>в работе КПО?</em>')+'<div class="streamGoals">'+goals.map(([draw,t,d])=>'<div class="streamGoal"><span><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg></span><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>'
 }
 function requestSU(){
  return title('Что предлагаем <em>согласовать на СУ</em>')+
