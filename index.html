@@ -660,6 +660,10 @@ main .enter,main .pfJob b{text-wrap:balance}
 }
 
 /* Shared layout for the stream agreement and both examples */
+.stage8 .councilPromise{color:#14563e}
+.stage8 .councilPromise b{display:block;margin-bottom:.16em}
+.stage8 .deliveryLayout article:first-child h4{color:#315548}
+.stage8 .deliveryLayout article:first-child .deliveryKpis span{text-wrap:pretty}
 .deliveryLayout article:nth-child(2){background:#fff0bf}
 .deliveryLayout article:nth-child(3){background:#e2eef5}
 .deliveryLayout h4{margin:0 0 .4em;font-size:1em}
@@ -670,18 +674,25 @@ main .enter,main .pfJob b{text-wrap:balance}
 .stage8 .termsGrid article:nth-child(2){background:#fff0bf}
 .stage8 .termsGrid article:nth-child(3){background:#e2eef5}
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){
- main.stage8{justify-content:flex-start;gap:1.22cqw}
+ main.stage8{justify-content:flex-start;gap:1.04cqw}
+ .stage8 .practiceBar{min-height:3.32cqw}
  .stage8 .termsGrid{flex:1;gap:1cqw;grid-template-rows:1fr 1fr}
- .stage8 .termsGrid h3{margin-bottom:1cqw}
+ .stage8 .termsGrid article{padding:1cqw 1.35cqw}
+ .stage8 .termsGrid h3{font-size:1.92cqw;margin-bottom:.65cqw}
+ .stage8 .termsGrid p{font-size:1.61cqw;line-height:1.25}
  .stage8 .deliveryPane{padding:1cqw 1.35cqw;gap:.55cqw}
- .stage8 :is(.termsGrid,.deliveryLayout,.healthLayout){grid-template-columns:1fr 1fr;grid-template-rows:56% 1fr;gap:1cqw}
+ .stage8 :is(.termsGrid,.deliveryLayout,.healthLayout){grid-template-columns:1fr 1fr;grid-template-rows:61.5% minmax(0,1fr);gap:1cqw}
  .stage8 .healthLayout .deliveryPane p{font-size:1.43cqw;line-height:1.21}
  .stage8 .deliveryKpis{grid-template-columns:1fr .95fr 1.5fr 1.05fr}
  .stage8 .deliveryKpis>div{padding:.44cqw .53cqw}
  .stage8 .deliveryKpis strong{font-size:2cqw}
  .stage8 .deliveryKpis span{font-size:1.07cqw}
  .stage8 .deliveryArtifact{align-self:flex-start;width:auto;padding:.66cqw 1cqw;border-radius:4cqw;font-size:1.25cqw;margin-top:auto}
- .stage8 .deliveryLayout article:first-child{position:relative;gap:.8cqw}
+ .stage8 .deliveryLayout article:first-child{position:relative;gap:.48cqw}
+ .stage8 .deliveryLayout article:first-child h3{padding-right:10cqw}
+ .stage8 .deliveryLayout article:first-child p{font-size:1.35cqw;line-height:1.16}
+ .stage8 .deliveryLayout article:first-child h4{font-size:1.21cqw;line-height:1.15;margin:0 0 .32cqw}
+ .stage8 .deliveryLayout article:first-child>div{margin-top:auto}
  .stage8 .deliveryLayout article:first-child .deliveryArtifact{position:absolute;top:.8cqw;right:1.35cqw;padding:.5cqw .86cqw;font-size:1.13cqw}
  .stage8 .deliveryStrategy ul{font-size:1.38cqw;gap:.55cqw}
 }
@@ -1352,20 +1363,20 @@ function updateScores(){
  '<b>С учётом сложности лидирует лестница сервисов.</b><span>Лестница — 18 ÷ 1 = 18. Динамические условия — 38 ÷ 5 = 7,6.</span>';tidyText(root.querySelector('.compareBottom'));
 }
 function terms(){return '<div class="grid termsGrid">'+[
-['Цели и метрики','Что хотим изменить для покупателя? По каким метрикам поймём, что стало лучше?'],
+['Обещания, цели и метрики','Что обещаем покупателю? Что хотим улучшить? По каким метрикам поймём, что получилось?'],
 ['Люди и команды','Кто работает постоянно, кого зовём под задачу?'],
 ['Встречи и процессы','Как часто встречаемся? Где общаемся и ведём задачи? Кто проводит встречи и фиксирует договорённости?'],
 ['Ключевые фокусы и общий бэклог','На что делаем ставку в этом квартале? Кто ведёт каждую инициативу и какого эффекта ждём?']
 ].map(([t,d])=>'<article><h3>'+t+'</h3><p>'+d+'</p></article>').join('')+'</div>'}
 function deliveryExample(){return `<div class="deliveryLayout">
- <article class="deliveryPane"><h3>Цели и метрики</h3><p><b>Цель:</b> расширять ассортимент и ускорять доставку с учётом экономики заказа.</p><div><h4>Цели на новогодний период</h4><div class="deliveryKpis"><div><strong>10%+</strong><span>Рост год к году</span></div><div><strong>до 10%</strong><span>Опоздания</span></div><div><strong>80%</strong><span>Доступность доставки за 1 час и менее</span></div><div><strong>50%</strong><span>Экспресс внутри МКАД</span></div></div></div><a class="deliveryArtifact" href="https://powerbi-dev.int.vkusvill.ru/reports/api/v2.0/Resources(ea372a51-e7cd-488c-b969-2774e247c276)/Content/$value" target="_blank" rel="noopener noreferrer">Дашборд Совета доставки <span aria-hidden="true">↗</span></a></article>
+ <article class="deliveryPane"><h3>Обещания, цели и метрики</h3><p class="councilPromise"><b>Обещание покупателю</b> «Клиент получил максимальный ассортимент ВкусВилл за минимальное время — точно к обещанному сроку»</p><p><b>Цель:</b> расширять ассортимент и ускорять доставку с учётом экономики заказа.</p><div><h4>Целевые значения на новогодний период</h4><div class="deliveryKpis"><div><strong>10%+</strong><span>Рост год к году</span></div><div><strong>до 10%</strong><span>Опоздания</span></div><div><strong>80%</strong><span>Доступность доставки за 1 час и менее</span></div><div><strong>50%</strong><span>Экспресс внутри МКАД</span></div></div></div><a class="deliveryArtifact" aria-label="Дашборд Совета доставки" href="https://powerbi-dev.int.vkusvill.ru/reports/api/v2.0/Resources(ea372a51-e7cd-488c-b969-2774e247c276)/Content/$value" target="_blank" rel="noopener noreferrer">Дашборд <span aria-hidden="true">↗</span></a></article>
  <article class="deliveryPane"><h3>Люди и команды</h3><p><b>Постоянный состав:</b> РНР, ГЕО, КПО, УТНД.</p><p><b>Привлекаем под инициативы:</b> УНС, сервисный дизайн, аналитиков. УИ помогает с фасилитацией, СУ поддерживает отдельные инициативы.</p></article>
  <article class="deliveryPane"><h3>Встречи и процессы</h3><p>Еженедельная встреча Совета доставки: по вторникам, <b>10:00–12:00</b>.</p><a class="deliveryArtifact" href="https://docs.google.com/spreadsheets/d/16hWSZP25Sky5saPeNjclpFpMFvwA8RdYOfOeN808900/edit?pli=1&amp;gid=839271119#gid=839271119" target="_blank" rel="noopener noreferrer">Повестка встречи <span aria-hidden="true">↗</span></a></article>
  <article class="deliveryPane deliveryFocus"><h3>Ключевые фокусы и общий бэклог</h3>
  <div class="deliveryStrategy"><ul><li>Лучшая конфигурация доставки ДС/ВС (лесенка и т. д.)</li><li>Автоматизация работы под нагрузкой (динамические условия доставки)</li><li>Персонализация: концепция 2.0</li></ul></div></article>
 </div>`}
 function healthExample(){return `<div class="healthLayout">
- <article class="deliveryPane healthGoals"><h3>Цели и метрики</h3><p><b>Цель:</b> создать экосистему, которая помогает легко вовлекаться в более здоровое потребление и привычки.</p><p>Ориентируемся на рекомендации ВОЗ, Роспотребнадзора и данные доказательной медицины.</p><p><b>Метрики:</b> доли покупателей по сегментам с низким, средним и высоким уровнем ЗОЖ. Цель — переход в более высокий сегмент.</p></article>
+ <article class="deliveryPane healthGoals"><h3>Обещания, цели и метрики</h3><p><b>Цель:</b> создать экосистему, которая помогает легко вовлекаться в более здоровое потребление и привычки.</p><p>Ориентируемся на рекомендации ВОЗ, Роспотребнадзора и данные доказательной медицины.</p><p><b>Метрики:</b> доли покупателей по сегментам с низким, средним и высоким уровнем ЗОЖ. Цель — переход в более высокий сегмент.</p></article>
  <article class="deliveryPane healthPeople"><h3>Люди и команды</h3><p><b>Постоянный состав:</b> команда ЗОЖ, КПО и VVelness. Состав уточняется.</p><p><b>Привлекаем под инициативы:</b> команды ИИ-ассистента, карточки товара, рекомендаций.</p></article>
  <article class="deliveryPane healthRitual"><h3>Встречи и процессы</h3><p>Ежемесячные встречи с итогами и планами.</p><p>Общаемся в чате ЗОЖ.</p></article>
  <article class="deliveryPane healthFocus"><h3>Ключевые фокусы и общий бэклог</h3><p><b>Важный фокус:</b> ЗОЖ-разметка и разметка пищевой ценности. Остальные приоритеты определим на сессии в январе.</p><a class="healthBacklog" href="https://docs.google.com/spreadsheets/d/1nkqUuwP_iHwmbE6GFFKtS4M-RIMKRm_w/edit?gid=139395619#gid=139395619" target="_blank" rel="noopener noreferrer">Общий бэклог инициатив ↗</a></article>
@@ -1422,8 +1433,8 @@ const guide=[
 ['Идеи могут появляться весь квартал. Пример доставки условный. Для каждой инициативы договариваемся, что изменится, как оценим эффект и кто её ведёт. В конце квартала возвращаемся к ожиданиям вместе со всеми участниками. Сопоставляем эффект и затраты с планом, разбираем причины и пересматриваем портфель. Уточняем ресурсы команд и бэклог разработки на следующий квартал.','Подключаем нужные команды, пока ещё можно повлиять на постановку задачи и выбор решения. После проверки возвращаемся к результату со всеми участниками. Что узнали и как это повлияет на следующие инициативы?',[0,3]],
 ['Приоритеты определяем вместе. Если команда не договорилась о приоритетах, решение принимает лидер стрима. Андрей предложил обсудить четыре вопроса о пользе для покупателя, изменении его поведения, масштабировании и уверенности в результате. В доставке хотим помочь собрать всю корзину и сохранить обещанный срок.','Для задач разработки оцениваем ценность для покупателя (охват × влияние), экономику, связь с фокусом компании и срочность. Делим общий эффект на сложность реализации. Нажмите «Как сравниваем задачи», затем «Общий эффект». Обратите внимание на третью строку. У динамических условий 38 баллов, при делении на сложность 5 остаётся 7,6. В примере вклад фокуса и срочности получен вычитанием ценности и экономики из общего эффекта. Отдельных шкал пока нет. Решение принимают команды.',[5,6,0]],
 ['Несколько стримов рассчитывают на одну команду. Задачи с двумя тегами команда оценивает один раз.','Выберите общую задачу в каталоге и покажите связь с двумя портфелями. Перейдите к сценариям. В примере на квартал нужно 140% времени команды. Можно отложить часть задач во всех стримах, сохранить весь объём для доставки за счёт других планов или запросить помощь. Уточните, чем готовы поступиться ради выбранного приоритета. Все доли условные.',[0]],
-[['На одной странице фиксируем цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. На вкладках «Доставка» и «Лёгкий ЗОЖ» покажите, как команды ответили на эти вопросы.',[0]],
-['Совет по делам доставки: цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
+[['На одной странице фиксируем обещание покупателю, цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. На вкладках «Доставка» и «Лёгкий ЗОЖ» покажите, как команды ответили на эти вопросы.',[0]],
+['Совет по делам доставки: обещание покупателю, цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
 ['Лёгкий ЗОЖ: создать экосистему для вовлечения в более здоровое потребление и привычки. Отслеживаем распределение по сегментам ЗОЖ.','Постоянный состав уточняется. Остальные топ-фокусы фиксируем на январской сессии. Общий бэклог доступен по ссылке на слайде.',[0,4,8]]],
 ['Предлагаем согласовать три вещи. На какие клиентские ценности и фокусы компании работает КПО, как формируем стримы с участием КПО и как бизнес и продукт взаимодействуют внутри стримов.','Если есть замечания или предложения, будем рады обратной связи.',[0,5]]];
 const slides=[why,intro,makeStream,people,streamGoal,quarter,prioritise,backlog,practice,requestSU];
