@@ -388,14 +388,26 @@ main .enter,main .pfJob b{text-wrap:balance}
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){.stage9 .suProposal{padding:1.35cqw 1.8cqw}.stage9 .suProposal p{font-size:1.48cqw;max-width:88cqw;text-wrap:balance}.stage9 .suMilestones>div{padding-block:.85cqw}.stage9 .suMilestones b{font-size:1.84cqw;margin:.48cqw 0}.stage9 .suMilestones p{font-size:1.4cqw;text-wrap:pretty}.stage9 .strip{font-size:1.43cqw}}
 @media(max-aspect-ratio:1/1),(max-width:960px){.suDecision h3{font-size:20px;margin-bottom:12px}}
 .stage9 .suAgreements{list-style:none;padding:0;margin:0;display:grid;grid-template-rows:repeat(3,1fr);flex:1}
-.suAgreements li{display:flex;align-items:center;gap:1.75cqw;border-top:1px solid #cdd8cd}
-.suAgreements span{flex:none;display:grid;place-items:center;width:4.7cqw;height:4.7cqw;border-radius:1.3cqw;font-size:1.85cqw;letter-spacing:-.04em;font-weight:700;color:#126044;background:#deefd6}
-.suAgreements li:nth-child(2) span{color:#785513;background:#ffedbb}
-.suAgreements li:nth-child(3) span{color:#2c5368;background:#dfeef5}
-.suAgreements p{font-size:2.17cqw;letter-spacing:-.032em;line-height:1.22;color:#365249;margin:0}
-.suAgreements b{color:var(--ink)}
-@media(min-aspect-ratio:1001/1000) and (min-width:961px){main.stage9{gap:2.1cqw}main.stage9 .strip{font-size:1.76cqw}}
-@media(max-aspect-ratio:1/1),(max-width:960px){.stage9 .suAgreements{grid-template-rows:auto;flex:0}.suAgreements li{gap:13px;padding:20px 0;align-items:flex-start}.suAgreements p{font-size:19px;line-height:1.3}.suAgreements span{width:37px;height:37px;font-size:16px;border-radius:10px}}
+.suAgreements li{display:grid;grid-template-columns:6.35cqw 1fr;align-items:center;gap:1.5cqw}
+.suAgreements li+li{border-top:1px solid #c8d7cb}
+.suAgreements li>span{font-size:3.45cqw;letter-spacing:-.055em;font-weight:700;color:var(--green);line-height:1}
+.suAgreements h3{font-size:2.14cqw;line-height:1.13;letter-spacing:-.036em;text-wrap:balance}
+.suAgreements p{font-size:1.66cqw;letter-spacing:-.018em;line-height:1.26;color:#39594c;margin-top:.43cqw;text-wrap:balance}
+main.stage9 .strip{font-size:1.66cqw;line-height:1.27;padding:1.18cqw 1.6cqw;text-wrap:balance}
+main.stage9{gap:1.1cqw}
+@media(max-aspect-ratio:1/1),(max-width:960px){
+ main.stage9{gap:15px}
+ .stage9 h2{text-wrap:balance}
+ .stage9 .suAgreements{grid-template-rows:auto;flex:none}
+ .suAgreements li{grid-template-columns:1.4em minmax(0,1fr);gap:10px;padding:17px 0;align-items:start;font-size:clamp(21px,4vw,27px)}
+ .suAgreements li:first-child{padding-top:2px}
+ .suAgreements li:last-child{padding-bottom:2px}
+ .suAgreements li>span{font-size:1em;line-height:1.1}
+ .suAgreements h3{font-size:clamp(19px,3.8vw,25px);line-height:1.16}
+ .suAgreements p{font-size:clamp(16px,2.7vw,20px);line-height:1.34;margin-top:7px}
+ main.stage9 .strip{font-size:clamp(16px,2.7vw,20px);padding:14px 16px;line-height:1.34}
+ .stage9 .suBreak{display:none}
+}
 @media(min-aspect-ratio:1001/1000) and (min-width:961px){
  .stage3 .orgChart .crew.fourTeams{grid-template-columns:repeat(4,minmax(0,1fr));gap:.68cqw}
  .stage3 .orgChart .crew.fourTeams .role{grid-template-rows:1.55cqw 3.1cqw 6.9cqw;padding:.7cqw .48cqw;gap:.45cqw}
@@ -715,7 +727,7 @@ main .enter,main .pfJob b{text-wrap:balance}
 }
 @media(max-aspect-ratio:1/1),(max-width:960px){
  .qSoft{display:none}
- main :is(p,.mapItems li,.mapEntry span,.related,.strip,.muted,.andrey li,.suAgreements b,.intro,.suChoice b){text-wrap:balance}
+ main :is(p,.mapItems li,.mapEntry span,.related,.strip,.muted,.andrey li,.intro,.suChoice b){text-wrap:balance}
  .stage6 .prRules b{display:block}
  .stage6 .prRules p{line-height:1.35}
  .prRules{gap:.65em}
@@ -879,11 +891,20 @@ function why(){
 function requestSU(){
  return title('Что предлагаем <em>согласовать на СУ</em>')+
  `<ol class="suAgreements">
- <li><span aria-hidden="true">01</span><p><b>Клиентские ценности и фокусы компании,</b> на которые работает КПО.</p></li>
- <li><span aria-hidden="true">02</span><p><b>Принципы формирования и состав стримов</b> с участием КПО.</p></li>
- <li><span aria-hidden="true">03</span><p><b>Общие принципы взаимодействия</b> бизнеса и продукта внутри стримов.</p></li>
+ <li><span aria-hidden="true">01</span><div>
+   <h3>Переход КПО к работе через стримы и портфели</h3>
+   <p>Бизнес и продукт вместе выбирают цели, собирают портфель инициатив <br class="suBreak">и отвечают за результат для покупателя.</p>
+ </div></li>
+ <li><span aria-hidden="true">02</span><div>
+   <h3>Принципы формирования и перечень стримов</h3>
+   <p>Выделили шесть направлений, которые охватывают клиентские ценности КПО и фокусы компании.</p>
+ </div></li>
+ <li><span aria-hidden="true">03</span><div>
+   <h3>Распределение полномочий</h3>
+   <p>Стрим определяет приоритеты своего портфеля.<br>Совет КПО распределяет время команд между портфелями.</p>
+ </div></li>
  </ol>
- <div class="strip">Если есть замечания или предложения — <b>будем рады обратной связи.</b></div>`
+ <div class="strip"><b>Дальше по каждому стриму отдельно</b> определим состав участников, <br class="suBreak">обещание покупателю, цели, метрики и полномочия.</div>`
 }
 let showPrinciples=false;
 function setIntro(i){
@@ -1490,7 +1511,7 @@ const guide=[
 [['На одной странице фиксируем обещание покупателю, цели и метрики, постоянный состав и участников под задачи, ритуалы и процессы, ключевые фокусы и общий бэклог.','Прежде чем фиксировать цели в цифрах, уточняем источник, базу и горизонт измерения. На вкладках «Доставка» и «Лёгкий ЗОЖ» покажите, как команды ответили на эти вопросы.',[0]],
 ['Совет по делам доставки: обещание покупателю, цели, метрики, постоянный состав и привлекаемые участники, ритуальность, операционные и стратегические фокусы.','Показатели на слайде — целевые ориентиры операционного фокуса на НГ. Дашборд Совета доставки и повестка встречи открываются по кнопкам на слайде.',[0,9,10]],
 ['Лёгкий ЗОЖ: создать экосистему для вовлечения в более здоровое потребление и привычки. Отслеживаем распределение по сегментам ЗОЖ.','Постоянный состав уточняется. Остальные топ-фокусы фиксируем на январской сессии. Общий бэклог доступен по ссылке на слайде.',[0,4,8]]],
-['Предлагаем согласовать три вещи. На какие клиентские ценности и фокусы компании работает КПО, как формируем стримы с участием КПО и как бизнес и продукт взаимодействуют внутри стримов.','Если есть замечания или предложения, будем рады обратной связи.',[0,5]]];
+['Предлагаем согласовать переход КПО к работе через стримы и портфели, принципы формирования и перечень стримов, а также распределение полномочий. Стрим определяет приоритеты своего портфеля. Совет КПО распределяет время команд между портфелями.','Дальше по каждому стриму отдельно определим состав участников, обещание покупателю, цели, метрики и полномочия.',[0,5]]];
 const slides=[why,intro,makeStream,people,streamGoal,quarter,prioritise,backlog,practice,requestSU];
 const num=i=>String(i+1).padStart(2,'0');
 function tidyText(root){
