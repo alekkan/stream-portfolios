@@ -1413,8 +1413,8 @@ function updateScores(){
    const facts=more?val('Польза',benefit,d.reach+' × '+d.impact)+val('Экономика',d.economy,'')+val('Сложность',d.cost,''):bar(benefit,'','Польза для покупателя')+bar(d.economy,'qRevenue','Экономика');
    return '<div class="qRow"><div class="qTask">'+d.title+'<small>'+(more?'('+benefit+' + '+d.economy+') ÷ '+d.cost+' = '+fmtQ(effect/d.cost):'Сложность '+d.cost)+'</small></div>'+facts+'<div class="qResult '+(i===0?'qBest':'')+'"><small class="qM">Приоритет</small><span>'+fmtQ(effect/d.cost)+'</span></div></div>'
  }).join('');
- const foot=more?'<b>Считаем приоритет одной задачи из «Доставки 2.0».</b>Сейчас (15 + 21) ÷ 4 = 9. Если ограничить баллы за экономику пятью, получится (15 + 5) ÷ 4 = 5. У выбора времени — 5,67.':'<b>Ценность для покупателя у первых двух задач одинаковая. Шкала экономики меняет их порядок.</b>Если ограничить экономику 5 баллами, задача из «Доставки 2.0» займёт второе место. С 21 баллом — первое.';
- root.querySelector('.qFrame').innerHTML='<div class="qGrid '+(more?'qDetails':'')+'"><div class="qRow qHead">'+head.map(t=>'<div>'+t+'</div>').join('')+'</div>'+rows+'</div><div class="qScale" id="qEconomyNote"><b>*</b> Баллы за экономику растут быстрее (от 1 до 21), чем за сложность (от 1 до 5). Это повышает приоритет крупных идей с высокой отдачей.</div><div class="qBottom">'+foot+'</div>';
+ const foot=more?'<div class="qBottom"><b>Считаем приоритет одной задачи из «Доставки 2.0».</b>Сейчас (15 + 21) ÷ 4 = 9. Если ограничить баллы за экономику пятью, получится (15 + 5) ÷ 4 = 5. У выбора времени — 5,67.</div>':'';
+ root.querySelector('.qFrame').innerHTML='<div class="qGrid '+(more?'qDetails':'')+'"><div class="qRow qHead">'+head.map(t=>'<div>'+t+'</div>').join('')+'</div>'+rows+'</div><div class="qScale" id="qEconomyNote"><b>*</b> Баллы за экономику растут быстрее (от 1 до 21), чем за сложность (от 1 до 5). Это повышает приоритет крупных идей с высокой отдачей.</div>'+foot;
 }
 function terms(){return '<div class="grid termsGrid">'+[
 ['Обещания, цели и метрики','Что обещаем покупателю? Что хотим улучшить? По каким метрикам поймём, что получилось?'],
